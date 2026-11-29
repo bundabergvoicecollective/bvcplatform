@@ -647,13 +647,16 @@ function CashPaymentDialog({
   open,
   onClose,
   member,
+  initialPassType = "10-pass",
 }: {
   open: boolean;
   onClose: () => void;
   member: MemberRow;
+  /** Set by the quick + 10-pass / + 5-pass / + Single buttons on the row. */
+  initialPassType?: CashPassType;
 }) {
   const utils = trpc.useUtils();
-  const [passType, setPassType] = useState<CashPassType>("10-pass");
+  const [passType, setPassType] = useState<CashPassType>(initialPassType);
   const [notes, setNotes] = useState("");
   const [customCount, setCustomCount] = useState("1");
   // How the money arrived. This decides where it is counted: a tap on the
@@ -715,15 +718,9 @@ function CashPaymentDialog({
           <p className="text-sm" style={{ color: "oklch(0.45 0.03 240)" }}>
             Assign a pass to <strong>{member.firstName ?? member.name}</strong>. Sessions are added to their balance immediately.
           </p>
-          {(member.remainingSessions ?? 0) > 0 && (
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" style={{ background: "oklch(0.97 0.06 75)", color: "oklch(0.40 0.12 75)", border: "1px solid oklch(0.88 0.10 75)" }}>
-              <span className="text-base leading-none mt-0.5">⚠️</span>
-              <div>
-                <span className="font-semibold">{member.firstName ?? member.name} already has {member.remainingSessions} session{member.remainingSessions === 1 ? "" : "s"} remaining.</span>{" "}
-                Adding a new pass will <strong>top up</strong> their balance — sessions will be added on top of their current balance.
-              </div>
-            </div>
-          )}
+          {/* The "already has N sessions, this will top up" warning used to sit
+              here in amber. The before + after line below says the same with
+              their real numbers, without looking like something has gone wrong. */}
           <div className="space-y-1.5">
             <Label>Pass Type</Label>
             <Select value={passType} onValueChange={(v) => { setPassType(v as CashPassType); setDuplicate(null); }}>
@@ -741,6 +738,28 @@ function CashPaymentDialog({
               </SelectContent>
             </Select>
           </div>
+          {/* The new balance in plain words. Sessions are added to whatever
+              they have left — 2 left and a 10-pass makes 12 — and saying so
+              with their actual numbers is clearer than any explanation. */}
+          {(() => {
+            const before = member.remainingSessions ?? 0;
+            const adding = isCarryOver
+              ? (parseInt(customCount) >= 0 ? parseInt(customCount) : 0)
+              : ({ "10-pass": 10, "5-pass": 5, "single": 1, "10-pass-comp": 10, "5-pass-comp": 5, "single-comp": 1 } as Record<string, number>)[passType] ?? 0;
+            return (
+              <div
+                className="flex items-center justify-between gap-3 rounded-xl px-4 py-3"
+                style={{ background: "oklch(0.96 0.03 185)", color: "oklch(0.32 0.08 185)" }}
+              >
+                <span className="text-sm">
+                  {member.firstName ?? member.name} has <strong>{before}</strong> session{before === 1 ? "" : "s"}
+                </span>
+                <span className="text-sm font-semibold tabular-nums whitespace-nowrap">
+                  {before} + {adding} = <span className="text-lg">{before + adding}</span>
+                </span>
+              </div>
+            );
+          })()}
           {!isComp && (
             <div className="space-y-1.5">
               <Label>How did they pay?</Label>
@@ -1053,7 +1072,7 @@ function AdminMemberRow({
   isSelf: boolean;
   onEdit: (m: MemberRow) => void;
   onDelete: (m: MemberRow) => void;
-  onCashPayment: (m: MemberRow) => void;
+  onCashPayment: (m: MemberRow, preset?: CashPassType) => void;
   initialExpanded?: boolean;
   highlighted?: boolean;
 }) {
@@ -1271,6 +1290,30 @@ function AdminMemberRow({
       {expanded && (
         <tr style={{ background: "oklch(0.97 0.005 240)" }}>
           <td colSpan={7} className="px-6 py-4">
+            {/* Add sessions in one tap. Each opens Record Payment with that
+                pass chosen; it still asks how they paid, because that decides
+                whether the money is counted once or twice. Sessions are added
+                on top of what they have — 2 left plus a 10-pass is 12. */}
+            <div className="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b" style={{ borderColor: "oklch(0.92 0.006 250)" }}>
+              <span className="text-sm mr-1" style={{ color: "oklch(0.35 0.05 240)" }}>
+                <strong className="tabular-nums">{m.remainingSessions ?? 0}</strong> session{(m.remainingSessions ?? 0) === 1 ? "" : "s"} left · add:
+              </span>
+              {([
+                ["10-pass", "+ 10-pass", "$140"],
+                ["5-pass", "+ 5-pass", "$75"],
+                ["single", "+ Single session", "$16"],
+              ] as const).map(([key, label, price]) => (
+                <Button
+                  key={key}
+                  size="sm"
+                  variant="outline"
+                  className="gap-1.5"
+                  onClick={(e) => { e.stopPropagation(); onCashPayment(m, key); }}
+                >
+                  {label} <span className="font-normal opacity-60">{price}</span>
+                </Button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
               <div>
                 <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Address: </span>
@@ -1598,6 +1641,7 @@ export default function Members() {
   const [editTarget, setEditTarget] = useState<MemberRow | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<MemberRow | null>(null);
   const [cashTarget, setCashTarget] = useState<MemberRow | null>(null);
+  const [cashPreset, setCashPreset] = useState<CashPassType | undefined>(undefined);
     const [inviteOpen, setInviteOpen] = useState(false);
   // Admin sort controls
   const [sortField, setSortField] = useState<SortField>("name");
@@ -1934,7 +1978,7 @@ export default function Members() {
                       isSelf={m.id === user?.id}
                       onEdit={setEditTarget}
                       onDelete={setDeleteTarget}
-                      onCashPayment={setCashTarget}
+                      onCashPayment={(m, preset) => { setCashPreset(preset); setCashTarget(m); }}
                       initialExpanded={highlightId === m.id}
                       highlighted={highlightId === m.id}
                     />
@@ -1964,6 +2008,7 @@ export default function Members() {
           open={!!cashTarget}
           onClose={() => setCashTarget(null)}
           member={cashTarget}
+          initialPassType={cashPreset}
         />
       )}
 
