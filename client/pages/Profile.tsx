@@ -11,10 +11,11 @@ import { Camera, Save, User, AlertCircle, Shield, ShieldOff } from "lucide-react
 import { toast } from "sonner";
 import { useState, useEffect, useRef } from "react";
 import AttendanceBadgesCard from "@/components/AttendanceBadgesCard";
+import { AppearanceCard } from "@/components/AppearanceControls";
 
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 
 /**
  * View as member.
@@ -299,16 +300,18 @@ export default function Profile() {
 
         <AttendanceBadgesCard />
 
+        <AppearanceCard />
+
         {/* ── New member setup banner ───────────────────────────────────── */}
         {isSetupMode && (
           <div
             className="flex items-start gap-3 px-4 py-3 rounded-lg border"
-            style={{ background: "oklch(0.94 0.04 185)", borderColor: TEAL }}
+            style={{ background: "var(--ks-094-004-185)", borderColor: TEAL }}
           >
             <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" style={{ color: TEAL }} />
             <div>
-              <p className="text-sm font-semibold" style={{ color: "oklch(0.30 0.10 185)" }}>Welcome to Bundaberg Voice Collective!</p>
-              <p className="text-xs mt-0.5" style={{ color: "oklch(0.40 0.08 185)" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--kt-030-010-185)" }}>Welcome to Bundaberg Voice Collective!</p>
+              <p className="text-xs mt-0.5" style={{ color: "var(--kt-040-008-185)" }}>
                 Please complete your profile below so the choir admin has your correct details. All fields marked with <span style={{ color: "oklch(0.577 0.245 27.325)" }}>*</span> are required.
               </p>
             </div>
@@ -319,12 +322,12 @@ export default function Profile() {
         {!profileComplete && !isSetupMode && (
           <div
             className="flex items-start gap-3 px-4 py-3 rounded-lg border"
-            style={{ background: "oklch(0.98 0.02 75)", borderColor: "oklch(0.78 0.17 75)" }}
+            style={{ background: "var(--ks-098-002-75)", borderColor: "oklch(0.78 0.17 75)" }}
           >
             <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "oklch(0.60 0.17 55)" }} />
             <div>
-              <p className="text-sm font-semibold" style={{ color: "oklch(0.35 0.10 55)" }}>Profile incomplete</p>
-              <p className="text-xs mt-0.5" style={{ color: "oklch(0.50 0.08 55)" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--kt-035-010-55)" }}>Profile incomplete</p>
+              <p className="text-xs mt-0.5" style={{ color: "var(--kt-050-008-55)" }}>
                 Please fill in all required fields marked with <span style={{ color: "oklch(0.577 0.245 27.325)" }}>*</span> so the choir admin has your correct details.
               </p>
             </div>
@@ -370,7 +373,7 @@ export default function Profile() {
             <div className="space-y-1.5">
               <Label>Email Address</Label>
               <Input value={user.email ?? ""} disabled className="opacity-60" />
-              <p className="text-xs" style={{ color: "oklch(0.6 0.02 240)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-06-002-240)" }}>
                 Email is managed by your login provider and cannot be changed here.
               </p>
             </div>

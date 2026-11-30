@@ -32,7 +32,7 @@ type CalEvent = {
 const TYPE_CONFIG = {
   rehearsal: {
     label: "Rehearsal",
-    color: "oklch(0.55 0.14 185)",       // teal
+    color: "var(--ka-055-014-185)",       // teal
     bg: "oklch(0.94 0.06 185)",
     icon: Music2,
   },
@@ -95,7 +95,7 @@ function DayCell({
             ? "w-5 h-5 rounded-full flex items-center justify-center text-white"
             : ""
         }`}
-        style={today ? { background: "oklch(0.55 0.14 185)" } : { color: inMonth ? "oklch(0.22 0.07 240)" : "oklch(0.65 0.02 240)" }}
+        style={today ? { background: "var(--ka-055-014-185)" } : { color: inMonth ? "oklch(0.22 0.07 240)" : "oklch(0.65 0.02 240)" }}
       >
         {format(day, "d")}
       </span>
@@ -168,7 +168,7 @@ function EventList({ events, selectedDay }: { events: CalEvent[]; selectedDay: D
               <Icon className="w-3.5 h-3.5" style={{ color: cfg.color }} />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold leading-tight" style={{ color: "oklch(0.22 0.07 240)" }}>
+              <p className="text-sm font-semibold leading-tight" style={{ color: "var(--kt-022-007-240)" }}>
                 {ev.title}
               </p>
               <p className="text-xs mt-0.5" style={{ color: cfg.color }}>
@@ -215,12 +215,12 @@ function UpcomingList({ events }: { events: CalEvent[] }) {
               <Icon className="w-4 h-4" style={{ color: cfg.color }} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium truncate" style={{ color: "oklch(0.22 0.07 240)" }}>{ev.title}</p>
+              <p className="text-sm font-medium truncate" style={{ color: "var(--kt-022-007-240)" }}>{ev.title}</p>
               <p className="text-xs text-muted-foreground">{format(eventDate(ev), "EEE d MMM yyyy")}</p>
             </div>
             <Badge
               className="text-xs shrink-0"
-              style={{ background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.color}40` }}
+              style={{ background: cfg.bg, color: cfg.color, border: `1px solid color-mix(in oklch, ${cfg.color} 25%, transparent)` }}
             >
               {cfg.label}
             </Badge>
@@ -270,7 +270,7 @@ export default function Calendar() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-display font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+          <h1 className="text-2xl font-display font-bold" style={{ color: "var(--kt-022-007-240)" }}>
             Calendar
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -284,7 +284,7 @@ export default function Calendar() {
             <Card className="border-0 shadow-sm">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-display" style={{ color: "oklch(0.22 0.07 240)" }}>
+                  <CardTitle className="text-lg font-display" style={{ color: "var(--kt-022-007-240)" }}>
                     {format(currentMonth, "MMMM yyyy")}
                   </CardTitle>
                   <div className="flex items-center gap-1">
@@ -373,7 +373,7 @@ export default function Calendar() {
             {/* Selected day events */}
             <Card className="border-0 shadow-sm">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <CardTitle className="text-sm font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                   {selectedDay ? format(selectedDay, "d MMMM") : "Day Details"}
                 </CardTitle>
               </CardHeader>
@@ -385,7 +385,7 @@ export default function Calendar() {
             {/* Upcoming events */}
             <Card className="border-0 shadow-sm">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <CardTitle className="text-sm font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                   Upcoming
                 </CardTitle>
               </CardHeader>

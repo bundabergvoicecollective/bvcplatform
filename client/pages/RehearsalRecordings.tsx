@@ -315,20 +315,20 @@ function UploadDialog({
           {uploading && (
             <div
               className="rounded-lg border p-3 space-y-2"
-              style={{ borderColor: "oklch(0.68 0.10 185)", background: "oklch(0.96 0.025 185)" }}
+              style={{ borderColor: "var(--ka-068-010-185)", background: "var(--ks-096-0025-185)" }}
               aria-live="polite"
             >
-              <div className="flex items-center justify-between gap-3 text-sm font-medium" style={{ color: "oklch(0.30 0.10 185)" }}>
+              <div className="flex items-center justify-between gap-3 text-sm font-medium" style={{ color: "var(--kt-030-010-185)" }}>
                 <span>{uploadStatus}</span>
                 <span>{uploadProgress}%</span>
               </div>
-              <div className="h-2 rounded-full overflow-hidden" style={{ background: "oklch(0.88 0.03 185)" }}>
+              <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--ks-088-003-185)" }}>
                 <div
                   className="h-full rounded-full transition-[width] duration-200"
-                  style={{ width: `${uploadProgress}%`, background: "oklch(0.55 0.14 185)" }}
+                  style={{ width: `${uploadProgress}%`, background: "var(--ka-055-014-185)" }}
                 />
               </div>
-              <p className="text-xs" style={{ color: "oklch(0.42 0.06 185)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-042-006-185)" }}>
                 Please keep this window open. Closing, navigating away, or cancelling is disabled until the upload finishes.
               </p>
             </div>

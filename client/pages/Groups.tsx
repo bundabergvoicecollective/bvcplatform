@@ -19,8 +19,8 @@ import BVCLayout from "@/components/BVCLayout";
 import { getDisplayName } from "@shared/const";
 
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
 
 // ─── Group Settings Dialog (admin only) ──────────────────────────────────────
 function GroupSettingsDialog({
@@ -120,14 +120,14 @@ function GroupSettingsDialog({
                 Current Members ({approvedMembers.length})
               </Label>
               {approvedMembers.length === 0 ? (
-                <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>No approved members yet.</p>
+                <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>No approved members yet.</p>
               ) : (
                 <div className="space-y-1">
                   {approvedMembers.map((m: any) => (
                     <div
                       key={m.id}
                       className="flex items-center justify-between px-3 py-2 rounded-lg"
-                      style={{ background: "oklch(0.97 0.005 240)" }}
+                      style={{ background: "var(--ks-097-0005-240)" }}
                     >
                       <div className="flex items-center gap-2">
                         {m.role === "owner" && <Crown className="w-3.5 h-3.5 shrink-0" style={{ color: GOLD }} />}
@@ -162,7 +162,7 @@ function GroupSettingsDialog({
             <div className="space-y-2">
               <Label className="text-sm font-semibold" style={{ color: NAVY }}>Add Member</Label>
               {availableToAdd.length === 0 ? (
-                <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>All members are already in this group.</p>
+                <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>All members are already in this group.</p>
               ) : (
                 <div className="flex gap-2">
                   <Select value={addUserId} onValueChange={setAddUserId}>
@@ -276,17 +276,17 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
   return (
     <div ref={chatContainerRef} className="flex flex-col" style={{ height: "calc(100dvh - 8rem - var(--kb-offset, 0px))" }}>
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+      <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={onBack}>
             <ArrowLeft className="w-4 h-4" style={{ color: NAVY }} />
           </Button>
-          <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: `${TEAL}22` }}>
+          <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: `color-mix(in oklch, ${TEAL} 13%, transparent)` }}>
             <Users className="w-4 h-4" style={{ color: TEAL }} />
           </div>
           <div>
             <p className="font-semibold text-sm" style={{ color: NAVY }}>{group.name}</p>
-            <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{approvedMembers.length} members</p>
+            <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{approvedMembers.length} members</p>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -324,7 +324,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
                       <div
                         className="px-3.5 py-2 rounded-2xl text-sm"
                         style={{
-                          background: isMe ? TEAL : "oklch(0.96 0.005 240)",
+                          background: isMe ? TEAL : "var(--ks-096-0005-240)",
                           color: isMe ? "white" : NAVY,
                           borderBottomRightRadius: isMe ? "4px" : undefined,
                           borderBottomLeftRadius: !isMe ? "4px" : undefined,
@@ -332,7 +332,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
                       >
                         {msg.body}
                       </div>
-                      <p className="text-xs mt-0.5 px-1" style={{ color: "oklch(0.65 0.02 240)" }}>
+                      <p className="text-xs mt-0.5 px-1" style={{ color: "var(--kt-065-002-240)" }}>
                         {new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </p>
                     </div>
@@ -342,7 +342,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
               {(!messages || messages.length === 0) && (
                 <div className="text-center py-12">
                   <MessageCircle className="w-10 h-10 mx-auto mb-2" style={{ color: "oklch(0.85 0.02 240)" }} />
-                  <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>No messages yet. Start the conversation!</p>
+                  <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>No messages yet. Start the conversation!</p>
                 </div>
               )}
               <div ref={bottomRef} />
@@ -350,7 +350,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
           </ScrollArea>
 
           {/* Message input */}
-          <div className="p-3 border-t flex gap-2" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+          <div className="p-3 border-t flex gap-2" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
             <Input
               ref={chatInputRef}
               placeholder="Type a message…"
@@ -374,8 +374,8 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
 
         {/* Members sidebar */}
         {showMembers && (
-          <div className="w-64 border-l flex flex-col" style={{ borderColor: "oklch(0.92 0.01 240)", background: "oklch(0.98 0.005 240)" }}>
-            <div className="p-3 border-b" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+          <div className="w-64 border-l flex flex-col" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-098-0005-240)" }}>
+            <div className="p-3 border-b" style={{ borderColor: "var(--kb-092-001-240)" }}>
               <p className="text-xs font-semibold" style={{ color: NAVY }}>Group Members</p>
             </div>
             <ScrollArea className="flex-1 p-2">
@@ -398,7 +398,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
               {/* Invited (pending acceptance) */}
               {isOwner && invitedMembers.length > 0 && (
                 <div className="mb-3">
-                  <p className="text-xs font-semibold px-1 mb-1" style={{ color: "oklch(0.55 0.03 240)" }}>Invited (awaiting)</p>
+                  <p className="text-xs font-semibold px-1 mb-1" style={{ color: "var(--kt-055-003-240)" }}>Invited (awaiting)</p>
                   {invitedMembers.map((m: any) => (
                     <div key={m.id} className="flex items-center p-1.5 rounded-lg mb-1 bg-blue-50">
                       <p className="text-xs" style={{ color: NAVY }}>{m.userName ?? `User ${m.userId}`}</p>
@@ -410,7 +410,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
 
               {/* Approved members */}
               <div className="mb-3">
-                <p className="text-xs font-semibold px-1 mb-1" style={{ color: "oklch(0.55 0.03 240)" }}>Members</p>
+                <p className="text-xs font-semibold px-1 mb-1" style={{ color: "var(--kt-055-003-240)" }}>Members</p>
                 {approvedMembers.map((m: any) => (
                   <div key={m.id} className="flex items-center justify-between p-1.5 rounded-lg mb-1 hover:bg-white transition-colors">
                     <div className="flex items-center gap-1.5">
@@ -428,7 +428,7 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
 
               {/* Invite member (owner/admin only) — non-admin invite flow */}
               {isOwner && !isAdmin && availableToInvite.length > 0 && (
-                <div className="mt-2 p-2 rounded-lg border" style={{ borderColor: "oklch(0.88 0.01 240)", background: "white" }}>
+                <div className="mt-2 p-2 rounded-lg border" style={{ borderColor: "var(--kb-088-001-240)", background: "var(--ks-white)" }}>
                   <p className="text-xs font-semibold mb-2" style={{ color: NAVY }}>Invite Member</p>
                   <Select value={inviteUserId} onValueChange={setInviteUserId}>
                     <SelectTrigger className="h-7 text-xs"><SelectValue placeholder="Select member…" /></SelectTrigger>
@@ -441,8 +441,8 @@ function GroupChat({ group, onBack, onGroupUpdated }: { group: any; onBack: () =
               )}
               {/* Admin: hint to use settings gear */}
               {isAdmin && (
-                <div className="mt-2 p-2 rounded-lg border text-center" style={{ borderColor: "oklch(0.88 0.01 240)", background: "white" }}>
-                  <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>
+                <div className="mt-2 p-2 rounded-lg border text-center" style={{ borderColor: "var(--kb-088-001-240)", background: "var(--ks-white)" }}>
+                  <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>
                     Use the <Settings className="w-3 h-3 inline" /> settings icon in the header to add or remove members.
                   </p>
                 </div>
@@ -520,12 +520,12 @@ export default function Groups() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${TEAL}22` }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `color-mix(in oklch, ${TEAL} 13%, transparent)` }}>
               <Users className="w-5 h-5" style={{ color: TEAL }} />
             </div>
             <div>
               <h1 className="text-2xl font-display font-bold" style={{ color: NAVY }}>Groups</h1>
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>Join groups created by your choir director</p>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>Join groups created by your choir director</p>
             </div>
           </div>
           {/* Only admins can create groups */}
@@ -539,7 +539,7 @@ export default function Groups() {
                 <div className="space-y-3 mt-2">
                   <Input placeholder="Group name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} maxLength={100} />
                   <Textarea placeholder="Description (optional)" rows={3} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} maxLength={500} />
-                  <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>You will be the group owner and can invite members and approve join requests.</p>
+                  <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>You will be the group owner and can invite members and approve join requests.</p>
                   <Button className="w-full" style={{ background: TEAL, color: "white" }} disabled={!form.name.trim() || createGroup.isPending} onClick={() => createGroup.mutate(form)}>
                     Create Group
                   </Button>
@@ -551,14 +551,14 @@ export default function Groups() {
 
         {/* Pending invites */}
         {(myInvites ?? []).length > 0 && (
-          <div className="p-4 rounded-xl border-2" style={{ borderColor: `${GOLD}66`, background: `${GOLD}11` }}>
+          <div className="p-4 rounded-xl border-2" style={{ borderColor: `color-mix(in oklch, ${GOLD} 40%, transparent)`, background: `color-mix(in oklch, ${GOLD} 7%, transparent)` }}>
             <p className="text-sm font-semibold mb-2" style={{ color: NAVY }}>You have {myInvites!.length} pending group invitation{myInvites!.length > 1 ? "s" : ""}</p>
             <div className="space-y-2">
               {(myInvites ?? []).map((inv: any) => (
-                <div key={inv.id} className="flex items-center justify-between p-2.5 rounded-lg bg-white border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+                <div key={inv.id} className="flex items-center justify-between p-2.5 rounded-lg bg-white border" style={{ borderColor: "var(--kb-092-001-240)" }}>
                   <div>
                     <p className="font-semibold text-sm" style={{ color: NAVY }}>{inv.groupName}</p>
-                    {inv.groupDescription && <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{inv.groupDescription}</p>}
+                    {inv.groupDescription && <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{inv.groupDescription}</p>}
                   </div>
                   <Button size="sm" style={{ background: TEAL, color: "white" }} className="text-xs ml-3" onClick={() => acceptInvite.mutate({ groupId: inv.groupId })}>
                     <CheckCircle className="w-3.5 h-3.5 mr-1" /> Accept
@@ -571,17 +571,17 @@ export default function Groups() {
 
         {/* Tabs — admin sees both; members see only My Groups */}
         {user?.role === "admin" && (
-          <div className="flex gap-1 p-1 rounded-lg" style={{ background: "oklch(0.95 0.005 240)" }}>
+          <div className="flex gap-1 p-1 rounded-lg" style={{ background: "var(--ks-095-0005-240)" }}>
             <button
               className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${tab === "my" ? "bg-white shadow-sm" : ""}`}
-              style={{ color: tab === "my" ? NAVY : "oklch(0.55 0.03 240)" }}
+              style={{ color: tab === "my" ? NAVY : "var(--kt-055-003-240)" }}
               onClick={() => setTab("my")}
             >
               My Groups ({myGroups?.length ?? 0})
             </button>
             <button
               className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${tab === "all" ? "bg-white shadow-sm" : ""}`}
-              style={{ color: tab === "all" ? NAVY : "oklch(0.55 0.03 240)" }}
+              style={{ color: tab === "all" ? NAVY : "var(--kt-055-003-240)" }}
               onClick={() => setTab("all")}
             >
               All Groups ({allGroups?.length ?? 0})
@@ -595,20 +595,20 @@ export default function Groups() {
             {(myGroups ?? []).length === 0 ? (
               <div className="text-center py-12">
                 <Users className="w-10 h-10 mx-auto mb-2" style={{ color: "oklch(0.85 0.02 240)" }} />
-                <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>You haven't joined any groups yet.</p>
+                <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>You haven't joined any groups yet.</p>
                 {user?.role === "admin" && (
-                  <p className="text-xs mt-1" style={{ color: "oklch(0.72 0.02 240)" }}>Switch to All Groups to browse and manage groups.</p>
+                  <p className="text-xs mt-1" style={{ color: "var(--kt-072-002-240)" }}>Switch to All Groups to browse and manage groups.</p>
                 )}
               </div>
             ) : (myGroups ?? []).map((g: any) => (
               <div
                 key={g.id}
                 className="flex items-center justify-between p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all"
-                style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}
+                style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}
                 onClick={() => setActiveGroup(g)}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: `${TEAL}22` }}>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: `color-mix(in oklch, ${TEAL} 13%, transparent)` }}>
                     <Users className="w-5 h-5" style={{ color: TEAL }} />
                   </div>
                   <div>
@@ -616,7 +616,7 @@ export default function Groups() {
                       <p className="font-semibold text-sm" style={{ color: NAVY }}>{g.name}</p>
                       {g.role === "owner" && <Crown className="w-3.5 h-3.5" style={{ color: GOLD }} />}
                     </div>
-                    {g.description && <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "oklch(0.55 0.03 240)" }}>{g.description}</p>}
+                    {g.description && <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "var(--kt-055-003-240)" }}>{g.description}</p>}
                   </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0 ml-3" onClick={(e) => e.stopPropagation()}>
@@ -643,7 +643,7 @@ export default function Groups() {
             {(allGroups ?? []).length === 0 ? (
               <div className="text-center py-12">
                 <Globe className="w-10 h-10 mx-auto mb-2" style={{ color: "oklch(0.85 0.02 240)" }} />
-                <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>No groups have been created yet.</p>
+                <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>No groups have been created yet.</p>
               </div>
             ) : (allGroups ?? []).map((g: any) => {
               const isMember = myGroupIds.has(g.id);
@@ -652,15 +652,15 @@ export default function Groups() {
                 <div
                   key={g.id}
                   className="flex items-center justify-between p-4 rounded-xl border"
-                  style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}
+                  style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: `${TEAL}22` }}>
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: `color-mix(in oklch, ${TEAL} 13%, transparent)` }}>
                       <Users className="w-5 h-5" style={{ color: TEAL }} />
                     </div>
                     <div>
                       <p className="font-semibold text-sm" style={{ color: NAVY }}>{g.name}</p>
-                      {g.description && <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "oklch(0.55 0.03 240)" }}>{g.description}</p>}
+                      {g.description && <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "var(--kt-055-003-240)" }}>{g.description}</p>}
                     </div>
                   </div>
                   <div className="shrink-0 ml-3 flex items-center gap-1" onClick={(e) => e.stopPropagation()}>

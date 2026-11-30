@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./theme-vars.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,7 +11,10 @@
    Gold light: #FBD07C
 */
 
-@theme inline {
+/* Not `inline`: utilities read these as var(--color-*), so the dark and
+   Christmas blocks below can change them. Inlined, bg-card was a fixed white
+   that no theme could reach. */
+@theme {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -322,6 +326,26 @@ select:-webkit-autofill {
   caret-color: oklch(0.18 0.04 240);
 }
 
+/* The same guarantee in dark mode: the app's own dark field and light text,
+   never the browser's guess. */
+:root.dark input,
+:root.dark textarea,
+:root.dark select {
+  color: oklch(0.93 0.008 250);
+  background-color: oklch(0.22 0.01 260);
+  -webkit-text-fill-color: oklch(0.93 0.008 250);
+}
+:root.dark input:-webkit-autofill,
+:root.dark input:-webkit-autofill:hover,
+:root.dark input:-webkit-autofill:focus,
+:root.dark textarea:-webkit-autofill,
+:root.dark select:-webkit-autofill {
+  -webkit-text-fill-color: oklch(0.93 0.008 250) !important;
+  -webkit-box-shadow: 0 0 0 1000px oklch(0.22 0.01 260) inset !important;
+  box-shadow: 0 0 0 1000px oklch(0.22 0.01 260) inset !important;
+  caret-color: oklch(0.93 0.008 250);
+}
+
 /* Chat message inputs sit on the dark sidebar — keep those readable too */
 .chat-input-dark input,
 .chat-input-dark textarea {
@@ -404,4 +428,145 @@ html {
 }
 @media (prefers-reduced-motion: reduce) {
   .bvc-diamond { animation: none; }
+}
+
+
+/* ══ Dark mode ═══════════════════════════════════════════════════════════════
+   On when the member picks Dark, or picks Match device and their phone or
+   computer is dark. Near-black surfaces with a hint of blue, cards a step
+   lighter than the page, text softened off pure white. The inline colours
+   follow through theme-vars.css.                                            */
+:root.dark {
+  --color-background: oklch(0.155 0.008 260);
+  --color-foreground: oklch(0.93 0.008 250);
+  --color-card: oklch(0.205 0.01 260);
+  --color-card-foreground: oklch(0.93 0.008 250);
+  --color-popover: oklch(0.23 0.01 260);
+  --color-popover-foreground: oklch(0.93 0.008 250);
+  --color-primary: oklch(0.66 0.13 185);
+  --color-primary-foreground: oklch(0.15 0.02 200);
+  --color-secondary: oklch(0.3 0.03 260);
+  --color-secondary-foreground: oklch(0.95 0 0);
+  --color-accent-foreground: oklch(0.18 0.04 240);
+  --color-muted: oklch(0.255 0.01 260);
+  --color-muted-foreground: oklch(0.72 0.02 250);
+  --color-border: oklch(0.3 0.01 260);
+  --color-input: oklch(0.34 0.012 260);
+  --color-ring: oklch(0.66 0.13 185);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.05), 0 2px 10px -4px rgb(0 0 0 / 0.5);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -8px rgb(0 0 0 / 0.6);
+  --shadow-overlay: 0 8px 12px -6px rgb(0 0 0 / 0.5), 0 24px 56px -12px rgb(0 0 0 / 0.7);
+}
+:root.dark body {
+  background-image:
+    radial-gradient(60rem 40rem at 110% -10%, oklch(0.55 0.14 185 / 0.07), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 110%, oklch(0.78 0.17 75 / 0.05), transparent 60%);
+}
+/* Plain Tailwind whites and greys written into pages before the tokens. */
+:root.dark .bg-white { background-color: var(--color-card); }
+:root.dark .bg-gray-50 { background-color: oklch(0.225 0.01 260); }
+:root.dark .bg-gray-100 { background-color: var(--color-muted); }
+:root.dark .bg-gray-200 { background-color: oklch(0.3 0.01 260); }
+:root.dark .text-gray-700, :root.dark .text-slate-700, :root.dark .text-slate-900 { color: oklch(0.86 0.01 250); }
+:root.dark .text-gray-600, :root.dark .text-slate-600 { color: oklch(0.78 0.01 250); }
+:root.dark .text-gray-500, :root.dark .text-slate-500 { color: oklch(0.7 0.01 250); }
+:root.dark .border-gray-200 { border-color: var(--color-border); }
+:root.dark img { color-scheme: normal; }
+
+/* ══ Christmas ═══════════════════════════════════════════════════════════════
+   Red for the buttons, evergreen for the chrome and for everything that was
+   teal, gold kept for the gold. Snow, lights and the candy stripe are drawn
+   by <ChristmasDecor />; these are the colours and the stripe.             */
+:root[data-festive="christmas"] {
+  --color-primary: oklch(0.55 0.2 25);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-ring: oklch(0.55 0.2 25);
+  --color-chart-1: oklch(0.52 0.14 150);
+  --color-chart-4: oklch(0.6 0.13 150);
+  --bvc-chrome: radial-gradient(120% 34% at 0% 0%, oklch(0.78 0.17 75 / 0.14), transparent 70%), linear-gradient(180deg, #0f4a33 0%, #0b3a28 55%, #082c1e 100%);
+}
+:root.dark[data-festive="christmas"] {
+  --color-primary: oklch(0.62 0.2 25);
+}
+/* A faint snowflake wallpaper behind the pages, like frost on a window. */
+:root[data-festive="christmas"] body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='.18' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v24M78 90h24M81.5 81.5l17 17M98.5 81.5l-17 17'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(60rem 40rem at 110% -10%, oklch(0.55 0.2 25 / 0.05), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 110%, oklch(0.52 0.14 150 / 0.06), transparent 60%);
+}
+:root[data-festive="christmas"] .bvc-nav-active {
+  background-image: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px -4px rgb(220 38 38 / 0.6) !important;
+}
+:root[data-festive="christmas"] .bvc-chrome {
+  background: var(--bvc-chrome) !important;
+}
+/* Candy-cane stripe under the phone header, and along the top of the page on
+   a desktop, where there is no header to hang it from. */
+.bvc-candy {
+  display: none;
+}
+:root[data-festive="christmas"] .bvc-candy {
+  display: block;
+  height: 5px;
+  background: repeating-linear-gradient(-45deg, #dc2626 0 12px, #ffffff 12px 24px);
+  opacity: 0.9;
+}
+
+.bvc-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  overflow: hidden;
+}
+.bvc-flake {
+  position: absolute;
+  top: -5vh;
+  color: #fff;
+  text-shadow: 0 0 3px rgb(120 160 200 / 0.6);
+  animation: bvc-fall linear infinite;
+  will-change: transform;
+}
+:root:not(.dark) .bvc-flake {
+  color: #dbeafe;
+  text-shadow: 0 0 2px rgb(59 130 246 / 0.55), 0 0 1px rgb(30 64 175 / 0.4);
+}
+@keyframes bvc-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(360deg); }
+}
+.bvc-lights {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+  height: 22px;
+  position: relative;
+}
+.bvc-lights::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 2px;
+  height: 8px;
+  border-bottom: 1.5px solid rgb(255 255 255 / 0.25);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.bvc-bulb {
+  width: 8px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: bvc-twinkle 1.6s ease-in-out infinite;
+}
+@keyframes bvc-twinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+  50% { opacity: 0.45; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bvc-flake, .bvc-bulb { animation: none; }
+  .bvc-snow { display: none; }
 }

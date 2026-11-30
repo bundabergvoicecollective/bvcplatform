@@ -45,7 +45,7 @@ import BVCLayout from "@/components/BVCLayout";
 import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 
-const TEAL = "oklch(0.6 0.12 195)";
+const TEAL = "var(--ka-06-012-195)";
 const GOLD = "oklch(0.78 0.17 75)";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -355,7 +355,7 @@ function MediaCarousel({
               style={{
                 width: i === current ? 16 : 6,
                 height: 6,
-                background: i === current ? "white" : "rgba(255,255,255,0.5)",
+                background: i === current ? "var(--ks-white)" : "rgba(255,255,255,0.5)",
               }}
             />
           ))}

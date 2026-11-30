@@ -127,9 +127,9 @@ function AttachmentUpload({
     <div>
       <Label>Attachment (optional)</Label>
       {value ? (
-        <div className="mt-1 flex items-center gap-2 p-2.5 rounded-lg border" style={{ borderColor: "oklch(0.88 0.02 240)" }}>
-          <span style={{ color: "oklch(0.55 0.14 185)" }}><AttachmentIcon type={value.type} className="w-4 h-4 shrink-0" /></span>
-          <span className="flex-1 text-sm truncate" style={{ color: "oklch(0.35 0.04 240)" }}>{value.name}</span>
+        <div className="mt-1 flex items-center gap-2 p-2.5 rounded-lg border" style={{ borderColor: "var(--kb-088-002-240)" }}>
+          <span style={{ color: "var(--ka-055-014-185)" }}><AttachmentIcon type={value.type} className="w-4 h-4 shrink-0" /></span>
+          <span className="flex-1 text-sm truncate" style={{ color: "var(--kt-035-004-240)" }}>{value.name}</span>
           <button
             type="button"
             onClick={onClear}
@@ -146,7 +146,7 @@ function AttachmentUpload({
           onClick={() => fileRef.current?.click()}
           disabled={upload.isPending}
           className="mt-1 w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 border-dashed text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/40"
-          style={{ borderColor: "oklch(0.88 0.02 240)", color: "oklch(0.52 0.03 240)" }}
+          style={{ borderColor: "var(--kb-088-002-240)", color: "var(--kt-052-003-240)" }}
         >
           <Paperclip className="w-4 h-4" />
           {upload.isPending ? "Uploading..." : "Attach image, video, or document"}
@@ -254,11 +254,11 @@ function AnnouncementAttachment({ a }: { a: { attachmentUrl?: string | null; att
       target="_blank"
       rel="noopener noreferrer"
       className="mt-3 flex items-center gap-2.5 px-3 py-2.5 rounded-lg border transition-colors hover:bg-gray-50"
-      style={{ borderColor: "oklch(0.88 0.02 240)", color: "oklch(0.35 0.04 240)" }}
+      style={{ borderColor: "var(--kb-088-002-240)", color: "var(--kt-035-004-240)" }}
     >
-      <FileText className="w-4 h-4 shrink-0" style={{ color: "oklch(0.55 0.14 185)" }} />
+      <FileText className="w-4 h-4 shrink-0" style={{ color: "var(--ka-055-014-185)" }} />
       <span className="flex-1 text-sm truncate">{a.attachmentName ?? "Download attachment"}</span>
-      <Download className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.65 0.02 240)" }} />
+      <Download className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--kt-065-002-240)" }} />
     </a>
   );
 }
@@ -278,7 +278,7 @@ function ViewersDialog({ announcementId, viewCount, title }: { announcementId: n
       <DialogTrigger asChild>
         <button
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all hover:opacity-80 active:scale-95"
-          style={{ background: "oklch(0.94 0.06 185)", color: "oklch(0.35 0.10 185)" }}
+          style={{ background: "var(--ks-094-006-185)", color: "var(--kt-035-010-185)" }}
           title="See who viewed this announcement"
         >
           <Users className="w-3 h-3" />
@@ -288,10 +288,10 @@ function ViewersDialog({ announcementId, viewCount, title }: { announcementId: n
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Eye className="w-4 h-4" style={{ color: "oklch(0.55 0.14 185)" }} />
+            <Eye className="w-4 h-4" style={{ color: "var(--ka-055-014-185)" }} />
             Viewed by
           </DialogTitle>
-          <p className="text-xs mt-0.5 truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <p className="text-xs mt-0.5 truncate" style={{ color: "var(--kt-052-003-240)" }}>
             {title}
           </p>
         </DialogHeader>
@@ -311,8 +311,8 @@ function ViewersDialog({ announcementId, viewCount, title }: { announcementId: n
         ) : !viewers || viewers.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10 gap-2">
             <Eye className="w-8 h-8" style={{ color: "oklch(0.78 0.17 75)" }} />
-            <p className="text-sm font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>No views yet</p>
-            <p className="text-xs text-center" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm font-medium" style={{ color: "var(--kt-022-007-240)" }}>No views yet</p>
+            <p className="text-xs text-center" style={{ color: "var(--kt-052-003-240)" }}>
               Members who open this announcement will appear here.
             </p>
           </div>
@@ -323,15 +323,15 @@ function ViewersDialog({ announcementId, viewCount, title }: { announcementId: n
                 <div key={v.userId} className="flex items-center gap-3">
                   <Avatar className="w-8 h-8 shrink-0">
                     {v.avatarUrl && <AvatarImage src={v.avatarUrl} alt={getDisplayName(v)} />}
-                    <AvatarFallback className="text-xs font-semibold" style={{ background: "oklch(0.94 0.06 185)", color: "oklch(0.35 0.10 185)" }}>
+                    <AvatarFallback className="text-xs font-semibold" style={{ background: "var(--ks-094-006-185)", color: "var(--kt-035-010-185)" }}>
                       {getInitials(v)}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+                    <p className="text-sm font-medium truncate" style={{ color: "var(--kt-022-007-240)" }}>
                       {getDisplayName(v)}
                     </p>
-                    <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+                    <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                       {format(new Date(v.readAt), "d MMM yyyy · h:mm a")}
                     </p>
                   </div>
@@ -341,7 +341,7 @@ function ViewersDialog({ announcementId, viewCount, title }: { announcementId: n
           </ScrollArea>
         )}
 
-        <p className="text-xs pt-1 border-t" style={{ color: "oklch(0.65 0.02 240)", borderColor: "oklch(0.92 0.01 240)" }}>
+        <p className="text-xs pt-1 border-t" style={{ color: "var(--kt-065-002-240)", borderColor: "var(--kb-092-001-240)" }}>
           {viewers?.length ?? 0} {viewers?.length === 1 ? "member has" : "members have"} viewed this announcement
         </p>
       </DialogContent>
@@ -413,7 +413,7 @@ function EditAnnouncementDialog({ announcement, onUpdated }: { announcement: any
       <DialogTrigger asChild>
         <button
           className="p-1.5 rounded-md hover:bg-blue-50 transition-colors"
-          style={{ color: "oklch(0.55 0.14 185)" }}
+          style={{ color: "var(--ka-055-014-185)" }}
           title="Edit announcement"
         >
           <Pencil className="w-3.5 h-3.5" />
@@ -454,7 +454,7 @@ function EditAnnouncementDialog({ announcement, onUpdated }: { announcement: any
           />
           <Button
             className="w-full font-semibold"
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
             disabled={!title || !body || update.isPending}
             onClick={handleSave}
           >
@@ -504,7 +504,7 @@ function CreateAnnouncementDialog({ onCreated }: { onCreated: () => void }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center gap-2 font-semibold" style={{ background: "oklch(0.55 0.14 185)", color: "white" }}>
+        <Button className="flex items-center gap-2 font-semibold" style={{ background: "var(--ka-055-014-185)", color: "white" }}>
           <Plus className="w-4 h-4" /> New Announcement
         </Button>
       </DialogTrigger>
@@ -543,7 +543,7 @@ function CreateAnnouncementDialog({ onCreated }: { onCreated: () => void }) {
           />
           <Button
             className="w-full font-semibold"
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
             disabled={!title || !body || create.isPending}
             onClick={handleCreate}
           >
@@ -613,10 +613,10 @@ export default function Announcements() {
         {/* Page header */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Announcements
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               {isAdmin
                 ? "Post updates, events, and rehearsal notices for all members."
                 : "Stay up to date with the latest from your choir director."}
@@ -634,7 +634,7 @@ export default function Announcements() {
               {unreadAnnouncementsCount > 0 && (
                 <span
                   className="ml-1 w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                 >
                   {unreadAnnouncementsCount}
                 </span>
@@ -664,9 +664,9 @@ export default function Announcements() {
               <Card className="border-0 shadow-sm">
                 <CardContent className="flex flex-col items-center justify-center py-16 gap-3">
                   <Megaphone className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-                  <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>No announcements yet</p>
+                  <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>No announcements yet</p>
                   {isAdmin && (
-                    <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>Post your first announcement above.</p>
+                    <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>Post your first announcement above.</p>
                   )}
                 </CardContent>
               </Card>
@@ -691,10 +691,10 @@ export default function Announcements() {
                         <div className="flex items-start justify-between gap-3 mb-2">
                           <div className="flex items-center gap-2 flex-wrap">
                             {a.pinned && <Pin className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.78 0.17 75)" }} />}
-                            <h3 className="font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>{a.title}</h3>
+                            <h3 className="font-semibold" style={{ color: "var(--kt-022-007-240)" }}>{a.title}</h3>
                             <Badge className="text-xs" style={{ background: style.bg, color: style.text }}>{style.label}</Badge>
                             {!a.isRead && (
-                              <Badge className="text-xs" style={{ background: "oklch(0.94 0.06 185)", color: "oklch(0.35 0.10 185)" }}>New</Badge>
+                              <Badge className="text-xs" style={{ background: "var(--ks-094-006-185)", color: "var(--kt-035-010-185)" }}>New</Badge>
                             )}
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -702,7 +702,7 @@ export default function Announcements() {
                               <button
                                 onClick={() => markRead.mutate({ announcementId: a.id })}
                                 className="p-1.5 rounded-md hover:bg-blue-50 transition-colors"
-                                style={{ color: "oklch(0.55 0.14 185)" }}
+                                style={{ color: "var(--ka-055-014-185)" }}
                                 title="Mark as read"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -722,11 +722,11 @@ export default function Announcements() {
                             )}
                           </div>
                         </div>
-                        <p className="text-sm whitespace-pre-wrap" style={{ color: "oklch(0.35 0.04 240)" }}>{a.body}</p>
+                        <p className="text-sm whitespace-pre-wrap" style={{ color: "var(--kt-035-004-240)" }}>{a.body}</p>
                         {/* Attachment display */}
                         <AnnouncementAttachment a={a} />
                         <div className="flex items-center justify-between mt-3 gap-3 flex-wrap">
-                          <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+                          <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                             {format(new Date(a.createdAt), "EEEE, d MMMM yyyy · h:mm a")}
                           </p>
                           {isAdmin && (

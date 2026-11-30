@@ -11,8 +11,8 @@ import BVCLayout from "@/components/BVCLayout";
 import { getDisplayName } from "@shared/const";
 
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
 
 function statusBadge(status: string) {
   switch (status) {
@@ -113,7 +113,7 @@ export default function Payments() {
             <h1 className="text-2xl font-display font-bold" style={{ color: NAVY }}>
               Pass Payments
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               Purchase a rehearsal pass securely via Square. Sessions are <strong>added to your existing balance</strong> — for example, buying a 10-pass when you have 5 remaining gives you 15 sessions.
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function Payments() {
                   <CardTitle className="text-lg font-bold" style={{ color: NAVY }}>
                     {p.name}
                   </CardTitle>
-                  <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                     {p.description}
                   </p>
                 </CardHeader>
@@ -161,7 +161,7 @@ export default function Payments() {
                       <span className="text-3xl font-bold" style={{ color: NAVY }}>
                         ${(p.amountCents / 100).toFixed(2)}
                       </span>
-                      <span className="text-sm ml-1 uppercase" style={{ color: "oklch(0.52 0.03 240)" }}>
+                      <span className="text-sm ml-1 uppercase" style={{ color: "var(--kt-052-003-240)" }}>
                         {p.currency}
                       </span>
                     </div>
@@ -178,7 +178,7 @@ export default function Payments() {
                     <ShoppingCart className="w-4 h-4 mr-2" />
                     {checkingOut === p.key ? "Opening checkout…" : "Buy Now"}
                   </Button>
-                  <p className="text-xs text-center mt-2" style={{ color: "oklch(0.65 0.02 240)" }}>
+                  <p className="text-xs text-center mt-2" style={{ color: "var(--kt-065-002-240)" }}>
                     Sessions top up your existing balance.
                   </p>
                 </CardContent>
@@ -197,7 +197,7 @@ export default function Payments() {
           </CardHeader>
           <CardContent>
             {!orders || orders.length === 0 ? (
-              <div className="text-center py-10" style={{ color: "oklch(0.65 0.02 240)" }}>
+              <div className="text-center py-10" style={{ color: "var(--kt-065-002-240)" }}>
                 <CreditCard className="w-10 h-10 mx-auto mb-3 opacity-30" />
                 <p className="text-sm">No orders yet.</p>
               </div>
@@ -205,7 +205,7 @@ export default function Payments() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+                    <tr className="border-b" style={{ borderColor: "var(--kb-092-001-240)" }}>
                       {user?.role === "admin" && (
                         <th className="text-left py-2 px-3 font-semibold" style={{ color: NAVY }}>Member</th>
                       )}
@@ -220,11 +220,11 @@ export default function Payments() {
                   </thead>
                   <tbody>
                     {orders.map((o: any) => (
-                      <tr key={o.id} className="border-b last:border-0" style={{ borderColor: "oklch(0.95 0.005 240)" }}>
+                      <tr key={o.id} className="border-b last:border-0" style={{ borderColor: "var(--kb-095-0005-240)" }}>
                         {user?.role === "admin" && (
                           <td className="py-2.5 px-3" style={{ color: NAVY }}>
                             <div className="font-medium">{getDisplayName({ name: o.userName, firstName: o.userFirstName, lastName: o.userLastName, email: o.userEmail }, "—")}</div>
-                            <div className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{o.userEmail}</div>
+                            <div className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{o.userEmail}</div>
                           </td>
                         )}
                         <td className="py-2.5 px-3 font-medium capitalize" style={{ color: NAVY }}>
@@ -234,7 +234,7 @@ export default function Payments() {
                           ${(o.amountCents / 100).toFixed(2)} {o.currency?.toUpperCase()}
                         </td>
                         <td className="py-2.5 px-3">{statusBadge(o.status)}</td>
-                        <td className="py-2.5 px-3" style={{ color: "oklch(0.52 0.03 240)" }}>
+                        <td className="py-2.5 px-3" style={{ color: "var(--kt-052-003-240)" }}>
                           {new Date(o.createdAt).toLocaleDateString("en-AU")}
                         </td>
                         {user?.role === "admin" && (
@@ -255,7 +255,7 @@ export default function Payments() {
                                 {activatingId === o.id ? "Activating…" : "Activate"}
                               </Button>
                             ) : (
-                              <span className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>—</span>
+                              <span className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>—</span>
                             )}
                           </td>
                         )}

@@ -95,7 +95,7 @@ function UploadDialog({ onUploaded }: { onUploaded: () => void }) {
       <DialogTrigger asChild>
         <Button
           className="flex items-center gap-2 font-semibold"
-          style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+          style={{ background: "var(--ka-055-014-185)", color: "white" }}
         >
           <Upload className="w-4 h-4" /> Upload File
         </Button>
@@ -145,7 +145,7 @@ function UploadDialog({ onUploaded }: { onUploaded: () => void }) {
               onClick={() => fileRef.current?.click()}
             >
               <Upload className="w-6 h-6 mx-auto mb-2" style={{ color: "oklch(0.78 0.17 75)" }} />
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 {file ? file.name : "Click to select a file (PDF, Word, audio, etc.)"}
               </p>
               <input
@@ -160,16 +160,16 @@ function UploadDialog({ onUploaded }: { onUploaded: () => void }) {
           {/* Progress bar — shown while uploading */}
           {uploading && (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <div className="flex items-center justify-between text-xs" style={{ color: "var(--kt-052-003-240)" }}>
                 <span>{done ? "Upload complete!" : `Uploading… ${progress}%`}</span>
-                {done && <CheckCircle2 className="w-4 h-4" style={{ color: "oklch(0.55 0.14 185)" }} />}
+                {done && <CheckCircle2 className="w-4 h-4" style={{ color: "var(--ka-055-014-185)" }} />}
               </div>
               <Progress value={progress} className="h-2" />
             </div>
           )}
           <Button
             className="w-full font-semibold"
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
             disabled={!title || !file || uploading}
             onClick={handleUpload}
           >
@@ -201,11 +201,11 @@ function AudioPlayer({ url, fileName }: { url: string; fileName: string }) {
       <button
         onClick={toggle}
         className="w-8 h-8 rounded-full flex items-center justify-center transition-transform active:scale-95"
-        style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+        style={{ background: "var(--ka-055-014-185)", color: "white" }}
       >
         {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
       </button>
-      <span className="text-xs truncate max-w-[120px]" style={{ color: "oklch(0.52 0.03 240)" }}>
+      <span className="text-xs truncate max-w-[120px]" style={{ color: "var(--kt-052-003-240)" }}>
         {playing ? "Playing..." : "Preview"}
       </span>
     </div>
@@ -269,7 +269,7 @@ function EditLibraryDialog({ item, onSaved }: { item: any; onSaved: () => void }
       <button
         onClick={() => setOpen(true)}
         className="p-1 rounded hover:bg-blue-50 transition-colors"
-        style={{ color: "oklch(0.45 0.14 240)" }}
+        style={{ color: "var(--kt-045-014-240)" }}
         title="Edit"
       >
         <Pencil className="w-3.5 h-3.5" />
@@ -307,7 +307,7 @@ function EditLibraryDialog({ item, onSaved }: { item: any; onSaved: () => void }
               onClick={() => fileRef.current?.click()}
             >
               <Upload className="w-5 h-5 mx-auto mb-1" style={{ color: "oklch(0.78 0.17 75)" }} />
-              <p className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
                 {newFile ? newFile.name : `Current: ${item.fileName} — click to replace`}
               </p>
               <input
@@ -321,7 +321,7 @@ function EditLibraryDialog({ item, onSaved }: { item: any; onSaved: () => void }
           </div>
           <Button
             className="w-full font-semibold"
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
             disabled={!title.trim() || uploading}
             onClick={handleSave}
           >
@@ -361,21 +361,21 @@ function LibraryItemCard({
           <div
             className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
             style={{
-              background: isAudio ? "oklch(0.94 0.06 185)" : "oklch(0.97 0.04 75)",
+              background: isAudio ? "var(--ks-094-006-185)" : "var(--ks-097-004-75)",
             }}
           >
             {isAudio ? (
-              <Music2 className="w-5 h-5" style={{ color: "oklch(0.55 0.14 185)" }} />
+              <Music2 className="w-5 h-5" style={{ color: "var(--ka-055-014-185)" }} />
             ) : (
               <FileText className="w-5 h-5" style={{ color: "oklch(0.78 0.17 75)" }} />
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-sm truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <p className="font-semibold text-sm truncate" style={{ color: "var(--kt-022-007-240)" }}>
               {item.title}
             </p>
             {item.artist && (
-              <p className="text-xs truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-xs truncate" style={{ color: "var(--kt-052-003-240)" }}>
                 {item.artist}
               </p>
             )}
@@ -384,7 +384,7 @@ function LibraryItemCard({
                 className="text-xs"
                 style={{
                   background: isAudio
-                    ? "oklch(0.94 0.06 185)"
+                    ? "var(--ks-094-006-185)"
                     : item.type === "chord_chart"
                     ? "oklch(0.94 0.05 300)"
                     : item.type === "lyrics"
@@ -401,14 +401,14 @@ function LibraryItemCard({
               >
                 {isAudio ? "Backing Track" : item.type === "chord_chart" ? "Chord Chart" : item.type === "lyrics" ? "Lyrics" : "Sheet Music"}
               </Badge>
-              <span className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+              <span className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                 {format(new Date(item.createdAt), "d MMM yyyy")}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 mt-3 pt-3 border-t" style={{ borderColor: "oklch(0.94 0.01 240)" }}>
+        <div className="flex items-center gap-2 mt-3 pt-3 border-t" style={{ borderColor: "var(--kb-094-001-240)" }}>
           {isAudio ? (
             <AudioPlayer url={item.fileUrl} fileName={item.fileName} />
           ) : (
@@ -417,7 +417,7 @@ function LibraryItemCard({
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs font-medium"
-              style={{ color: "oklch(0.55 0.14 185)" }}
+              style={{ color: "var(--ka-055-014-185)" }}
             >
               <FileText className="w-3.5 h-3.5" />
               View PDF
@@ -427,7 +427,7 @@ function LibraryItemCard({
             href={item.fileUrl}
             download={item.fileName}
             className="flex items-center gap-1.5 text-xs font-medium ml-auto"
-            style={{ color: "oklch(0.52 0.03 240)" }}
+            style={{ color: "var(--kt-052-003-240)" }}
           >
             <Download className="w-3.5 h-3.5" />
             Download
@@ -498,10 +498,10 @@ export default function Library() {
       <div className="space-y-6">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Music Library
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               Sheet music and backing tracks for the choir.
             </p>
           </div>
@@ -510,7 +510,7 @@ export default function Library() {
 
         <div className="flex gap-2 flex-wrap">
           <div className="relative flex-1 min-w-[180px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "oklch(0.65 0.02 240)" }} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--kt-065-002-240)" }} />
             <Input
               placeholder="Search by title or artist..."
               value={search}
@@ -520,7 +520,7 @@ export default function Library() {
           </div>
           <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
             <SelectTrigger className="w-[180px] gap-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.55 0.14 185)" }} />
+              <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--ka-055-014-185)" }} />
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
             <SelectContent>
@@ -565,11 +565,11 @@ export default function Library() {
                     <Card className="border-0 shadow-sm">
                       <CardContent className="flex flex-col items-center justify-center py-16 gap-3">
                         <Music2 className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-                        <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>
+                        <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>
                           {search ? "No results found" : "No files yet"}
                         </p>
                         {isAdmin && !search && (
-                          <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                          <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                             Upload your first file using the button above.
                           </p>
                         )}

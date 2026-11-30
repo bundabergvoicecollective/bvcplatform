@@ -19,10 +19,10 @@ export default function Notifications() {
       <div className="space-y-6">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Notifications
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               {unreadCount > 0 ? `${unreadCount} unread notification${unreadCount !== 1 ? "s" : ""}` : "All caught up!"}
             </p>
           </div>
@@ -33,21 +33,21 @@ export default function Notifications() {
             this card used to be hidden from exactly the people who needed
             telling what to do about it. It now shows the way in instead. */}
         {push.needsInstall && (
-          <Card className="border-0 shadow-sm" style={{ background: "oklch(0.97 0.02 185)" }}>
+          <Card className="border-0 shadow-sm" style={{ background: "var(--ks-097-002-185)" }}>
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ background: "oklch(0.35 0.10 185)" }}>
                   <Smartphone className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-medium text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>
+                  <p className="font-medium text-sm" style={{ color: "var(--kt-022-007-240)" }}>
                     Add BVC to your Home Screen to get notifications
                   </p>
-                  <p className="text-xs mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <p className="text-xs mt-1" style={{ color: "var(--kt-052-003-240)" }}>
                     On an iPhone or iPad, Apple only allows notifications once the
                     app is saved to your Home Screen. It takes a moment:
                   </p>
-                  <ol className="text-xs mt-2 space-y-1 list-decimal pl-4" style={{ color: "oklch(0.35 0.04 240)" }}>
+                  <ol className="text-xs mt-2 space-y-1 list-decimal pl-4" style={{ color: "var(--kt-035-004-240)" }}>
                     <li>Tap the <strong>Share</strong> button at the bottom of Safari — the square with an arrow pointing up.</li>
                     <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
                     <li>Tap <strong>Add</strong>.</li>
@@ -71,7 +71,7 @@ export default function Notifications() {
             instead of a dead button, and the button is never disabled for a
             reason the member cannot see. */}
         {push.supported && !push.needsInstall && (
-          <Card className="border-0 shadow-sm" style={{ background: blocked ? "oklch(0.97 0.03 60)" : "oklch(0.97 0.02 185)" }}>
+          <Card className="border-0 shadow-sm" style={{ background: blocked ? "var(--ks-097-003-60)" : "var(--ks-097-002-185)" }}>
             <CardContent className="p-4 flex items-start justify-between gap-4 flex-wrap sm:flex-nowrap">
               <div className="flex items-start gap-3 min-w-0">
                 <div
@@ -81,14 +81,14 @@ export default function Notifications() {
                   {blocked ? <BellOff className="w-4 h-4 text-white" /> : <Smartphone className="w-4 h-4 text-white" />}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-medium text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>
+                  <p className="font-medium text-sm" style={{ color: "var(--kt-022-007-240)" }}>
                     {blocked
                       ? "Notifications are blocked on this phone"
                       : push.subscribed
                         ? "Push notifications are on"
                         : "Enable push notifications"}
                   </p>
-                  <p className="text-xs mt-0.5 leading-snug" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <p className="text-xs mt-0.5 leading-snug" style={{ color: "var(--kt-052-003-240)" }}>
                     {blocked
                       ? <>Your phone was told no at some point, and it will not ask again. {howToUnblock()} Then come back here — this page notices by itself.</>
                       : push.subscribed

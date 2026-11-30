@@ -110,7 +110,7 @@ function CartDrawer({
               className="w-full"
               onClick={onCheckout}
               disabled={isCheckingOut}
-              style={{ background: "oklch(0.55 0.14 185)", color: "white", position: "relative", zIndex: 60 }}
+              style={{ background: "var(--ka-055-014-185)", color: "white", position: "relative", zIndex: 60 }}
             >
               {isCheckingOut ? "Redirecting…" : "Checkout"}
             </Button>
@@ -348,12 +348,12 @@ export default function Shop() {
     return (
       <BVCLayout>
       <div className="max-w-md mx-auto text-center py-20 space-y-5">
-        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ background: "oklch(0.93 0.07 185)" }}>
-          <CheckCircle2 className="w-9 h-9" style={{ color: "oklch(0.45 0.14 185)" }} />
+        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ background: "var(--ks-093-007-185)" }}>
+          <CheckCircle2 className="w-9 h-9" style={{ color: "var(--ka-045-014-185)" }} />
         </div>
         <h1 className="text-2xl font-bold">Order Confirmed!</h1>
         <p className="text-muted-foreground">Thank you for your purchase. You'll receive a confirmation email shortly, and we'll be in touch with delivery details.</p>
-        <Button onClick={() => navigate("/shop")} style={{ background: "oklch(0.55 0.14 185)", color: "white" }}>
+        <Button onClick={() => navigate("/shop")} style={{ background: "var(--ka-055-014-185)", color: "white" }}>
           Back to Shop
         </Button>
       </div>
@@ -454,7 +454,7 @@ export default function Shop() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold font-display" style={{ color: "oklch(0.25 0.05 240)" }}>BVC Shop</h1>
+          <h1 className="text-2xl font-bold font-display" style={{ color: "var(--kt-025-005-240)" }}>BVC Shop</h1>
           <p className="text-muted-foreground text-sm mt-0.5">Official Bundaberg Voice Collective merchandise</p>
         </div>
         <div className="flex items-center gap-2">
@@ -478,7 +478,7 @@ export default function Shop() {
             size="sm"
             className="relative"
             onClick={() => setCartOpen(true)}
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
           >
             <ShoppingCart className="w-4 h-4 mr-1" />
             Cart
@@ -579,7 +579,7 @@ export default function Shop() {
                     )}
                   </div>
 
-                  <p className="text-base font-bold" style={{ color: "oklch(0.45 0.14 185)" }}>
+                  <p className="text-base font-bold" style={{ color: "var(--ka-045-014-185)" }}>
                     {formatPrice(product.priceCents)}
                   </p>
 
@@ -605,7 +605,7 @@ export default function Shop() {
                       <Button
                         size="sm"
                         className="flex-1 text-xs"
-                        style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                        style={{ background: "var(--ka-055-014-185)", color: "white" }}
                         onClick={() => {
                           if (hasVariants && !selectedVariant) {
                             toast.error("Please select a size / option first");

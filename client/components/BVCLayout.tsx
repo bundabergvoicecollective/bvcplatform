@@ -1,4 +1,6 @@
 import * as React from "react";
+import { Snowfall, ChristmasLights } from "./ChristmasDecor";
+import { SidebarAppearance } from "./AppearanceControls";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
@@ -72,7 +74,7 @@ const SIDEBAR_BORDER = "rgb(255 255 255 / 0.07)";
 const SIDEBAR_TEXT_MUTED = "#8b8b94";
 const SIDEBAR_TEXT = "#d4d4d8";
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
+const TEAL = "var(--ka-055-014-185)";
 
 export default function BVCLayout({ children, noPadding }: { children: React.ReactNode; noPadding?: boolean }) {
   const { user, loading, logout } = useAuth();
@@ -148,7 +150,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
     .map((n, i, all) => ({ ...n, heading: n.group && n.group !== all[i - 1]?.group ? n.group : undefined }));
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full" style={{ background: SIDEBAR_BG, backgroundImage: SIDEBAR_GRADIENT }}>
+    <div className="bvc-chrome flex flex-col h-full" style={{ background: SIDEBAR_BG, backgroundImage: SIDEBAR_GRADIENT }}>
       {/* Logo */}
       <div
         className="flex items-center gap-3 px-5 py-5 border-b"
@@ -166,6 +168,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
           Bundaberg<br />Voice Collective
         </span>
       </div>
+      <ChristmasLights />
 
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
@@ -197,7 +200,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
                 "[transition:background-color_var(--dur-fast)_var(--ease-bvc),color_var(--dur-fast)_var(--ease-bvc),transform_var(--dur-fast)_var(--ease-bvc)]",
                 "active:scale-[0.98]",
                 active
-                  ? "font-semibold [box-shadow:0_4px_14px_-4px_oklch(0.78_0.17_75_/_0.55)]"
+                  ? "bvc-nav-active font-semibold [box-shadow:0_4px_14px_-4px_oklch(0.78_0.17_75_/_0.55)]"
                   : "hover:bg-white/[0.06] hover:text-white",
               )}
               style={
@@ -242,6 +245,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
 
       {/* User footer */}
       <div className="px-3 py-3 border-t" style={{ borderColor: SIDEBAR_BORDER }}>
+        <SidebarAppearance />
         <div className="flex items-center gap-3 mb-2 px-2 py-2 rounded-xl bg-white/[0.04]">
           {(user as any).avatarUrl ? (
             <img
@@ -281,8 +285,9 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
   return (
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
+      <Snowfall />
       <aside
-        className="hidden md:flex flex-col w-60 shrink-0 fixed inset-y-0 left-0 z-30"
+        className="bvc-chrome hidden md:flex flex-col w-60 shrink-0 fixed inset-y-0 left-0 z-30"
         style={{ background: SIDEBAR_BG, backgroundImage: SIDEBAR_GRADIENT }}
       >
         <SidebarContent />
@@ -296,7 +301,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
             onClick={() => setSidebarOpen(false)}
           />
           <aside
-            className="relative z-50 w-64 flex flex-col animate-slide-in-left [box-shadow:var(--shadow-overlay)]"
+            className="bvc-chrome relative z-50 w-64 flex flex-col animate-slide-in-left [box-shadow:var(--shadow-overlay)]"
             style={{ background: SIDEBAR_BG, backgroundImage: SIDEBAR_GRADIENT }}
           >
             <button
@@ -319,7 +324,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
             the logo clear of the clock when BVC is opened from the Home
             Screen, where the page runs up under the status bar. */}
         <header
-          className="md:hidden flex items-center justify-between px-4 h-14 box-content pt-[env(safe-area-inset-top)] sticky top-0 z-20 glass border-b"
+          className="bvc-chrome md:hidden flex items-center justify-between px-4 h-14 box-content pt-[env(safe-area-inset-top)] sticky top-0 z-20 glass border-b"
           style={{ borderColor: SIDEBAR_BORDER }}
         >
           <button
@@ -368,6 +373,9 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
             have turned notifications on, or dismissed it this week. */}
         {/* An admin who has put their rights down needs telling why half the
             app has vanished, and needs the way back without hunting. */}
+        {/* Candy-cane stripe, Christmas theme only (display:none otherwise).
+            Sticky under the phone header; on a desktop it runs along the top. */}
+        <div className="bvc-candy sticky top-[calc(3.5rem+env(safe-area-inset-top))] md:top-0 z-20" aria-hidden="true" />
         <AdminViewingAsMember user={user} />
         <NotificationPrompt />
 

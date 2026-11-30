@@ -56,7 +56,7 @@ export default function Home() {
           size="lg"
           onClick={() => (window.location.href = getLoginUrl())}
           className="text-lg px-10 py-6 font-semibold shadow-xl transition-transform active:scale-95"
-          style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+          style={{ background: "var(--ka-055-014-185)", color: "white" }}
         >
           Get Started
         </Button>

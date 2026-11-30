@@ -27,7 +27,7 @@ import { sanitizeRichText } from "./RichText";
  * out again without clearing the box. Line breaks in what they paste are kept.
  */
 
-const TEAL = "oklch(0.45 0.12 185)";
+const TEAL = "var(--ka-045-012-185)";
 
 type Props = {
   value: string;
@@ -159,7 +159,7 @@ export function RichTextEditor({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className="h-8 w-8 inline-flex items-center justify-center rounded-md transition-colors disabled:opacity-40"
-      style={{ color: "oklch(0.35 0.04 240)" }}
+      style={{ color: "var(--kt-035-004-240)" }}
       onMouseEnter={(e) => (e.currentTarget.style.background = "oklch(0.94 0.01 240)")}
       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
     >
@@ -170,18 +170,18 @@ export function RichTextEditor({
   return (
     <div
       className="rounded-lg border overflow-hidden"
-      style={{ borderColor: "oklch(0.88 0.02 240)", background: "white" }}
+      style={{ borderColor: "var(--kb-088-002-240)", background: "var(--ks-white)" }}
     >
       <div
         className="flex items-center gap-0.5 px-1.5 py-1 border-b"
-        style={{ borderColor: "oklch(0.92 0.02 240)", background: "oklch(0.985 0.005 240)" }}
+        style={{ borderColor: "var(--kb-092-002-240)", background: "var(--ks-0985-0005-240)" }}
       >
         <Btn onClick={() => run("bold")} title="Bold"><Bold className="w-4 h-4" /></Btn>
         <Btn onClick={() => run("italic")} title="Italic"><Italic className="w-4 h-4" /></Btn>
-        <div className="w-px h-5 mx-1" style={{ background: "oklch(0.90 0.02 240)" }} />
+        <div className="w-px h-5 mx-1" style={{ background: "var(--ks-090-002-240)" }} />
         <Btn onClick={() => run("insertUnorderedList")} title="Bullet points"><List className="w-4 h-4" /></Btn>
         <Btn onClick={() => run("insertOrderedList")} title="Numbered list"><ListOrdered className="w-4 h-4" /></Btn>
-        <div className="w-px h-5 mx-1" style={{ background: "oklch(0.90 0.02 240)" }} />
+        <div className="w-px h-5 mx-1" style={{ background: "var(--ks-090-002-240)" }} />
         <Btn onClick={() => fileRef.current?.click()} title="Add a photo" disabled={uploading}>
           {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
         </Btn>
@@ -201,7 +201,7 @@ export function RichTextEditor({
         onBlur={emit}
         onPaste={handlePaste}
         className="bvc-rich bvc-rich-editor px-3 py-2.5 text-sm overflow-y-auto"
-        style={{ minHeight, maxHeight: 420, color: "oklch(0.25 0.03 240)", lineHeight: 1.55 }}
+        style={{ minHeight, maxHeight: 420, color: "var(--kt-025-003-240)", lineHeight: 1.55 }}
       />
 
       <input
@@ -214,7 +214,7 @@ export function RichTextEditor({
           if (f) void insertImage(f);
         }}
       />
-      <p className="px-3 py-1.5 text-xs border-t" style={{ borderColor: "oklch(0.94 0.01 240)", color: "oklch(0.55 0.02 240)", background: "oklch(0.99 0.003 240)" }}>
+      <p className="px-3 py-1.5 text-xs border-t" style={{ borderColor: "var(--kb-094-001-240)", color: "var(--kt-055-002-240)", background: "var(--ks-099-0003-240)" }}>
         Enter starts a new line. Use the buttons for bold, bullet points and photos — pasted text keeps its line breaks but drops other formatting.
       </p>
     </div>

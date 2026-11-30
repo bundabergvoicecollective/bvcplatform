@@ -25,8 +25,8 @@ import { ChevronDown, ChevronUp, Phone, Mail, UserX, Clock } from "lucide-react"
  * while taking a roll.
  */
 
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 
 const fmt = (ymd: string | null) =>
   ymd
@@ -42,12 +42,12 @@ function Contact({ m }: { m: Member }) {
   return (
     <span className="flex flex-wrap gap-x-3 gap-y-1 mt-1">
       {m.phone && (
-        <a href={`tel:${m.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "oklch(0.45 0.12 185)" }}>
+        <a href={`tel:${m.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--ka-045-012-185)" }}>
           <Phone className="size-3.5" /> {m.phone}
         </a>
       )}
       {m.email && (
-        <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1 text-sm font-medium min-w-0 break-all" style={{ color: "oklch(0.45 0.12 185)" }}>
+        <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1 text-sm font-medium min-w-0 break-all" style={{ color: "var(--ka-045-012-185)" }}>
           <Mail className="size-3.5 shrink-0" /> {m.email}
         </a>
       )}
@@ -84,7 +84,7 @@ function Row({ m, kind }: { m: Member; kind: "quiet" | "never" }) {
           <Badge variant="outline" style={{ color: MUTED }}>No sessions</Badge>
         )}
         {kind === "never" && (m.remaining > 0 || recentSignIn) && (
-          <Badge className="border-0" style={{ background: "oklch(0.95 0.05 80)", color: "oklch(0.42 0.12 70)" }}>
+          <Badge className="border-0" style={{ background: "var(--ks-095-005-80)", color: "var(--kt-042-012-70)" }}>
             Ask about
           </Badge>
         )}
@@ -113,7 +113,7 @@ export default function NotSeenLately() {
         className="w-full flex items-center gap-3 p-4 text-left"
         aria-expanded={open}
       >
-        <span className="size-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: "oklch(0.95 0.04 80)" }}>
+        <span className="size-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: "var(--ks-095-004-80)" }}>
           <Clock className="size-5" style={{ color: "oklch(0.55 0.13 70)" }} />
         </span>
         <span className="flex-1 min-w-0">
@@ -129,7 +129,7 @@ export default function NotSeenLately() {
 
       {open && data && (
         <CardContent className="px-4 pb-4 pt-0 space-y-5">
-          <p className="text-sm rounded-xl px-3 py-2" style={{ background: "oklch(0.965 0.006 250)", color: MUTED }}>
+          <p className="text-sm rounded-xl px-3 py-2" style={{ background: "var(--ks-0965-0006-250)", color: MUTED }}>
             Who to ask about, not who's done anything wrong — a missing tick looks the same whether nobody ticked them
             or they stayed home. If they were there, tick them on that night's session below.
           </p>

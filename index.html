@@ -10,6 +10,20 @@
     <title>Bundaberg Voice Collective</title>
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#09090b" />
+    <script>
+      // Appearance before the first paint, from the same keys ThemeContext
+      // uses: dark (or the device's choice) and the Christmas theme. Without
+      // this a dark page flashes white for a moment on every load.
+      (function () {
+        try {
+          var m = localStorage.getItem("bvc-theme") || "system";
+          var dark = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var r = document.documentElement;
+          if (dark) { r.classList.add("dark"); r.style.colorScheme = "dark"; }
+          if (localStorage.getItem("bvc-christmas") === "1") r.dataset.festive = "christmas";
+        } catch (e) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />

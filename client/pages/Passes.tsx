@@ -54,10 +54,10 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
       <CardContent className="p-5">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <p className="font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <p className="font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
               {member.name ?? "Unknown"}
             </p>
-            <p className="text-xs mt-0.5" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-xs mt-0.5" style={{ color: "var(--kt-052-003-240)" }}>
               {member.email ?? ""}
             </p>
           </div>
@@ -65,7 +65,7 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
             <Badge
               className="text-xs font-semibold"
               style={{
-                background: isLow ? "oklch(0.97 0.02 27)" : "oklch(0.94 0.06 185)",
+                background: isLow ? "var(--ks-097-002-27)" : "var(--ks-094-006-185)",
                 color: isLow ? "oklch(0.577 0.245 27.325)" : "oklch(0.35 0.10 185)",
               }}
             >
@@ -79,7 +79,7 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
 
         {pass ? (
           <div className="space-y-2 mb-4">
-            <div className="w-full h-2 rounded-full" style={{ background: "oklch(0.94 0.01 240)" }}>
+            <div className="w-full h-2 rounded-full" style={{ background: "var(--ks-094-001-240)" }}>
               <div
                 className="h-2 rounded-full transition-all duration-500"
                 style={{
@@ -88,12 +88,12 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
                 }}
               />
             </div>
-            <p className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
               {pass.remainingSessions} / {pass.totalSessions} sessions · Assigned {format(new Date(pass.assignedAt), "d MMM yyyy")}
             </p>
           </div>
         ) : (
-          <p className="text-xs mb-4" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <p className="text-xs mb-4" style={{ color: "var(--kt-052-003-240)" }}>
             No active pass assigned.
           </p>
         )}
@@ -106,7 +106,7 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
                 size="sm"
                 variant="outline"
                 className="flex-1 text-xs gap-1.5"
-                style={{ borderColor: "oklch(0.55 0.14 185)", color: "oklch(0.55 0.14 185)" }}
+                style={{ borderColor: "var(--ka-055-014-185)", color: "var(--ka-055-014-185)" }}
               >
                 <Plus className="w-3.5 h-3.5" />
                 {pass ? "New Pass" : "Assign Pass"}
@@ -139,7 +139,7 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
                 </div>
                 <Button
                   className="w-full font-semibold"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                   disabled={assign.isPending}
                   onClick={() =>
                     assign.mutate({ userId: member.id, totalSessions: sessions, notes: notes || undefined })
@@ -169,7 +169,7 @@ function PassCard({ member }: { member: { id: number; name: string | null; email
                   <DialogTitle>Top Up Pass — {member.name}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-2">
-                  <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                     Current balance: <strong>{pass.remainingSessions}</strong> sessions
                   </p>
                   <div>
@@ -209,7 +209,7 @@ export default function Passes() {
     return (
       <BVCLayout>
         <div className="flex items-center justify-center h-64">
-          <p style={{ color: "oklch(0.52 0.03 240)" }}>Admin access required.</p>
+          <p style={{ color: "var(--kt-052-003-240)" }}>Admin access required.</p>
         </div>
       </BVCLayout>
     );
@@ -219,10 +219,10 @@ export default function Passes() {
     <BVCLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+          <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
             10-Pass Management
           </h1>
-          <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
             Assign and manage session passes for each member. Members are notified when 2 sessions remain.
           </p>
         </div>
@@ -237,8 +237,8 @@ export default function Passes() {
           <Card className="border-0 shadow-sm">
             <CardContent className="flex flex-col items-center justify-center py-16 gap-3">
               <CreditCard className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-              <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>No members yet</p>
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>No members yet</p>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 Members will appear here once they sign in.
               </p>
             </CardContent>

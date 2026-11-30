@@ -4,8 +4,8 @@ import { Trophy } from "lucide-react";
 import { ATTENDANCE_TIERS, tierFor, nextTierFor } from "@shared/attendanceBadges";
 import { AttendanceMedal, AttendanceBadgeChip } from "./AttendanceBadge";
 
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 
 /**
  * The member's own attendance badges, on their Profile: every milestone, the
@@ -24,7 +24,7 @@ export default function AttendanceBadgesCard() {
     <Card className="border-0 py-0 gap-0">
       <CardContent className="p-5 sm:p-6 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="size-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: "oklch(0.96 0.05 85)" }}>
+          <span className="size-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: "var(--ks-096-005-85)" }}>
             <Trophy className="size-5" style={{ color: "oklch(0.62 0.15 70)" }} />
           </span>
           <div className="flex-1 min-w-0">
@@ -43,7 +43,7 @@ export default function AttendanceBadgesCard() {
         </div>
 
         {next ? (
-          <div className="rounded-2xl px-4 py-3 space-y-2" style={{ background: "oklch(0.975 0.004 250)" }}>
+          <div className="rounded-2xl px-4 py-3 space-y-2" style={{ background: "var(--ks-0975-0004-250)" }}>
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span style={{ color: MUTED }}>
                 <strong className="tabular-nums" style={{ color: NAVY }}>{next.at - count}</strong> more for{" "}
@@ -51,7 +51,7 @@ export default function AttendanceBadgesCard() {
               </span>
               <span className="tabular-nums text-xs" style={{ color: MUTED }}>{count} / {next.at}</span>
             </div>
-            <div className="h-2 rounded-full overflow-hidden" style={{ background: "oklch(0.92 0.006 250)" }}>
+            <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--ks-092-0006-250)" }}>
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{ width: `${pct}%`, background: "linear-gradient(90deg, #f5c842, #d89a12)" }}

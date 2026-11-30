@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 import { getDisplayName } from "@shared/const";
 
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
 
 function initials(name?: string | null) {
   if (!name) return "?";
@@ -235,24 +235,24 @@ export default function Messages() {
           <h1 className="text-2xl font-display font-bold" style={{ color: NAVY }}>
             Chat
           </h1>
-          <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
             Private messages between choir members.
           </p>
         </div>
 
-        <div className="flex flex-1 mx-6 mb-6 rounded-xl overflow-hidden shadow-sm border min-h-0" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+        <div className="flex flex-1 mx-6 mb-6 rounded-xl overflow-hidden shadow-sm border min-h-0" style={{ borderColor: "var(--kb-092-001-240)" }}>
           {/* ── Conversation list ─────────────────────────────────────────── */}
           <div
             className={cn(
               "w-full md:w-72 shrink-0 flex flex-col border-r",
               chat.type !== "none" ? "hidden md:flex" : "flex"
             )}
-            style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}
+            style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}
           >
             {/* Search + New Chat */}
-            <div className="p-3 border-b space-y-2" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+            <div className="p-3 border-b space-y-2" style={{ borderColor: "var(--kb-092-001-240)" }}>
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5" style={{ color: "oklch(0.65 0.02 240)" }} />
+                <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5" style={{ color: "var(--kt-065-002-240)" }} />
                 <Input
                   placeholder="Search…"
                   value={search}
@@ -289,7 +289,7 @@ export default function Messages() {
                             key={id}
                             variant="secondary"
                             className="flex items-center gap-1 text-xs pr-1"
-                            style={{ background: "oklch(0.92 0.05 185)", color: TEAL }}
+                            style={{ background: "var(--ks-092-005-185)", color: TEAL }}
                           >
                             {memberDisplayName(m).split(" ")[0] ?? "Member"}
                             <button onClick={() => toggleMemberSelect(id)} className="ml-0.5 hover:opacity-70">
@@ -332,14 +332,14 @@ export default function Messages() {
                     </div>
                   )}
 
-                  <p className="text-xs font-semibold px-2 py-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <p className="text-xs font-semibold px-2 py-1" style={{ color: "var(--kt-052-003-240)" }}>
                     {selectedMembers.length === 0
                       ? "Select one or more members"
                       : `${selectedMembers.length} selected — tap more to add`}
                   </p>
 
                   {availableMembers.length === 0 && (
-                    <p className="text-xs px-2 py-4 text-center" style={{ color: "oklch(0.65 0.02 240)" }}>
+                    <p className="text-xs px-2 py-4 text-center" style={{ color: "var(--kt-065-002-240)" }}>
                       No members found.
                     </p>
                   )}
@@ -358,7 +358,7 @@ export default function Messages() {
                         <Avatar className="w-8 h-8 shrink-0">
                           <AvatarFallback
                             style={{
-                              background: isSelected ? TEAL : "oklch(0.92 0.01 240)",
+                              background: isSelected ? TEAL : "var(--ks-092-001-240)",
                               color: isSelected ? "white" : NAVY,
                               fontSize: "11px",
                             }}
@@ -391,7 +391,7 @@ export default function Messages() {
                       >
                         <div
                           className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center"
-                          style={{ background: isSelected ? GOLD : "oklch(0.88 0.04 75)", color: isSelected ? "#0a0a0a" : NAVY }}
+                          style={{ background: isSelected ? GOLD : "var(--ks-088-004-75)", color: isSelected ? "#0a0a0a" : NAVY }}
                         >
                           <Users className="w-4 h-4" />
                         </div>
@@ -401,12 +401,12 @@ export default function Messages() {
                               {groupChatName(c)}
                             </p>
                             {c.latestMsg && (
-                              <span className="text-xs shrink-0 ml-1" style={{ color: "oklch(0.65 0.02 240)" }}>
+                              <span className="text-xs shrink-0 ml-1" style={{ color: "var(--kt-065-002-240)" }}>
                                 {timeAgo(c.latestMsg.createdAt)}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+                          <p className="text-xs truncate" style={{ color: "var(--kt-052-003-240)" }}>
                             {c.latestMsg
                               ? (c.latestMsg.fromUserId === user?.id ? "You: " : "") + c.latestMsg.body
                               : `${(c.participants ?? []).length} members`}
@@ -441,11 +441,11 @@ export default function Messages() {
                             <p className={cn("text-sm truncate", isUnread ? "font-bold" : "font-medium")} style={{ color: NAVY }}>
                               {c.partnerName}
                             </p>
-                            <span className="text-xs shrink-0 ml-1" style={{ color: "oklch(0.65 0.02 240)" }}>
+                            <span className="text-xs shrink-0 ml-1" style={{ color: "var(--kt-065-002-240)" }}>
                               {timeAgo(c.createdAt)}
                             </span>
                           </div>
-                          <p className={cn("text-xs truncate", isUnread ? "font-semibold" : "")} style={{ color: "oklch(0.52 0.03 240)" }}>
+                          <p className={cn("text-xs truncate", isUnread ? "font-semibold" : "")} style={{ color: "var(--kt-052-003-240)" }}>
                             {c.fromUserId === user?.id ? "You: " : ""}{c.body}
                           </p>
                         </div>
@@ -459,7 +459,7 @@ export default function Messages() {
                   {filteredDmConvos.length === 0 && filteredGroupConvos.length === 0 && (
                     <div className="text-center py-10">
                       <MessageCircle className="w-8 h-8 mx-auto mb-2 opacity-20" />
-                      <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+                      <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                         No conversations yet. Start one above!
                       </p>
                     </div>
@@ -474,10 +474,10 @@ export default function Messages() {
               "flex-1 flex flex-col",
               chat.type === "none" ? "hidden md:flex" : "flex"
             )}
-            style={{ background: "oklch(0.98 0.005 240)" }}
+            style={{ background: "var(--ks-098-0005-240)" }}
           >
             {chat.type === "none" ? (
-              <div className="flex-1 flex flex-col items-center justify-center" style={{ color: "oklch(0.65 0.02 240)" }}>
+              <div className="flex-1 flex flex-col items-center justify-center" style={{ color: "var(--kt-065-002-240)" }}>
                 <MessageCircle className="w-14 h-14 mb-4 opacity-20" />
                 <p className="text-sm font-medium">Select a conversation to start messaging</p>
               </div>
@@ -486,7 +486,7 @@ export default function Messages() {
                 {/* Thread header */}
                 <div
                   className="flex items-center gap-3 px-4 py-3 border-b"
-                  style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}
+                  style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}
                 >
                   <button
                     className="md:hidden mr-1"
@@ -507,14 +507,14 @@ export default function Messages() {
                         <p className="text-sm font-semibold" style={{ color: NAVY }}>
                           {memberDisplayName(selectedPartner)}
                         </p>
-                        <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>Choir member</p>
+                        <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>Choir member</p>
                       </div>
                     </>
                   ) : (
                     <>
                       <div
                         className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center"
-                        style={{ background: "oklch(0.88 0.04 75)", color: NAVY }}
+                        style={{ background: "var(--ks-088-004-75)", color: NAVY }}
                       >
                         <Users className="w-4 h-4" />
                       </div>
@@ -522,7 +522,7 @@ export default function Messages() {
                         <p className="text-sm font-semibold" style={{ color: NAVY }}>
                           {groupChatName(selectedGroupConv)}
                         </p>
-                        <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+                        <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                           {(selectedGroupConv?.participants ?? []).length} members
                         </p>
                       </div>
@@ -533,7 +533,7 @@ export default function Messages() {
                 {/* Messages */}
                 <ScrollArea className="flex-1 p-4">
                   {(!activeThread || activeThread.length === 0) && (
-                    <div className="text-center py-10" style={{ color: "oklch(0.65 0.02 240)" }}>
+                    <div className="text-center py-10" style={{ color: "var(--kt-065-002-240)" }}>
                       <p className="text-sm">No messages yet. Say hello!</p>
                     </div>
                   )}
@@ -559,7 +559,7 @@ export default function Messages() {
                           )}
                           <div className="flex flex-col max-w-[70%]">
                             {!isMine && chat.type === "group" && (
-                              <p className="text-xs mb-0.5 ml-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                              <p className="text-xs mb-0.5 ml-1" style={{ color: "var(--kt-052-003-240)" }}>
                                 {senderName}
                               </p>
                             )}
@@ -571,7 +571,7 @@ export default function Messages() {
                               style={
                                 isMine
                                   ? { background: TEAL, color: "white" }
-                                  : { background: "white", color: NAVY, border: "1px solid oklch(0.92 0.01 240)" }
+                                  : { background: "white", color: NAVY, border: "1px solid var(--kb-092-001-240)" }
                               }
                             >
                               <p className="whitespace-pre-wrap break-words">{msg.body}</p>
@@ -593,7 +593,7 @@ export default function Messages() {
                 {/* Input */}
                 <div
                   className="p-3 border-t flex gap-2"
-                  style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}
+                  style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}
                 >
                   <Input
                     ref={inputRef}

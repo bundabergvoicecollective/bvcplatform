@@ -77,9 +77,9 @@ function configFor(n: { type: string; title: string }) {
   return TYPE_CONFIG[n.type as keyof typeof TYPE_CONFIG] ?? TYPE_CONFIG.general;
 }
 
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 
 export function useNotificationActions() {
   const utils = trpc.useUtils();
@@ -236,8 +236,8 @@ export default function NotificationList({ actions }: { actions: Actions }) {
                   <Badge className="text-xs" style={{ background: config.bg, color: config.text }}>{config.label}</Badge>
                   {!n.read && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: TEAL }} />}
                 </div>
-                <p className="text-sm" style={{ color: "oklch(0.35 0.04 240)" }}>{n.message}</p>
-                <p className="text-xs mt-1" style={{ color: "oklch(0.65 0.02 240)" }}>
+                <p className="text-sm" style={{ color: "var(--kt-035-004-240)" }}>{n.message}</p>
+                <p className="text-xs mt-1" style={{ color: "var(--kt-065-002-240)" }}>
                   {format(new Date(n.createdAt), "d MMM yyyy · h:mm a")}
                 </p>
 

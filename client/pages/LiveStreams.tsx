@@ -362,20 +362,20 @@ function UnlockRecordingDialog({
           {passBalance >= 1 ? (
             <div
               className="flex items-center gap-3 px-4 py-3 rounded-lg"
-              style={{ background: "oklch(0.96 0.02 185)" }}
+              style={{ background: "var(--ks-096-002-185)" }}
             >
-              <CreditCard className="w-4 h-4 shrink-0" style={{ color: "oklch(0.45 0.12 185)" }} />
-              <span className="text-sm" style={{ color: "oklch(0.35 0.07 240)" }}>
+              <CreditCard className="w-4 h-4 shrink-0" style={{ color: "var(--ka-045-012-185)" }} />
+              <span className="text-sm" style={{ color: "var(--kt-035-007-240)" }}>
                 You have <strong>{passBalance}</strong> session{passBalance !== 1 ? "s" : ""} remaining
               </span>
             </div>
           ) : (
             <div
               className="flex items-center gap-3 px-4 py-3 rounded-lg"
-              style={{ background: "oklch(0.96 0.02 30)" }}
+              style={{ background: "var(--ks-096-002-30)" }}
             >
               <Lock className="w-4 h-4 shrink-0" style={{ color: "oklch(0.55 0.14 30)" }} />
-              <span className="text-sm" style={{ color: "oklch(0.35 0.07 240)" }}>
+              <span className="text-sm" style={{ color: "var(--kt-035-007-240)" }}>
                 No pass sessions remaining. Please purchase a pass first.
               </span>
             </div>
@@ -386,7 +386,7 @@ function UnlockRecordingDialog({
           <Button
             onClick={() => unlock.mutate({ streamId: stream!.id })}
             disabled={passBalance < 1 || unlock.isPending}
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
           >
             {unlock.isPending ? "Unlocking…" : "Use 1 Session — Watch Recording"}
           </Button>
@@ -485,27 +485,27 @@ function StreamCard({
                 className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
                 style={{
                   background: isPast && hasRecording
-                    ? "oklch(0.94 0.04 270)"
+                    ? "var(--ks-094-004-270)"
                     : isLocked
                     ? "oklch(0.92 0.01 240)"
                     : "oklch(0.94 0.06 185)",
                 }}
               >
                 {isPast && hasRecording ? (
-                  <Archive className="w-4 h-4" style={{ color: "oklch(0.45 0.12 270)" }} />
+                  <Archive className="w-4 h-4" style={{ color: "var(--kt-045-012-270)" }} />
                 ) : isLocked ? (
-                  <Lock className="w-4 h-4" style={{ color: "oklch(0.55 0.03 240)" }} />
+                  <Lock className="w-4 h-4" style={{ color: "var(--kt-055-003-240)" }} />
                 ) : (
-                  <Video className="w-4 h-4" style={{ color: "oklch(0.45 0.12 185)" }} />
+                  <Video className="w-4 h-4" style={{ color: "var(--ka-045-012-185)" }} />
                 )}
               </div>
               <div className="min-w-0">
-                <CardTitle className="text-base truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <CardTitle className="text-base truncate" style={{ color: "var(--kt-022-007-240)" }}>
                   {stream.title}
                 </CardTitle>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <CalendarClock className="w-3 h-3" style={{ color: "oklch(0.52 0.03 240)" }} />
-                  <span className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <CalendarClock className="w-3 h-3" style={{ color: "var(--kt-052-003-240)" }} />
+                  <span className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
                     {format(new Date(stream.scheduledAt), "EEEE, d MMMM yyyy · h:mm a")}
                     {stream.endsAt && ` – ${format(new Date(stream.endsAt), "h:mm a")}`}
                   </span>
@@ -520,7 +520,7 @@ function StreamCard({
                 </Badge>
               )}
               {stream.hasAccess && !isPast && !isLive && (
-                <Badge className="text-xs" style={{ background: "oklch(0.55 0.14 185)", color: "white" }}>
+                <Badge className="text-xs" style={{ background: "var(--ka-055-014-185)", color: "white" }}>
                   <CheckCircle2 className="w-3 h-3 mr-1" />
                   Access
                 </Badge>
@@ -564,7 +564,7 @@ function StreamCard({
 
         {stream.description && (
           <CardContent className="pt-0 pb-3">
-            <p className="text-sm" style={{ color: "oklch(0.45 0.03 240)" }}>{stream.description}</p>
+            <p className="text-sm" style={{ color: "var(--kt-045-003-240)" }}>{stream.description}</p>
           </CardContent>
         )}
 
@@ -592,7 +592,7 @@ function StreamCard({
                 <div className="space-y-2">
                   <div
                     className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg w-fit"
-                    style={{ background: "oklch(0.94 0.06 185)", color: "oklch(0.35 0.12 185)" }}
+                    style={{ background: "var(--ks-094-006-185)", color: "var(--kt-035-012-185)" }}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {recordingReason === "attended" && "Free access — you attended this rehearsal"}
@@ -617,7 +617,7 @@ function StreamCard({
                 <div className="space-y-2">
                   <div
                     className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg"
-                    style={{ background: "oklch(0.95 0.01 240)", color: "oklch(0.45 0.03 240)" }}
+                    style={{ background: "var(--ks-095-001-240)", color: "var(--kt-045-003-240)" }}
                   >
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span>Recording available — use a session pass to watch</span>
@@ -640,7 +640,7 @@ function StreamCard({
             <button
               onClick={() => onSetRecording(stream)}
               className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-dashed transition-all hover:border-purple-400 hover:bg-purple-50"
-              style={{ color: "oklch(0.52 0.03 240)" }}
+              style={{ color: "var(--kt-052-003-240)" }}
             >
               <Link2 className="w-4 h-4" />
               Add Recording URL
@@ -648,7 +648,7 @@ function StreamCard({
           )}
 
           {isPast && !hasRecording && !isAdmin && (
-            <p className="text-sm" style={{ color: "oklch(0.6 0.02 240)" }}>
+            <p className="text-sm" style={{ color: "var(--kt-06-002-240)" }}>
               Recording not yet available.
             </p>
           )}
@@ -663,7 +663,7 @@ function StreamCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-all hover:opacity-90"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                 >
                   <ExternalLink className="w-4 h-4" />
                   Open Stream Link
@@ -693,7 +693,7 @@ function StreamCard({
                   // The request is already in flight when the tab opens.
                   onClick={() => joinLive.mutate({ streamId: stream.id })}
                   className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg transition-all hover:opacity-90"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                 >
                   <Unlock className="w-4 h-4" />
                   Join Live Rehearsal
@@ -705,7 +705,7 @@ function StreamCard({
                 <div className="space-y-3">
                   <div
                     className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg"
-                    style={{ background: "oklch(0.95 0.01 240)", color: "oklch(0.45 0.03 240)" }}
+                    style={{ background: "var(--ks-095-001-240)", color: "var(--kt-045-003-240)" }}
                   >
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span>Stream link hidden — unlock to reveal it</span>
@@ -857,10 +857,10 @@ export default function LiveStreams() {
         {/* Header */}
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Live Rehearsals
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               {isAdmin
                 ? "Create and manage gated live rehearsal sessions for members."
                 : "Access live rehearsal streams using your pass or a single session purchase."}
@@ -869,7 +869,7 @@ export default function LiveStreams() {
           {isAdmin && (
             <Button
               onClick={() => { setEditTarget(null); setFormOpen(true); }}
-              style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: "var(--ka-055-014-185)", color: "white" }}
               className="shrink-0 hover:opacity-90"
             >
               <Plus className="w-4 h-4 mr-1.5" />
@@ -882,10 +882,10 @@ export default function LiveStreams() {
         {!isAdmin && (
           <div
             className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm"
-            style={{ background: "oklch(0.96 0.02 185)" }}
+            style={{ background: "var(--ks-096-002-185)" }}
           >
-            <CreditCard className="w-4 h-4 shrink-0" style={{ color: "oklch(0.45 0.12 185)" }} />
-            <span style={{ color: "oklch(0.35 0.07 240)" }}>
+            <CreditCard className="w-4 h-4 shrink-0" style={{ color: "var(--ka-045-012-185)" }} />
+            <span style={{ color: "var(--kt-035-007-240)" }}>
               {passBalance > 0
                 ? `You have ${passBalance} pass session${passBalance !== 1 ? "s" : ""} remaining — use one to unlock a stream or past recording.`
                 : "You have no pass sessions remaining. Purchase a pass or pay $16 per stream for single access."}
@@ -905,7 +905,7 @@ export default function LiveStreams() {
         {/* Upcoming streams */}
         {!isLoading && upcoming.length > 0 && (
           <div className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide" style={{ color: "oklch(0.45 0.12 185)" }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--ka-045-012-185)" }}>
               Upcoming
             </h2>
             {upcoming.map((s) => (
@@ -926,7 +926,7 @@ export default function LiveStreams() {
         {/* Past streams */}
         {!isLoading && past.length > 0 && (
           <div className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--kt-052-003-240)" }}>
               Past
             </h2>
             {past.map((s) => (
@@ -948,9 +948,9 @@ export default function LiveStreams() {
         {!isLoading && (!streams || streams.length === 0) && (
           <div className="text-center py-16">
             <Video className="w-12 h-12 mx-auto mb-3" style={{ color: "oklch(0.75 0.03 240)" }} />
-            <p className="font-medium" style={{ color: "oklch(0.45 0.03 240)" }}>No live rehearsals yet</p>
+            <p className="font-medium" style={{ color: "var(--kt-045-003-240)" }}>No live rehearsals yet</p>
             {isAdmin && (
-              <p className="text-sm mt-1" style={{ color: "oklch(0.6 0.02 240)" }}>
+              <p className="text-sm mt-1" style={{ color: "var(--kt-06-002-240)" }}>
                 Click "New Rehearsal" to create your first gated rehearsal stream.
               </p>
             )}

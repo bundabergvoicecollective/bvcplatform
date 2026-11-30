@@ -50,7 +50,7 @@ export default function Financials() {
   if (user && user.role !== "admin") {
     return (
       <BVCLayout>
-        <p className="text-sm" style={{ color: "oklch(0.45 0.03 240)" }}>
+        <p className="text-sm" style={{ color: "var(--kt-045-003-240)" }}>
           Financials are for administrators.
         </p>
       </BVCLayout>
@@ -102,11 +102,11 @@ export default function Financials() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="text-2xl font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
               <Banknote className="w-5 h-5" style={{ color: "oklch(0.55 0.1 75)" }} />
               Financials
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.45 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-045-003-240)" }}>
               Every payment, week by week. Weeks run Tuesday to Monday, so rehearsal
               night opens the week and the money typed in on Wednesday lands with it.
             </p>
@@ -116,7 +116,7 @@ export default function Financials() {
               className="h-9 rounded-md border px-2 text-sm"
               value={weeks}
               onChange={(e) => setWeeks(Number(e.target.value))}
-              style={{ borderColor: "oklch(0.88 0.02 240)", color: "oklch(0.30 0.04 240)" }}
+              style={{ borderColor: "var(--kb-088-002-240)", color: "var(--kt-030-004-240)" }}
             >
               <option value={8}>Last 8 weeks</option>
               <option value={16}>Last 16 weeks</option>
@@ -132,9 +132,9 @@ export default function Financials() {
         {anyUnrecorded && (
           <div
             className="flex gap-2 rounded-lg p-3 text-sm"
-            style={{ background: "oklch(0.96 0.02 240)", color: "oklch(0.35 0.04 240)" }}
+            style={{ background: "var(--ks-096-002-240)", color: "var(--kt-035-004-240)" }}
           >
-            <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "oklch(0.52 0.03 240)" }} />
+            <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--kt-052-003-240)" }} />
             <p className="leading-snug">
               <strong>{money(grand.unrecordedCents)}</strong> sits under “Unrecorded”. Those
               payments were entered before the form asked how the money arrived
@@ -148,7 +148,7 @@ export default function Financials() {
 
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
               {isLoading ? "Loading…" : `${rows.length} week${rows.length === 1 ? "" : "s"}`}
             </CardTitle>
           </CardHeader>
@@ -156,7 +156,7 @@ export default function Financials() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <tr style={{ color: "var(--kt-052-003-240)" }}>
                     <th className="text-left font-medium px-4 py-2">Week</th>
                     {COLUMNS.map((c) => (
                       <th key={c.key} className="text-right font-medium px-3 py-2 whitespace-nowrap">{c.label}</th>
@@ -171,20 +171,20 @@ export default function Financials() {
                       <Fragment key={w.weekStart}>
                         <tr
                           className="border-t cursor-pointer hover:bg-black/[0.02]"
-                          style={{ borderColor: "oklch(0.93 0.01 240)" }}
+                          style={{ borderColor: "var(--kb-093-001-240)" }}
                           onClick={() => setOpen(isOpen ? null : w.weekStart)}
                         >
                           <td className="px-4 py-2.5">
                             <div className="flex items-center gap-1.5">
                               {isOpen
-                                ? <ChevronDown className="w-4 h-4 shrink-0" style={{ color: "oklch(0.60 0.03 240)" }} />
-                                : <ChevronRight className="w-4 h-4 shrink-0" style={{ color: "oklch(0.60 0.03 240)" }} />}
+                                ? <ChevronDown className="w-4 h-4 shrink-0" style={{ color: "var(--kt-060-003-240)" }} />
+                                : <ChevronRight className="w-4 h-4 shrink-0" style={{ color: "var(--kt-060-003-240)" }} />}
                               <div className="min-w-0">
-                                <div className="font-medium whitespace-nowrap" style={{ color: "oklch(0.25 0.05 240)" }}>
+                                <div className="font-medium whitespace-nowrap" style={{ color: "var(--kt-025-005-240)" }}>
                                   {dayLabel(w.weekStart)} – {dayLabel(w.weekEnd)}
                                 </div>
                                 {w.sessionTitle && (
-                                  <div className="text-xs truncate" style={{ color: "oklch(0.58 0.03 240)" }}>
+                                  <div className="text-xs truncate" style={{ color: "var(--kt-058-003-240)" }}>
                                     {w.sessionTitle}
                                     {w.compCount > 0 && ` · ${w.compCount} comp`}
                                   </div>
@@ -201,15 +201,15 @@ export default function Financials() {
                               {w[c.key] ? money(w[c.key]) : "–"}
                             </td>
                           ))}
-                          <td className="text-right px-4 py-2.5 font-semibold tabular-nums whitespace-nowrap" style={{ color: "oklch(0.22 0.07 240)" }}>
+                          <td className="text-right px-4 py-2.5 font-semibold tabular-nums whitespace-nowrap" style={{ color: "var(--kt-022-007-240)" }}>
                             {money(w.totalCents)}
                           </td>
                         </tr>
                         {isOpen && (
-                          <tr style={{ background: "oklch(0.98 0.005 240)" }}>
+                          <tr style={{ background: "var(--ks-098-0005-240)" }}>
                             <td colSpan={COLUMNS.length + 2} className="px-4 py-3">
                               {w.payments.length === 0 ? (
-                                <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                                <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                                   Nothing was taken this week.
                                 </p>
                               ) : (
@@ -217,25 +217,25 @@ export default function Financials() {
                                   {w.payments.map((p) => (
                                     <li key={`${p.kind}-${p.id}`} className="flex items-center justify-between gap-3">
                                       <div className="flex items-center gap-2 min-w-0">
-                                        <span className="text-xs shrink-0 tabular-nums" style={{ color: "oklch(0.58 0.03 240)" }}>
+                                        <span className="text-xs shrink-0 tabular-nums" style={{ color: "var(--kt-058-003-240)" }}>
                                           {dayLabel(p.date)}
                                         </span>
                                         <span
                                           className="text-xs px-1.5 py-0.5 rounded shrink-0 font-medium"
-                                          style={{ background: "oklch(0.95 0.01 240)", color: "oklch(0.40 0.04 240)" }}
+                                          style={{ background: "var(--ks-095-001-240)", color: "var(--kt-040-004-240)" }}
                                         >
                                           {CHANNEL_LABEL[p.channel] ?? p.channel}
                                         </span>
-                                        <span className="truncate" style={{ color: "oklch(0.30 0.04 240)" }}>
+                                        <span className="truncate" style={{ color: "var(--kt-030-004-240)" }}>
                                           {p.memberName ?? "Unknown member"}
                                         </span>
-                                        <span className="text-xs truncate" style={{ color: "oklch(0.58 0.03 240)" }}>
+                                        <span className="text-xs truncate" style={{ color: "var(--kt-058-003-240)" }}>
                                           {p.label}
                                         </span>
                                       </div>
                                       <span
                                         className="shrink-0 tabular-nums font-medium"
-                                        style={{ color: p.channel === "complimentary" ? "oklch(0.52 0.12 150)" : "oklch(0.30 0.04 240)" }}
+                                        style={{ color: p.channel === "complimentary" ? "oklch(0.52 0.12 150)" : "var(--kt-030-004-240)" }}
                                       >
                                         {p.channel === "complimentary" ? "Comp" : money(p.amountCents)}
                                       </span>
@@ -252,11 +252,11 @@ export default function Financials() {
                 </tbody>
                 {rows.length > 0 && (
                   <tfoot>
-                    <tr className="border-t-2" style={{ borderColor: "oklch(0.88 0.02 240)" }}>
-                      <td className="px-4 py-3 font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                    <tr className="border-t-2" style={{ borderColor: "var(--kb-088-002-240)" }}>
+                      <td className="px-4 py-3 font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                         Total
                         {grand.compCount > 0 && (
-                          <span className="font-normal text-xs ml-2" style={{ color: "oklch(0.58 0.03 240)" }}>
+                          <span className="font-normal text-xs ml-2" style={{ color: "var(--kt-058-003-240)" }}>
                             {grand.compCount} complimentary, not counted
                           </span>
                         )}
@@ -266,7 +266,7 @@ export default function Financials() {
                           {grand[c.key] ? money(grand[c.key]) : "–"}
                         </td>
                       ))}
-                      <td className="text-right px-4 py-3 font-bold tabular-nums whitespace-nowrap" style={{ color: "oklch(0.22 0.07 240)" }}>
+                      <td className="text-right px-4 py-3 font-bold tabular-nums whitespace-nowrap" style={{ color: "var(--kt-022-007-240)" }}>
                         {money(grand.totalCents)}
                       </td>
                     </tr>
@@ -275,7 +275,7 @@ export default function Financials() {
               </table>
             </div>
             {!isLoading && rows.length === 0 && (
-              <p className="px-4 py-6 text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="px-4 py-6 text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 No payments recorded yet.
               </p>
             )}

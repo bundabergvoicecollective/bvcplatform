@@ -70,13 +70,13 @@ export default function NotificationPrompt() {
     <div
       className="mx-4 mt-4 sm:mx-6 sm:mt-6 flex items-start gap-3 px-4 py-3.5 rounded-2xl border [box-shadow:var(--shadow-card)] animate-fade-in"
       style={{
-        background: blocked ? "oklch(0.975 0.012 240)" : "oklch(0.97 0.035 80)",
-        borderColor: blocked ? "oklch(0.91 0.015 240)" : "oklch(0.89 0.06 78)",
+        background: blocked ? "var(--ks-0975-0012-240)" : "var(--ks-097-0035-80)",
+        borderColor: blocked ? "var(--kb-091-0015-240)" : "var(--kb-089-006-78)",
       }}
     >
       <div
         className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-        style={{ background: blocked ? "oklch(0.55 0.03 240)" : "oklch(0.55 0.14 185)" }}
+        style={{ background: blocked ? "oklch(0.55 0.03 240)" : "var(--ka-055-014-185)" }}
       >
         {blocked ? <BellOff className="w-4 h-4 text-white" /> : <Bell className="w-4 h-4 text-white" />}
       </div>
@@ -84,10 +84,10 @@ export default function NotificationPrompt() {
       <div className="min-w-0 flex-1">
         {push.needsInstall ? (
           <>
-            <p className="text-sm font-semibold" style={{ color: "oklch(0.25 0.05 240)" }}>
+            <p className="text-sm font-semibold" style={{ color: "var(--kt-025-005-240)" }}>
               Add BVC to your Home Screen to get notifications
             </p>
-            <p className="text-xs mt-1 leading-snug" style={{ color: "oklch(0.40 0.04 240)" }}>
+            <p className="text-xs mt-1 leading-snug" style={{ color: "var(--kt-040-004-240)" }}>
               On an iPhone or iPad, Apple only allows notifications once the app is
               saved to your Home Screen. Tap{" "}
               <Share className="w-3 h-3 inline -mt-0.5" /> <strong>Share</strong> at the
@@ -98,10 +98,10 @@ export default function NotificationPrompt() {
           </>
         ) : blocked ? (
           <>
-            <p className="text-sm font-semibold" style={{ color: "oklch(0.25 0.05 240)" }}>
+            <p className="text-sm font-semibold" style={{ color: "var(--kt-025-005-240)" }}>
               Notifications are blocked for this app
             </p>
-            <p className="text-xs mt-1 leading-snug" style={{ color: "oklch(0.40 0.04 240)" }}>
+            <p className="text-xs mt-1 leading-snug" style={{ color: "var(--kt-040-004-240)" }}>
               {/* These steps used to be the iPhone ones for everybody, so
                   every Android member was told to open an iOS settings screen
                   that does not exist on their phone. */}
@@ -111,10 +111,10 @@ export default function NotificationPrompt() {
           </>
         ) : (
           <>
-            <p className="text-sm font-semibold" style={{ color: "oklch(0.25 0.05 240)" }}>
+            <p className="text-sm font-semibold" style={{ color: "var(--kt-025-005-240)" }}>
               Turn on notifications
             </p>
-            <p className="text-xs mt-1 leading-snug" style={{ color: "oklch(0.40 0.04 240)" }}>
+            <p className="text-xs mt-1 leading-snug" style={{ color: "var(--kt-040-004-240)" }}>
               Get told about rehearsal changes, new music and announcements — even when
               the app is closed. One tap, and you can turn it off again any time.
             </p>
@@ -123,7 +123,7 @@ export default function NotificationPrompt() {
               className="mt-2 font-semibold"
               disabled={push.loading}
               onClick={push.subscribe}
-              style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: "var(--ka-055-014-185)", color: "white" }}
             >
               {push.loading ? "Turning on…" : "Turn on notifications"}
             </Button>
@@ -135,7 +135,7 @@ export default function NotificationPrompt() {
         onClick={dismiss}
         aria-label="Not now"
         className="shrink-0 -mr-1 -mt-1 size-9 rounded-full flex items-center justify-center hover:bg-black/5"
-        style={{ color: "oklch(0.50 0.03 240)" }}
+        style={{ color: "var(--kt-050-003-240)" }}
       >
         <X className="w-4 h-4" />
       </button>

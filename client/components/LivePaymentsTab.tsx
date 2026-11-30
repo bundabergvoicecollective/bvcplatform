@@ -23,8 +23,8 @@ import { toast } from "sonner";
  * from the member's row, where the duplicate check lives.
  */
 
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 const POLL_MS = 10_000;
 
 const PASS_LABEL: Record<string, string> = { "single": "single session", "5-pass": "5-pass", "10-pass": "10-pass" };
@@ -137,7 +137,7 @@ export default function LivePaymentsTab() {
 
       {q.error && (
         <Card className="border-0">
-          <CardContent className="py-4 text-sm" style={{ color: "oklch(0.45 0.15 27)" }}>
+          <CardContent className="py-4 text-sm" style={{ color: "var(--kt-045-015-27)" }}>
             {q.error.message} — it will keep trying every ten seconds.
           </CardContent>
         </Card>
@@ -162,7 +162,7 @@ export default function LivePaymentsTab() {
           </Card>
           <Card className="border-0 py-0 gap-0 col-span-2 sm:col-span-1" style={data.totals.needsRecording ? { background: "oklch(0.97 0.04 80)" } : undefined}>
             <CardContent className="p-4">
-              <p className="text-[1.6rem] leading-none font-bold tabular-nums" style={{ color: data.totals.needsRecording ? "oklch(0.45 0.13 70)" : NAVY }}>
+              <p className="text-[1.6rem] leading-none font-bold tabular-nums" style={{ color: data.totals.needsRecording ? "var(--kt-045-013-70)" : NAVY }}>
                 {data.totals.needsRecording}
               </p>
               <p className="text-xs mt-1.5" style={{ color: MUTED }}>not recorded on the platform yet</p>
@@ -198,9 +198,9 @@ export default function LivePaymentsTab() {
                 <CardContent className="p-4 flex gap-3.5">
                   <div
                     className="size-10 rounded-2xl flex items-center justify-center shrink-0"
-                    style={{ background: done ? "oklch(0.95 0.04 160)" : "oklch(0.95 0.01 250)" }}
+                    style={{ background: done ? "var(--ks-095-004-160)" : "var(--ks-095-001-250)" }}
                   >
-                    <ChannelIcon className="size-5" style={{ color: done ? "oklch(0.45 0.11 160)" : MUTED }} />
+                    <ChannelIcon className="size-5" style={{ color: done ? "var(--kt-045-011-160)" : MUTED }} />
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -224,7 +224,7 @@ export default function LivePaymentsTab() {
 
                     {/* What the platform has made of it */}
                     {done && p.match && p.match.status === "paid" && (
-                      <p className="mt-2 text-sm flex items-start gap-1.5" style={{ color: "oklch(0.40 0.11 160)" }}>
+                      <p className="mt-2 text-sm flex items-start gap-1.5" style={{ color: "var(--kt-040-011-160)" }}>
                         <CheckCircle2 className="size-4 mt-0.5 shrink-0" />
                         <span>
                           Recorded for <strong>{p.match.memberName}</strong> — {PASS_LABEL[p.match.detail] ?? p.match.detail}, {HOW_LABEL[p.match.how]}
@@ -232,7 +232,7 @@ export default function LivePaymentsTab() {
                       </p>
                     )}
                     {done && p.match && p.match.status !== "paid" && (
-                      <p className="mt-2 text-sm flex items-start gap-1.5" style={{ color: "oklch(0.45 0.13 70)" }}>
+                      <p className="mt-2 text-sm flex items-start gap-1.5" style={{ color: "var(--kt-045-013-70)" }}>
                         <AlertTriangle className="size-4 mt-0.5 shrink-0" />
                         <span>
                           Paid in Square, but {p.match.memberName}'s order still says <strong>{p.match.status}</strong>. It usually
@@ -241,7 +241,7 @@ export default function LivePaymentsTab() {
                       </p>
                     )}
                     {done && !p.match && (
-                      <div className="mt-2 rounded-xl px-3 py-2 text-sm" style={{ background: "oklch(0.97 0.04 80)", color: "oklch(0.40 0.11 70)" }}>
+                      <div className="mt-2 rounded-xl px-3 py-2 text-sm" style={{ background: "var(--ks-097-004-80)", color: "var(--kt-040-011-70)" }}>
                         <p className="flex items-start gap-1.5 font-semibold">
                           <AlertTriangle className="size-4 mt-0.5 shrink-0" /> Not recorded on the platform yet
                         </p>
