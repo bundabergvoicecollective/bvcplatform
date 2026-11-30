@@ -570,3 +570,32 @@ html {
   .bvc-flake, .bvc-bulb { animation: none; }
   .bvc-snow { display: none; }
 }
+
+/* Diamond profile banner: a band of light sweeps across every few seconds. */
+@keyframes bvc-aurora {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 150% 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 0 0, 0 0, 0 0, -150% 0, 0 0, 0 0, 0 0, 0 0; }
+}
+.bvc-aurora { animation: bvc-aurora 6s ease-in-out infinite; }
+
+/* "Achievement unlocked": rises from the bottom with a little overshoot, the
+   medal pops, then it all sinks away. */
+@keyframes bvc-achieve-in {
+  0% { transform: translateY(140%); opacity: 0; }
+  60% { transform: translateY(-8%); opacity: 1; }
+  100% { transform: translateY(0); }
+}
+@keyframes bvc-achieve-out {
+  to { transform: translateY(140%); opacity: 0; }
+}
+@keyframes bvc-medal-pop {
+  0%, 30% { transform: scale(0.3) rotate(-30deg); }
+  65% { transform: scale(1.15) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.bvc-achieve-in { animation: bvc-achieve-in 0.7s var(--ease-bvc) both; }
+.bvc-achieve-out { animation: bvc-achieve-out 0.5s ease-in both; }
+.bvc-achieve-medal { display: block; animation: bvc-medal-pop 0.9s var(--ease-bvc) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bvc-aurora, .bvc-achieve-in, .bvc-achieve-out, .bvc-achieve-medal { animation: none; }
+}

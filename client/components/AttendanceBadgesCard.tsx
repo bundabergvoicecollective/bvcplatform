@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Trophy } from "lucide-react";
 import { ATTENDANCE_TIERS, tierFor, nextTierFor } from "@shared/attendanceBadges";
 import { AttendanceMedal, AttendanceBadgeChip } from "./AttendanceBadge";
+import { BannerPicker } from "./ProfileBanner";
 
 const NAVY = "var(--kt-022-007-240)";
 const MUTED = "var(--kt-052-003-240)";
@@ -61,6 +62,8 @@ export default function AttendanceBadgesCard() {
         ) : (
           <p className="text-sm font-semibold text-center" style={{ color: NAVY }}>Every badge earned — thank you for being there.</p>
         )}
+
+        <BannerPicker count={count} />
       </CardContent>
     </Card>
   );

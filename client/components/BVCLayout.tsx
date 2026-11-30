@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Snowfall, ChristmasLights } from "./ChristmasDecor";
 import { SidebarAppearance } from "./AppearanceControls";
+import AchievementUnlocked from "./AchievementUnlocked";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
@@ -376,6 +377,7 @@ export default function BVCLayout({ children, noPadding }: { children: React.Rea
         {/* Candy-cane stripe, Christmas theme only (display:none otherwise).
             Sticky under the phone header; on a desktop it runs along the top. */}
         <div className="bvc-candy sticky top-[calc(3.5rem+env(safe-area-inset-top))] md:top-0 z-20" aria-hidden="true" />
+        <AchievementUnlocked userId={user.id} />
         <AdminViewingAsMember user={user} />
         <NotificationPrompt />
 

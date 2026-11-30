@@ -12,6 +12,9 @@ import { toast } from "sonner";
 import { useState, useEffect, useRef } from "react";
 import AttendanceBadgesCard from "@/components/AttendanceBadgesCard";
 import { AppearanceCard } from "@/components/AppearanceControls";
+import { ProfileBanner, useBanner } from "@/components/ProfileBanner";
+import { AttendanceBadgeChip } from "@/components/AttendanceBadge";
+import { tierFor } from "@shared/attendanceBadges";
 
 const TEAL = "var(--ka-055-014-185)";
 const NAVY = "var(--kt-022-007-240)";
@@ -213,6 +216,13 @@ export default function Profile() {
     reader.readAsDataURL(file);
   };
 
+  // Attendance drives the unlockable banner and the badge beside the name.
+  // Above the early return: hooks must run on every render.
+  const { data: board } = trpc.dashboard.mostAttended.useQuery();
+  const attended = board?.me.count ?? 0;
+  const myTier = tierFor(attended);
+  const { current: banner } = useBanner(attended);
+
   if (!user) return null;
 
   const u = user as any;
@@ -228,17 +238,11 @@ export default function Profile() {
     <BVCLayout>
       <div className="max-w-2xl space-y-6">
         {/* ── Hero header ──────────────────────────────────────────────── */}
-        {/* Black band to match the app's chrome, with a soft teal light in the
-            corner. Only the photo overlaps it; the name sits below, so it
-            never runs into the band's edge. */}
+        {/* The banner is unlocked by attendance — Classic for everyone, then
+            Bronze, Silver, Gold and Diamond (ProfileBanner). Only the photo
+            overlaps it; the name sits below, clear of the banner's edge. */}
         <Card className="border-0 overflow-hidden py-0 gap-0">
-          <div
-            className="h-24 sm:h-28"
-            style={{
-              background:
-                "radial-gradient(70% 160% at 90% 0%, oklch(0.55 0.14 185 / 0.55), transparent 60%), radial-gradient(50% 120% at 10% 100%, oklch(0.78 0.17 75 / 0.18), transparent 60%), linear-gradient(135deg, #09090b, #1c1c22)",
-            }}
-          />
+          <ProfileBanner banner={banner} count={attended} />
           <CardContent className="pt-0 pb-5 px-5 sm:px-6">
             <div className="flex items-end gap-4 sm:gap-5">
               {/* Avatar */}
@@ -283,6 +287,7 @@ export default function Profile() {
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
                   <p className="text-sm truncate min-w-0" style={{ color: MUTED }}>{user.email}</p>
+                  {myTier && <AttendanceBadgeChip tier={myTier} />}
                   <Badge
                     style={
                       user.role === "admin"

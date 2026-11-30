@@ -73,10 +73,13 @@ export function AttendanceMedal({
   tier,
   earned,
   size = 72,
+  bare = false,
 }: {
   tier: AttendanceTier;
   earned: boolean;
   size?: number;
+  /** Just the medal, without the name and count under it. */
+  bare?: boolean;
 }) {
   const s = STYLES[tier.key];
   const isDiamond = tier.key === "diamond";
@@ -111,8 +114,10 @@ export function AttendanceMedal({
       >
         <s.Icon style={{ width: icon, height: icon, color: s.ink }} strokeWidth={2.25} />
       </div>
+      {!bare && <>
       <span className="text-xs font-bold" style={{ color: "var(--kt-022-007-240)" }}>{tier.name}</span>
       <span className="text-[11px] -mt-1 tabular-nums" style={{ color: "var(--kt-052-003-240)" }}>{tier.at}</span>
+      </>}
     </div>
   );
 }
