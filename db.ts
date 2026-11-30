@@ -221,7 +221,7 @@ export async function getAllMembers() {
   if (!db) return [];
   // Exclude pending and denied users — only show active (approved) members
   // Left-join the active pass so we can show remainingSessions in the admin table
-  const rows = await db
+  const joined = await db
     .select({
       id: users.id,
       name: users.name,
@@ -246,6 +246,24 @@ export async function getAllMembers() {
     .leftJoin(passes, and(eq(passes.userId, users.id), eq(passes.active, true)))
     .where(and(ne(users.status, "pending"), ne(users.status, "denied")))
     .orderBy(users.firstName, users.lastName, users.name);
+
+  // One row per member. The join yields a row per *active pass*, so a member
+  // holding two active passes came back twice — and with both rows sharing an
+  // id, React kept stale copies on screen as the search box filtered the list,
+  // which is how one member ended up shown seven times. Their balance is what
+  // they hold across all active passes; check-in draws from the newest until it
+  // runs out, then the next.
+  const byId = new Map<number, (typeof joined)[number]>();
+  for (const row of joined) {
+    const seen = byId.get(row.id);
+    if (!seen) {
+      byId.set(row.id, { ...row });
+    } else if (row.remainingSessions !== null) {
+      seen.remainingSessions = (seen.remainingSessions ?? 0) + row.remainingSessions;
+      seen.totalSessions = (seen.totalSessions ?? 0) + (row.totalSessions ?? 0);
+    }
+  }
+  const rows = Array.from(byId.values());
 
   // An exhausted pass is set inactive when its balance reaches zero. Hydrate those
   // members with their latest exhausted balance so the Members page and dashboard
