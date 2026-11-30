@@ -503,8 +503,13 @@ html {
 }
 /* Members table header: black normally, evergreen at Christmas. Each th is
    painted too, because the sticky cells carry their own background. */
-:root[data-festive="christmas"] .bvc-table-head {
+/* The chosen sort button above the table matches it. */
+:root[data-festive="christmas"] .bvc-table-head,
+:root[data-festive="christmas"] .bvc-sort-active {
   background: #0f4a33 !important;
+}
+:root[data-festive="christmas"] .bvc-sort-active {
+  border-color: #0f4a33 !important;
 }
 :root[data-festive="christmas"] .bvc-chrome {
   background: var(--bvc-chrome) !important;
