@@ -1895,7 +1895,7 @@ export default function Members() {
                         setSortDir("asc");
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-sm font-medium transition-all"
+                    className={`inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-sm font-medium transition-all ${isActive ? "bvc-sort-active" : ""}`}
                     style={{
                       background: isActive ? "#09090b" : "var(--ks-white)",
                       color: isActive ? "white" : "var(--kt-035-005-240)",
