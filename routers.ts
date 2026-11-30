@@ -9,6 +9,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import {
+  getAttendanceLeaderboard,
   assignPass,
   createAnnouncement,
   createEvent,
@@ -1687,6 +1688,9 @@ const coreRouter = router({
         unreadChatPreviews,
       };
     }),
+    // Every member sees this: the list is names and counts only, and the
+    // caller's own place comes with it so they can find themselves.
+    mostAttended: protectedProcedure.query(({ ctx }) => getAttendanceLeaderboard(ctx.user.id)),
     expiredPasses: adminProcedure.query(() => getExpiredPasses()),
     lowPasses: adminProcedure.query(() => getLowPasses()),
     // adminProcedure, not protectedProcedure: hiding the card in the client

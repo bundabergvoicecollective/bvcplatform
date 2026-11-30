@@ -387,3 +387,21 @@ html {
   pointer-events: none;
 }
 .bvc-rich-editor:focus { outline: none; }
+
+/* Diamond attendance badge: its rainbow rim turns slowly. A registered custom
+   property is what lets a conic-gradient's angle animate; where @property is
+   unsupported the rim simply stays still. */
+@property --bvc-shine {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes bvc-shine {
+  to { --bvc-shine: 360deg; }
+}
+.bvc-diamond {
+  animation: bvc-shine 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bvc-diamond { animation: none; }
+}
