@@ -172,7 +172,7 @@ function MemberSincePicker({
       <button
         type="button"
         className="text-xs underline"
-        style={{ color: "oklch(0.55 0.14 185)" }}
+        style={{ color: "var(--ka-055-014-185)" }}
         onClick={() => setShowManual((v) => !v)}
       >
         {showManual ? "Hide manual entry" : "Or type a date (e.g. January 2020)"}
@@ -187,7 +187,7 @@ function MemberSincePicker({
         />
       )}
       {value && (
-        <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>
+        <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>
           Set to: <strong>{formatMemberSince(value)}</strong>
           <button
             type="button"
@@ -276,7 +276,7 @@ function MemberSearch({
       <div className="relative">
         <Search
           className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none"
-          style={{ color: "oklch(0.52 0.03 240)" }}
+          style={{ color: "var(--kt-052-003-240)" }}
         />
         <Input
           type="search"
@@ -296,14 +296,14 @@ function MemberSearch({
             onClick={() => onChange("")}
             aria-label="Clear search"
             className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-black/5"
-            style={{ color: "oklch(0.45 0.03 240)" }}
+            style={{ color: "var(--kt-045-003-240)" }}
           >
             <X className="w-5 h-5" />
           </button>
         )}
       </div>
       {value.trim() && (
-        <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }} aria-live="polite">
+        <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }} aria-live="polite">
           {shown === 0 ? "No members match" : `Showing ${shown} of ${total} members`}
         </p>
       )}
@@ -316,10 +316,10 @@ function NoSearchMatches({ query, onClear }: { query: string; onClear: () => voi
     <Card className="border-0 shadow-sm">
       <CardContent className="flex flex-col items-center justify-center py-14 gap-3 text-center">
         <Search className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-        <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>
+        <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>
           Nobody matches “{query.trim()}”
         </p>
-        <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
           Check the spelling, or try just part of a first name or surname.
         </p>
         <Button variant="outline" onClick={onClear} className="h-10 mt-1">Clear search</Button>
@@ -475,7 +475,7 @@ function MemberFormDialog({
               <div className="relative shrink-0">
                 <div
                   className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center text-xl font-bold"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                 >
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Avatar" className="w-full h-full object-cover" />
@@ -488,7 +488,7 @@ function MemberFormDialog({
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadAvatar.isPending}
                   className="absolute bottom-0 right-0 w-6 h-6 rounded-full flex items-center justify-center border-2 border-white"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                   title="Change photo"
                 >
                   {uploadAvatar.isPending ? (
@@ -500,10 +500,10 @@ function MemberFormDialog({
                 <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
               </div>
               <div>
-                <p className="text-sm font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <p className="text-sm font-medium" style={{ color: "var(--kt-022-007-240)" }}>
                   {existing?.firstName && existing?.lastName ? `${existing.firstName} ${existing.lastName}` : existing?.name ?? "Member"}
                 </p>
-                <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>Click the camera icon to change photo</p>
+                <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>Click the camera icon to change photo</p>
               </div>
             </div>
           )}
@@ -527,7 +527,7 @@ function MemberFormDialog({
               disabled={isEditing}
             />
             {isEditing && (
-              <p className="text-xs" style={{ color: "oklch(0.6 0.02 240)" }}>Email cannot be changed after creation.</p>
+              <p className="text-xs" style={{ color: "var(--kt-06-002-240)" }}>Email cannot be changed after creation.</p>
             )}
           </div>
           <div className="space-y-1.5">
@@ -614,7 +614,7 @@ function MemberFormDialog({
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={isPending}>Cancel</Button>
           <Button onClick={handleSubmit} disabled={isPending}
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
           >
             {isPending ? "Saving…" : isEditing ? "Save Changes" : "Add Member"}
           </Button>
@@ -715,7 +715,7 @@ function CashPaymentDialog({
           <DialogTitle>Record Payment / Complimentary Pass</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-2">
-          <p className="text-sm" style={{ color: "oklch(0.45 0.03 240)" }}>
+          <p className="text-sm" style={{ color: "var(--kt-045-003-240)" }}>
             Assign a pass to <strong>{member.firstName ?? member.name}</strong>. Sessions are added to their balance immediately.
           </p>
           {/* The "already has N sessions, this will top up" warning used to sit
@@ -749,7 +749,7 @@ function CashPaymentDialog({
             return (
               <div
                 className="flex items-center justify-between gap-3 rounded-xl px-4 py-3"
-                style={{ background: "oklch(0.96 0.03 185)", color: "oklch(0.32 0.08 185)" }}
+                style={{ background: "var(--ks-096-003-185)", color: "var(--kt-032-008-185)" }}
               >
                 <span className="text-sm">
                   {member.firstName ?? member.name} has <strong>{before}</strong> session{before === 1 ? "" : "s"}
@@ -777,14 +777,14 @@ function CashPaymentDialog({
               {channel === "card" && (
                 // Plain grey text, not a coloured box: it is reassurance, and a
                 // tinted panel under a form field reads as a warning.
-                <p className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <p className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
                   Counted once — Square already has this payment.
                 </p>
               )}
             </div>
           )}
           {duplicate && (
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-sm" style={{ background: "oklch(0.96 0.04 27)", color: "oklch(0.42 0.15 27)", border: "1px solid oklch(0.85 0.09 27)" }}>
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-sm" style={{ background: "var(--ks-096-004-27)", color: "var(--kt-042-015-27)", border: "1px solid var(--kb-085-009-27)" }}>
               <span className="text-base leading-none mt-0.5">⚠️</span>
               <div>
                 <p className="font-semibold">This payment may already be recorded.</p>
@@ -804,13 +804,13 @@ function CashPaymentDialog({
                 onChange={(e) => setCustomCount(e.target.value)}
                 placeholder="e.g. 6"
               />
-              <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "oklch(0.97 0.04 75)", color: "oklch(0.45 0.10 75)" }}>
+              <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "var(--ks-097-004-75)", color: "var(--kt-045-010-75)" }}>
                 Enter the number of sessions left on their existing paper card. These will be added to their digital balance at no charge.
               </p>
             </div>
           )}
           {isComp && !isCarryOver && (
-            <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "oklch(0.94 0.04 185)", color: "oklch(0.35 0.1 185)" }}>
+            <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "var(--ks-094-004-185)", color: "var(--kt-035-01-185)" }}>
               Complimentary passes are recorded at $0 and tracked for reporting purposes.
             </p>
           )}
@@ -829,7 +829,7 @@ function CashPaymentDialog({
             onClick={() => submit(Boolean(duplicate))}
             disabled={recordPayment.isPending}
             style={{
-              background: duplicate ? "oklch(0.55 0.18 25)" : isComp ? "oklch(0.55 0.14 185)" : "oklch(0.78 0.17 75)",
+              background: duplicate ? "oklch(0.55 0.18 25)" : isComp ? "var(--ka-055-014-185)" : "oklch(0.78 0.17 75)",
               color: "white",
             }}
           >
@@ -859,7 +859,7 @@ const ACTION_LABELS: Record<string, string> = {
 };
 
 const ACTION_COLORS: Record<string, string> = {
-  attendance_marked: "oklch(0.55 0.14 185)",
+  attendance_marked: "var(--ka-055-014-185)",
   attendance_unmarked: "oklch(0.65 0.10 30)",
   pass_purchased: "oklch(0.55 0.17 145)",
   pass_credited: "oklch(0.55 0.17 145)",
@@ -867,7 +867,7 @@ const ACTION_COLORS: Record<string, string> = {
   pass_adjusted: "oklch(0.55 0.12 260)",
   comp_granted: "oklch(0.55 0.14 300)",
   cash_payment: "oklch(0.55 0.17 145)",
-  pass_restored: "oklch(0.55 0.14 185)",
+  pass_restored: "var(--ka-055-014-185)",
   pass_expired: "oklch(0.55 0.10 20)",
 };
 
@@ -881,10 +881,10 @@ function PassHistoryTimeline({ memberId }: { memberId: number }) {
   );
 
   return (
-    <div className="mt-3 border-t pt-3" style={{ borderColor: "oklch(0.90 0.01 240)" }}>
+    <div className="mt-3 border-t pt-3" style={{ borderColor: "var(--kb-090-001-240)" }}>
       <button
         className="flex items-center gap-2 text-sm font-semibold mb-3 hover:opacity-75 transition-opacity"
-        style={{ color: "oklch(0.35 0.05 240)" }}
+        style={{ color: "var(--kt-035-005-240)" }}
         onClick={() => setOpen((v) => !v)}
         type="button"
       >
@@ -895,15 +895,15 @@ function PassHistoryTimeline({ memberId }: { memberId: number }) {
       {open && (
         <div>
           {isLoading ? (
-            <div className="flex items-center gap-2 py-4 text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>
+            <div className="flex items-center gap-2 py-4 text-xs" style={{ color: "var(--kt-055-003-240)" }}>
               <Clock className="w-3.5 h-3.5 animate-spin" /> Loading pass history…
             </div>
           ) : !passes || passes.length === 0 ? (
-            <p className="text-xs py-3" style={{ color: "oklch(0.60 0.02 240)" }}>No passes found for this member.</p>
+            <p className="text-xs py-3" style={{ color: "var(--kt-060-002-240)" }}>No passes found for this member.</p>
           ) : (
             <div className="relative pl-5">
               {/* Vertical line */}
-              <div className="absolute left-2 top-2 bottom-2 w-px" style={{ background: "oklch(0.88 0.01 240)" }} />
+              <div className="absolute left-2 top-2 bottom-2 w-px" style={{ background: "var(--ks-088-001-240)" }} />
               <div className="space-y-3">
                 {passes.map((pass, idx) => {
                   const isActive = pass.active;
@@ -915,49 +915,49 @@ function PassHistoryTimeline({ memberId }: { memberId: number }) {
                       <div
                         className="absolute -left-3 top-2 w-2.5 h-2.5 rounded-full border-2"
                         style={{
-                          background: isActive ? "oklch(0.55 0.14 185)" : "oklch(0.88 0.01 240)",
-                          borderColor: isActive ? "oklch(0.55 0.14 185)" : "oklch(0.75 0.02 240)",
+                          background: isActive ? "var(--ka-055-014-185)" : "var(--ks-088-001-240)",
+                          borderColor: isActive ? "var(--ka-055-014-185)" : "oklch(0.75 0.02 240)",
                         }}
                       />
                       <div
                         className="rounded-lg border p-3 text-xs space-y-1.5"
                         style={{
-                          borderColor: isActive ? "oklch(0.80 0.08 185)" : "oklch(0.92 0.01 240)",
-                          background: isActive ? "oklch(0.97 0.03 185)" : "oklch(0.98 0.005 240)",
+                          borderColor: isActive ? "var(--kb-080-008-185)" : "var(--kb-092-001-240)",
+                          background: isActive ? "var(--ks-097-003-185)" : "var(--ks-098-0005-240)",
                         }}
                       >
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                          <span className="font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                             {pass.totalSessions}-Session Pass
                           </span>
                           <div className="flex items-center gap-1.5">
                             {isActive ? (
-                              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: "oklch(0.55 0.14 185)", color: "white" }}>Active</span>
+                              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: "var(--ka-055-014-185)", color: "white" }}>Active</span>
                             ) : (
-                              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: "oklch(0.88 0.01 240)", color: "oklch(0.50 0.03 240)" }}>Expired</span>
+                              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: "var(--ks-088-001-240)", color: "var(--kt-050-003-240)" }}>Expired</span>
                             )}
                             {idx === 0 && passes.length > 1 && (
-                              <span className="px-1.5 py-0.5 rounded-full text-[10px]" style={{ background: "oklch(0.96 0.04 75)", color: "oklch(0.45 0.12 75)" }}>Latest</span>
+                              <span className="px-1.5 py-0.5 rounded-full text-[10px]" style={{ background: "var(--ks-096-004-75)", color: "var(--kt-045-012-75)" }}>Latest</span>
                             )}
                           </div>
                         </div>
-                        <div className="flex flex-wrap gap-x-4 gap-y-0.5" style={{ color: "oklch(0.45 0.03 240)" }}>
+                        <div className="flex flex-wrap gap-x-4 gap-y-0.5" style={{ color: "var(--kt-045-003-240)" }}>
                           <span>Assigned: {new Date(pass.assignedAt).toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" })}</span>
                           <span>{pass.remainingSessions} remaining / {pass.totalSessions} total</span>
                           <span>{usedSessions} used</span>
                         </div>
                         {/* Progress bar */}
-                        <div className="w-full rounded-full h-1.5 overflow-hidden" style={{ background: "oklch(0.90 0.01 240)" }}>
+                        <div className="w-full rounded-full h-1.5 overflow-hidden" style={{ background: "var(--ks-090-001-240)" }}>
                           <div
                             className="h-full rounded-full transition-all"
                             style={{
                               width: `${pct}%`,
-                              background: pct > 30 ? "oklch(0.55 0.14 185)" : pct > 10 ? "oklch(0.70 0.15 60)" : "oklch(0.55 0.22 25)",
+                              background: pct > 30 ? "var(--ka-055-014-185)" : pct > 10 ? "oklch(0.70 0.15 60)" : "oklch(0.55 0.22 25)",
                             }}
                           />
                         </div>
                         {pass.notes && (
-                          <p className="italic" style={{ color: "oklch(0.55 0.03 240)" }}>Note: {pass.notes}</p>
+                          <p className="italic" style={{ color: "var(--kt-055-003-240)" }}>Note: {pass.notes}</p>
                         )}
                       </div>
                     </div>
@@ -980,10 +980,10 @@ function ActivityHistory({ memberId }: { memberId: number }) {
   );
 
   return (
-    <div className="mt-4 border-t pt-4" style={{ borderColor: "oklch(0.90 0.01 240)" }}>
+    <div className="mt-4 border-t pt-4" style={{ borderColor: "var(--kb-090-001-240)" }}>
       <button
         className="flex items-center gap-2 text-sm font-semibold mb-3 hover:opacity-75 transition-opacity"
-        style={{ color: "oklch(0.35 0.05 240)" }}
+        style={{ color: "var(--kt-035-005-240)" }}
         onClick={() => setOpen((v) => !v)}
         type="button"
       >
@@ -992,33 +992,33 @@ function ActivityHistory({ memberId }: { memberId: number }) {
         {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
       </button>
       {open && (
-        <div className="rounded-lg border overflow-hidden" style={{ borderColor: "oklch(0.90 0.01 240)" }}>
+        <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--kb-090-001-240)" }}>
           {isLoading ? (
-            <div className="flex items-center justify-center py-6 gap-2 text-sm" style={{ color: "oklch(0.55 0.03 240)" }}>
+            <div className="flex items-center justify-center py-6 gap-2 text-sm" style={{ color: "var(--kt-055-003-240)" }}>
               <Clock className="w-4 h-4 animate-spin" />
               Loading history…
             </div>
           ) : !log || log.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 gap-2">
               <History className="w-6 h-6" style={{ color: "oklch(0.75 0.02 240)" }} />
-              <p className="text-xs" style={{ color: "oklch(0.60 0.02 240)" }}>No activity recorded yet.</p>
-              <p className="text-xs" style={{ color: "oklch(0.70 0.02 240)" }}>Future pass and attendance changes will appear here.</p>
+              <p className="text-xs" style={{ color: "var(--kt-060-002-240)" }}>No activity recorded yet.</p>
+              <p className="text-xs" style={{ color: "var(--kt-070-002-240)" }}>Future pass and attendance changes will appear here.</p>
             </div>
           ) : (
             <table className="w-full text-xs">
-              <thead style={{ background: "oklch(0.96 0.005 240)" }}>
+              <thead style={{ background: "var(--ks-096-0005-240)" }}>
                 <tr>
-                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "oklch(0.35 0.05 240)" }}>Date &amp; Time</th>
-                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "oklch(0.35 0.05 240)" }}>Action</th>
-                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "oklch(0.35 0.05 240)" }}>Details</th>
-                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "oklch(0.35 0.05 240)" }}>Balance</th>
-                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "oklch(0.35 0.05 240)" }}>Performed By</th>
+                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "var(--kt-035-005-240)" }}>Date &amp; Time</th>
+                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "var(--kt-035-005-240)" }}>Action</th>
+                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "var(--kt-035-005-240)" }}>Details</th>
+                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "var(--kt-035-005-240)" }}>Balance</th>
+                  <th className="text-left px-3 py-2 font-semibold" style={{ color: "var(--kt-035-005-240)" }}>Performed By</th>
                 </tr>
               </thead>
               <tbody>
                 {log.map((entry) => (
-                  <tr key={entry.id} className="border-t" style={{ borderColor: "oklch(0.93 0.01 240)" }}>
-                    <td className="px-3 py-2 whitespace-nowrap" style={{ color: "oklch(0.50 0.03 240)" }}>
+                  <tr key={entry.id} className="border-t" style={{ borderColor: "var(--kb-093-001-240)" }}>
+                    <td className="px-3 py-2 whitespace-nowrap" style={{ color: "var(--kt-050-003-240)" }}>
                       {format(new Date(entry.createdAt), "d MMM yyyy, h:mm a")}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
@@ -1029,17 +1029,17 @@ function ActivityHistory({ memberId }: { memberId: number }) {
                         {ACTION_LABELS[entry.action] ?? entry.action}
                       </span>
                     </td>
-                    <td className="px-3 py-2" style={{ color: "oklch(0.40 0.03 240)" }}>
+                    <td className="px-3 py-2" style={{ color: "var(--kt-040-003-240)" }}>
                       {entry.detail ?? "—"}
                     </td>
-                    <td className="px-3 py-2 whitespace-nowrap font-mono" style={{ color: "oklch(0.40 0.03 240)" }}>
+                    <td className="px-3 py-2 whitespace-nowrap font-mono" style={{ color: "var(--kt-040-003-240)" }}>
                       {entry.balanceBefore !== null && entry.balanceAfter !== null
                         ? `${entry.balanceBefore} → ${entry.balanceAfter}`
                         : entry.balanceAfter !== null
                         ? `→ ${entry.balanceAfter}`
                         : "—"}
                     </td>
-                    <td className="px-3 py-2 whitespace-nowrap" style={{ color: "oklch(0.50 0.03 240)" }}>
+                    <td className="px-3 py-2 whitespace-nowrap" style={{ color: "var(--kt-050-003-240)" }}>
                       {entry.actorName
                         ? entry.actorName
                         : entry.actorId
@@ -1129,7 +1129,7 @@ function AdminMemberRow({
       <tr
         ref={rowRef}
         className={"border-b hover:bg-gray-50 transition-colors cursor-pointer" + (highlighted ? " ring-2 ring-inset ring-teal-400 bg-teal-50/40" : "")}
-        style={{ borderColor: "oklch(0.94 0.01 240)" }}
+        style={{ borderColor: "var(--kb-094-001-240)" }}
         onClick={() => setExpanded((v) => !v)}
       >
         <td className="px-4 py-3">
@@ -1144,26 +1144,26 @@ function AdminMemberRow({
             ) : (
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-                style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                style={{ background: "var(--ka-055-014-185)", color: "white" }}
               >
                 {getDisplayName(m, "?").charAt(0).toUpperCase()}
               </div>
             )}
             <div>
-              <p className="font-medium text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>
+              <p className="font-medium text-sm" style={{ color: "var(--kt-022-007-240)" }}>
                 {getDisplayName(m, "Unknown")}
                 {m.voicePart && (
-                  <span className="ml-1 text-xs font-normal" style={{ color: "oklch(0.55 0.14 185)" }}>
+                  <span className="ml-1 text-xs font-normal" style={{ color: "var(--ka-055-014-185)" }}>
                     ({VOICE_PART_LABELS[m.voicePart as keyof typeof VOICE_PART_LABELS] ?? m.voicePart})
                   </span>
                 )}
-                {isSelf && <span className="ml-1 text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>(you)</span>}
+                {isSelf && <span className="ml-1 text-xs" style={{ color: "var(--kt-055-003-240)" }}>(you)</span>}
               </p>
-              <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{m.email ?? "—"}</p>
+              <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{m.email ?? "—"}</p>
             </div>
           </div>
         </td>
-        <td className="px-4 py-3 text-sm whitespace-nowrap tabular-nums" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <td className="px-4 py-3 text-sm whitespace-nowrap tabular-nums" style={{ color: "var(--kt-052-003-240)" }}>
           {m.phone ?? "—"}
         </td>
         <td className="px-4 py-3">
@@ -1177,9 +1177,9 @@ function AdminMemberRow({
             {m.role === "admin" ? "Admin" : "Member"}
           </Badge>
         </td>
-        <td className="px-4 py-3 text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <td className="px-4 py-3 text-xs" style={{ color: "var(--kt-052-003-240)" }}>
           {m.memberSince ? formatMemberSince(m.memberSince) : (
-            <span style={{ color: "oklch(0.7 0.02 240)" }}>Not set</span>
+            <span style={{ color: "var(--kt-07-002-240)" }}>Not set</span>
           )}
         </td>
         <td className="px-4 py-3 text-sm font-semibold">
@@ -1187,7 +1187,7 @@ function AdminMemberRow({
             <span style={{
               color: m.remainingSessions <= 2
                 ? "oklch(0.55 0.22 25)"
-                : "oklch(0.35 0.05 240)",
+                : "var(--kt-035-005-240)",
             }}>
               {m.remainingSessions}
               {m.remainingSessions <= 2 && (
@@ -1195,11 +1195,11 @@ function AdminMemberRow({
               )}
             </span>
           ) : (
-            <span style={{ color: "oklch(0.7 0.02 240)" }}>—</span>
+            <span style={{ color: "var(--kt-07-002-240)" }}>—</span>
           )}
         </td>
         <td className="px-4 py-3 text-sm font-semibold">
-          <span style={{ color: "oklch(0.35 0.05 240)" }}>
+          <span style={{ color: "var(--kt-035-005-240)" }}>
             {m.sessionsAttended ?? 0}
           </span>
         </td>
@@ -1223,7 +1223,7 @@ function AdminMemberRow({
                   className="h-7 px-2 gap-1 text-xs"
                   onClick={(e) => { e.stopPropagation(); setAdjustValue(String(m.remainingSessions ?? 0)); setAdjustOpen(true); }}
                   title="Adjust session balance"
-                  style={{ color: "oklch(0.45 0.12 260)", borderColor: "oklch(0.78 0.08 260)" }}
+                  style={{ color: "var(--kt-045-012-260)", borderColor: "oklch(0.78 0.08 260)" }}
                 >
                   <SlidersHorizontal className="w-3 h-3" />
                   Adjust
@@ -1262,7 +1262,7 @@ function AdminMemberRow({
                   title={roleActionLabel}
                   style={m.role === "admin"
                     ? { color: "oklch(0.52 0.03 240)", borderColor: "oklch(0.82 0.02 240)" }
-                    : { color: "oklch(0.55 0.14 185)", borderColor: "oklch(0.78 0.12 185)" }
+                    : { color: "var(--ka-055-014-185)", borderColor: "oklch(0.78 0.12 185)" }
                   }
                 >
                   {m.role === "admin" ? "↓ Demote" : "↑ Promote"}
@@ -1280,22 +1280,22 @@ function AdminMemberRow({
               </>
             )}
             {expanded ? (
-              <ChevronUp className="w-4 h-4 ml-1" style={{ color: "oklch(0.6 0.02 240)" }} />
+              <ChevronUp className="w-4 h-4 ml-1" style={{ color: "var(--kt-06-002-240)" }} />
             ) : (
-              <ChevronDown className="w-4 h-4 ml-1" style={{ color: "oklch(0.6 0.02 240)" }} />
+              <ChevronDown className="w-4 h-4 ml-1" style={{ color: "var(--kt-06-002-240)" }} />
             )}
           </div>
         </td>
       </tr>
       {expanded && (
-        <tr style={{ background: "oklch(0.97 0.005 240)" }}>
+        <tr style={{ background: "var(--ks-097-0005-240)" }}>
           <td colSpan={7} className="px-6 py-4">
             {/* Add sessions in one tap. Each opens Record Payment with that
                 pass chosen; it still asks how they paid, because that decides
                 whether the money is counted once or twice. Sessions are added
                 on top of what they have — 2 left plus a 10-pass is 12. */}
-            <div className="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b" style={{ borderColor: "oklch(0.92 0.006 250)" }}>
-              <span className="text-sm mr-1" style={{ color: "oklch(0.35 0.05 240)" }}>
+            <div className="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b" style={{ borderColor: "var(--kb-092-0006-250)" }}>
+              <span className="text-sm mr-1" style={{ color: "var(--kt-035-005-240)" }}>
                 <strong className="tabular-nums">{m.remainingSessions ?? 0}</strong> session{(m.remainingSessions ?? 0) === 1 ? "" : "s"} left · add:
               </span>
               {([
@@ -1316,36 +1316,36 @@ function AdminMemberRow({
             </div>
             <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
               <div>
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Address: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>{m.address || "—"}</span>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Address: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>{m.address || "—"}</span>
               </div>
               <div>
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Date of Birth: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Date of Birth: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>
                   {m.dateOfBirth ? format(new Date(m.dateOfBirth), "d MMM yyyy") : "—"}
                 </span>
               </div>
               <div>
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Voice Part: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Voice Part: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>
                   {(m as any).voicePart ? (VOICE_PART_LABELS[(m as any).voicePart as keyof typeof VOICE_PART_LABELS] ?? (m as any).voicePart) : "—"}
                 </span>
               </div>
               <div>
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Singing Experience: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Singing Experience: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>
                   {(m as any).singingExperience ? SINGING_EXPERIENCE_LABELS[(m as any).singingExperience as keyof typeof SINGING_EXPERIENCE_LABELS] ?? (m as any).singingExperience : "—"}
                 </span>
               </div>
               <div>
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Member Since: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Member Since: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>
                   {formatMemberSince((m as any).memberSince)}
                 </span>
               </div>
               <div className="col-span-2">
-                <span className="font-medium" style={{ color: "oklch(0.35 0.05 240)" }}>Allergens: </span>
-                <span style={{ color: "oklch(0.45 0.03 240)" }}>{m.allergens || "None recorded"}</span>
+                <span className="font-medium" style={{ color: "var(--kt-035-005-240)" }}>Allergens: </span>
+                <span style={{ color: "var(--kt-045-003-240)" }}>{m.allergens || "None recorded"}</span>
               </div>
             </div>
             <PassHistoryTimeline memberId={m.id} />
@@ -1373,7 +1373,7 @@ function AdminMemberRow({
               disabled={updateRole.isPending}
               style={m.role === "admin"
                 ? { background: "oklch(0.52 0.03 240)", color: "white" }
-                : { background: "oklch(0.55 0.14 185)", color: "white" }
+                : { background: "var(--ka-055-014-185)", color: "white" }
               }
             >
               {updateRole.isPending ? "Saving…" : roleActionLabel}
@@ -1392,7 +1392,7 @@ function AdminMemberRow({
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
-            <div className="px-3 py-2.5 rounded-lg text-xs" style={{ background: "oklch(0.97 0.04 25)", color: "oklch(0.40 0.12 25)", border: "1px solid oklch(0.88 0.10 25)" }}>
+            <div className="px-3 py-2.5 rounded-lg text-xs" style={{ background: "var(--ks-097-004-25)", color: "var(--kt-040-012-25)", border: "1px solid var(--kb-088-010-25)" }}>
               <strong>{getDisplayName(m)}</strong> currently has <strong>{m.remainingSessions ?? 0} session{(m.remainingSessions ?? 0) === 1 ? "" : "s"} remaining</strong>.
               This will deduct 1 session, leaving them with <strong>{Math.max(0, (m.remainingSessions ?? 0) - 1)}</strong>.
             </div>
@@ -1430,7 +1430,7 @@ function AdminMemberRow({
             <DialogTitle>Adjust Session Balance</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
               Set the exact number of remaining sessions for <strong>{getDisplayName(m)}</strong>.
               Current balance: <strong>{m.remainingSessions ?? 0}</strong>
             </p>
@@ -1459,7 +1459,7 @@ function AdminMemberRow({
             <Button
               disabled={adjustMutation.isPending || adjustValue === "" || isNaN(Number(adjustValue))}
               onClick={() => adjustMutation.mutate({ userId: m.id, newRemaining: Number(adjustValue), reason: adjustReason || undefined })}
-              style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: "var(--ka-055-014-185)", color: "white" }}
             >
               {adjustMutation.isPending ? "Saving…" : "Save Balance"}
             </Button>
@@ -1512,14 +1512,14 @@ function InviteMemberDialog({ open, onClose }: { open: boolean; onClose: () => v
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <UserPlus className="w-5 h-5" style={{ color: "oklch(0.55 0.14 185)" }} />
+            <UserPlus className="w-5 h-5" style={{ color: "var(--ka-055-014-185)" }} />
             Invite a New Member
           </DialogTitle>
         </DialogHeader>
 
         {!result ? (
           <div className="space-y-4 py-2">
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
               Enter the new member’s email address. They will receive a personalised invite link
               and must verify their email to complete membership. The link expires after 30 days.
             </p>
@@ -1539,7 +1539,7 @@ function InviteMemberDialog({ open, onClose }: { open: boolean; onClose: () => v
             </div>
 
             <div>
-              <Label className="mb-1 block">Note <span className="text-xs font-normal" style={{ color: "oklch(0.65 0.02 240)" }}>(optional, for your reference)</span></Label>
+              <Label className="mb-1 block">Note <span className="text-xs font-normal" style={{ color: "var(--kt-065-002-240)" }}>(optional, for your reference)</span></Label>
               <Textarea
                 placeholder="e.g. Soprano from Tuesday rehearsal"
                 value={note}
@@ -1553,7 +1553,7 @@ function InviteMemberDialog({ open, onClose }: { open: boolean; onClose: () => v
               <Button
                 onClick={handleSend}
                 disabled={createInvite.isPending || !email.trim()}
-                style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                style={{ background: "var(--ka-055-014-185)", color: "white" }}
               >
                 {createInvite.isPending ? "Sending…" : "Send Invite Email"}
               </Button>
@@ -1561,31 +1561,31 @@ function InviteMemberDialog({ open, onClose }: { open: boolean; onClose: () => v
           </div>
         ) : (
           <div className="space-y-4 py-2">
-            <div className="rounded-lg p-4 space-y-2" style={{ background: "oklch(0.96 0.03 185)" }}>
+            <div className="rounded-lg p-4 space-y-2" style={{ background: "var(--ks-096-003-185)" }}>
               <div className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 shrink-0" style={{ color: "oklch(0.55 0.14 185)" }} />
+                <UserPlus className="w-5 h-5 shrink-0" style={{ color: "var(--ka-055-014-185)" }} />
                 {/* The headline used to say "Invite sent!" whichever way the
                     send went, so a failed one still read as a success at a
                     glance. The body text below was right all along; this
                     makes the heading agree with it. */}
-                <p className="font-semibold text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <p className="font-semibold text-sm" style={{ color: "var(--kt-022-007-240)" }}>
                   {result.emailSent ? "Invite sent!" : "Invite link created"}
                 </p>
               </div>
               {result.emailSent ? (
-                <p className="text-sm" style={{ color: "oklch(0.35 0.05 185)" }}>
+                <p className="text-sm" style={{ color: "var(--kt-035-005-185)" }}>
                   An invitation email has been sent to <strong>{email}</strong>. They must verify their email address and sign in to accept membership.
                 </p>
               ) : (
-                <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                   Invite link generated for <strong>{email}</strong>. Email sending is not yet configured — copy the link below and send it manually.
                 </p>
               )}
             </div>
 
             <div>
-              <Label className="mb-1 block text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>Invite link</Label>
-              <p className="text-xs break-all font-mono px-3 py-2 rounded border" style={{ background: "oklch(0.98 0.005 240)", color: "oklch(0.45 0.05 240)" }}>
+              <Label className="mb-1 block text-xs" style={{ color: "var(--kt-052-003-240)" }}>Invite link</Label>
+              <p className="text-xs break-all font-mono px-3 py-2 rounded border" style={{ background: "var(--ks-098-0005-240)", color: "var(--kt-045-005-240)" }}>
                 {result.inviteUrl}
               </p>
             </div>
@@ -1593,7 +1593,7 @@ function InviteMemberDialog({ open, onClose }: { open: boolean; onClose: () => v
             <Button
               className="w-full font-semibold"
               onClick={handleCopy}
-              style={{ background: copied ? "oklch(0.55 0.14 140)" : "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: copied ? "oklch(0.55 0.14 140)" : "var(--ka-055-014-185)", color: "white" }}
             >
               {copied ? (
                 <><CheckCheck className="w-4 h-4 mr-2" /> Copied!</>
@@ -1690,10 +1690,10 @@ export default function Members() {
       <BVCLayout>
         <div className="space-y-6">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Members
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               Your fellow Bundaberg Voice Collective members.
             </p>
           </div>
@@ -1712,14 +1712,14 @@ export default function Members() {
             <Card className="border-0 shadow-sm">
               <CardContent className="flex flex-col items-center justify-center py-16 gap-3">
                 <Users className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-                <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>No members yet</p>
+                <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>No members yet</p>
               </CardContent>
             </Card>
           ) : filtered.length === 0 ? (
             <NoSearchMatches query={search} onClear={() => setSearch("")} />
           ) : (
             <Card className="border-0 shadow-sm overflow-hidden">
-              <div className="divide-y" style={{ borderColor: "oklch(0.94 0.01 240)" }}>
+              <div className="divide-y" style={{ borderColor: "var(--kb-094-001-240)" }}>
                 {sortMembers(filtered).map((m) => {
                   const displayName = getDisplayName(m, "Unknown");
                   const initials = displayName.charAt(0).toUpperCase();
@@ -1735,20 +1735,20 @@ export default function Members() {
                       ) : (
                         <div
                           className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-                          style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                          style={{ background: "var(--ka-055-014-185)", color: "white" }}
                         >
                           {initials}
                         </div>
                       )}
-                      <span className="font-medium text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>
+                      <span className="font-medium text-sm" style={{ color: "var(--kt-022-007-240)" }}>
                         {displayName}
                 {(m as any).voicePart && (
-                  <span className="ml-1 text-xs font-normal" style={{ color: "oklch(0.55 0.14 185)" }}>
+                  <span className="ml-1 text-xs font-normal" style={{ color: "var(--ka-055-014-185)" }}>
                     ({VOICE_PART_LABELS[(m as any).voicePart as keyof typeof VOICE_PART_LABELS] ?? (m as any).voicePart})
                   </span>
                 )}
                 {(m as any).id === user?.id && (
-                          <span className="ml-2 text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>(you)</span>
+                          <span className="ml-2 text-xs" style={{ color: "var(--kt-055-003-240)" }}>(you)</span>
                         )}
                       </span>
                     </div>
@@ -1769,10 +1769,10 @@ export default function Members() {
         {/* Header */}
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Members
             </h1>
-            <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
               Manage all choir members, their profiles, and payments.
             </p>
           </div>
@@ -1781,14 +1781,14 @@ export default function Members() {
               onClick={() => setInviteOpen(true)}
               variant="outline"
               className="shrink-0 hover:opacity-90"
-              style={{ borderColor: "oklch(0.55 0.14 185)", color: "oklch(0.55 0.14 185)" }}
+              style={{ borderColor: "var(--ka-055-014-185)", color: "var(--ka-055-014-185)" }}
             >
               <UserPlus className="w-4 h-4 mr-1.5" />
               Invite Member
             </Button>
             <Button
               onClick={() => setAddOpen(true)}
-              style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: "var(--ka-055-014-185)", color: "white" }}
               className="shrink-0 hover:opacity-90"
             >
               <Plus className="w-4 h-4 mr-1.5" />
@@ -1802,7 +1802,7 @@ export default function Members() {
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" style={{ color: "oklch(0.78 0.17 75)" }} />
-              <h2 className="font-semibold text-base" style={{ color: "oklch(0.22 0.07 240)" }}>Pending Approvals</h2>
+              <h2 className="font-semibold text-base" style={{ color: "var(--kt-022-007-240)" }}>Pending Approvals</h2>
               {pendingMembers.length > 0 && (
                 <span className="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold text-white" style={{ background: "oklch(0.78 0.17 75)" }}>
                   {pendingMembers.length}
@@ -1817,18 +1817,18 @@ export default function Members() {
               </div>
             ) : (
               <Card className="border-0 shadow-sm overflow-hidden">
-                <div className="divide-y" style={{ borderColor: "oklch(0.92 0.02 240)" }}>
+                <div className="divide-y" style={{ borderColor: "var(--kb-092-002-240)" }}>
                   {pendingMembers.map((pm) => (
                     <div key={pm.id} className="flex items-center justify-between gap-4 px-4 py-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-semibold text-sm text-white" style={{ background: "oklch(0.55 0.14 185)" }}>
+                        <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-semibold text-sm text-white" style={{ background: "var(--ka-055-014-185)" }}>
                           {getDisplayName(pm, "?").charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-medium text-sm truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+                          <p className="font-medium text-sm truncate" style={{ color: "var(--kt-022-007-240)" }}>
                             {getDisplayName(pm, "(No name yet)")}
                           </p>
-                          <p className="text-xs truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+                          <p className="text-xs truncate" style={{ color: "var(--kt-052-003-240)" }}>
                             {pm.email}
                           </p>
                         </div>
@@ -1839,7 +1839,7 @@ export default function Members() {
                           onClick={() => approveUser.mutate({ userId: pm.id })}
                           disabled={approveUser.isPending || denyUser.isPending}
                           className="gap-1.5 font-semibold"
-                          style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                          style={{ background: "var(--ka-055-014-185)", color: "white" }}
                         >
                           <UserCheck className="w-3.5 h-3.5" />
                           Approve
@@ -1873,8 +1873,8 @@ export default function Members() {
         {!isLoading && members && members.length > 0 && (
           <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-1.5">
-              <SlidersHorizontal className="w-4 h-4" style={{ color: "oklch(0.52 0.03 240)" }} />
-              <span className="text-sm font-medium" style={{ color: "oklch(0.52 0.03 240)" }}>Sort by:</span>
+              <SlidersHorizontal className="w-4 h-4" style={{ color: "var(--kt-052-003-240)" }} />
+              <span className="text-sm font-medium" style={{ color: "var(--kt-052-003-240)" }}>Sort by:</span>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               {(["name", "sessionsRemaining", "sessionsAttended"] as SortField[]).map((field) => {
@@ -1897,9 +1897,9 @@ export default function Members() {
                     }}
                     className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-sm font-medium transition-all"
                     style={{
-                      background: isActive ? "#09090b" : "white",
-                      color: isActive ? "white" : "oklch(0.35 0.05 240)",
-                      border: isActive ? "1px solid #09090b" : "1px solid oklch(0.90 0.008 250)",
+                      background: isActive ? "#09090b" : "var(--ks-white)",
+                      color: isActive ? "white" : "var(--kt-035-005-240)",
+                      border: isActive ? "1px solid #09090b" : "1px solid var(--kb-090-0008-250)",
                     }}
                   >
                     {labels[field]}
@@ -1925,8 +1925,8 @@ export default function Members() {
           <Card className="border-0 shadow-sm">
             <CardContent className="flex flex-col items-center justify-center py-16 gap-3">
               <Users className="w-10 h-10" style={{ color: "oklch(0.78 0.17 75)" }} />
-              <p className="font-medium" style={{ color: "oklch(0.22 0.07 240)" }}>No members yet</p>
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="font-medium" style={{ color: "var(--kt-022-007-240)" }}>No members yet</p>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 Click "Add Member" to manually create a member account.
               </p>
             </CardContent>

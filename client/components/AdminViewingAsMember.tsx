@@ -36,10 +36,10 @@ export default function AdminViewingAsMember({
   return (
     <div
       className="flex items-center gap-3 px-4 py-2.5 border-b"
-      style={{ background: "oklch(0.96 0.05 75)", borderColor: "oklch(0.88 0.07 75)" }}
+      style={{ background: "var(--ks-096-005-75)", borderColor: "var(--kb-088-007-75)" }}
     >
-      <ShieldOff className="w-4 h-4 shrink-0" style={{ color: "oklch(0.45 0.12 60)" }} />
-      <p className="text-sm min-w-0 flex-1" style={{ color: "oklch(0.35 0.07 60)" }}>
+      <ShieldOff className="w-4 h-4 shrink-0" style={{ color: "var(--kt-045-012-60)" }} />
+      <p className="text-sm min-w-0 flex-1" style={{ color: "var(--kt-035-007-60)" }}>
         <strong>Viewing as a member.</strong> Your admin pages and buttons are
         hidden while you look.
       </p>
@@ -48,7 +48,7 @@ export default function AdminViewingAsMember({
         className="shrink-0 font-semibold"
         disabled={setMode.isPending}
         onClick={() => setMode.mutate({ on: true })}
-        style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+        style={{ background: "var(--ka-055-014-185)", color: "white" }}
       >
         {setMode.isPending ? "Switching…" : "Back to admin view"}
       </Button>

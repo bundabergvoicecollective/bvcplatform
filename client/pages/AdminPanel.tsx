@@ -27,20 +27,20 @@ import LivePaymentsTab from "@/components/LivePaymentsTab";
 import { getDisplayName } from "@shared/const";
 
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
 
 function StatCard({ icon: Icon, label, value, color }: { icon: any; label: string; value: number | string; color: string }) {
   return (
     <Card className="border-0 shadow-sm py-0 gap-0">
       <CardContent className="p-4 sm:py-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: `color-mix(in oklch, ${color} 14%, white)` }}>
+          <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: `color-mix(in oklch, ${color} 14%, var(--color-card))` }}>
             <Icon className="w-5 h-5" style={{ color }} />
           </div>
           <div className="min-w-0">
             <p className="text-2xl sm:text-[1.75rem] leading-none font-bold tracking-tight tabular-nums" style={{ color: NAVY }}>{value}</p>
-            <p className="text-xs mt-1.5" style={{ color: "oklch(0.55 0.03 240)" }}>{label}</p>
+            <p className="text-xs mt-1.5" style={{ color: "var(--kt-055-003-240)" }}>{label}</p>
           </div>
         </div>
       </CardContent>
@@ -70,9 +70,9 @@ function MembersTab() {
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold" style={{ color: NAVY }}>All Members ({members?.length ?? 0})</p>
       </div>
-      <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+      <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)" }}>
         <table className="w-full text-sm">
-          <thead style={{ background: "oklch(0.97 0.005 240)" }}>
+          <thead style={{ background: "var(--ks-097-0005-240)" }}>
             <tr>
               <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Name</th>
               <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Email</th>
@@ -83,15 +83,15 @@ function MembersTab() {
           </thead>
           <tbody>
             {(members ?? []).map((m) => (
-              <tr key={m.id} className="border-t" style={{ borderColor: "oklch(0.95 0.005 240)" }}>
+              <tr key={m.id} className="border-t" style={{ borderColor: "var(--kb-095-0005-240)" }}>
                 <td className="py-2.5 px-4 font-medium" style={{ color: NAVY }}>{getDisplayName(m, "—")}</td>
-                <td className="py-2.5 px-4" style={{ color: "oklch(0.52 0.03 240)" }}>{m.email ?? "—"}</td>
+                <td className="py-2.5 px-4" style={{ color: "var(--kt-052-003-240)" }}>{m.email ?? "—"}</td>
                 <td className="py-2.5 px-4">
                   <Badge className={m.role === "admin" ? "bg-amber-100 text-amber-800 border-0" : "bg-teal-50 text-teal-700 border-0"}>
                     {m.role}
                   </Badge>
                 </td>
-                <td className="py-2.5 px-4" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <td className="py-2.5 px-4" style={{ color: "var(--kt-052-003-240)" }}>
                   {new Date(m.createdAt).toLocaleDateString()}
                 </td>
                 <td className="py-2.5 px-4">
@@ -161,17 +161,17 @@ function FinancialMembersTab() {
     <div className="space-y-3">
       <div>
         <p className="text-sm font-semibold" style={{ color: NAVY }}>Financial Members ({members?.length ?? 0})</p>
-        <p className="text-xs mt-0.5" style={{ color: "oklch(0.55 0.03 240)" }}>Everyone who has ever made a payment, sorted by most recent purchase.</p>
+        <p className="text-xs mt-0.5" style={{ color: "var(--kt-055-003-240)" }}>Everyone who has ever made a payment, sorted by most recent purchase.</p>
       </div>
       {!members || members.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 gap-2">
           <DollarSign className="w-8 h-8" style={{ color: "oklch(0.78 0.17 75)" }} />
-          <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>No payments recorded yet.</p>
+          <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>No payments recorded yet.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+        <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)" }}>
           <table className="w-full text-sm">
-            <thead style={{ background: "oklch(0.97 0.005 240)" }}>
+            <thead style={{ background: "var(--ks-097-0005-240)" }}>
               <tr>
                 <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Member</th>
                 <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Last Purchase</th>
@@ -182,17 +182,17 @@ function FinancialMembersTab() {
             </thead>
             <tbody>
               {members.map((m) => (
-                <tr key={m.userId} className="border-t" style={{ borderColor: "oklch(0.95 0.005 240)" }}>
+                <tr key={m.userId} className="border-t" style={{ borderColor: "var(--kb-095-0005-240)" }}>
                   <td className="py-2.5 px-4">
                     <p className="font-medium" style={{ color: NAVY }}>{m.userName ?? "—"}</p>
-                    <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{m.userEmail ?? ""}</p>
+                    <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{m.userEmail ?? ""}</p>
                   </td>
                   <td className="py-2.5 px-4">
                     <Badge className={`text-xs border-0 ${isComplimentary(m.lastPurchaseType) ? 'bg-purple-50 text-purple-700' : 'bg-teal-50 text-teal-700'}`}>
                       {passTypeLabel[m.lastPurchaseType] ?? m.lastPurchaseType}
                     </Badge>
                   </td>
-                  <td className="py-2.5 px-4" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <td className="py-2.5 px-4" style={{ color: "var(--kt-052-003-240)" }}>
                     {new Date(m.lastPurchaseDate).toLocaleDateString()}
                   </td>
                   <td className="py-2.5 px-4 font-medium" style={{ color: NAVY }}>
@@ -201,7 +201,7 @@ function FinancialMembersTab() {
                   <td className="py-2.5 px-4">
                     <div className="flex flex-col gap-0.5">
                       {m.orders.map((o) => (
-                        <span key={o.orderId} className="text-xs flex items-center gap-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                        <span key={o.orderId} className="text-xs flex items-center gap-1" style={{ color: "var(--kt-052-003-240)" }}>
                           {passTypeLabel[o.passType] ?? o.passType}
                           {isComplimentary(o.passType) ? (
                             <span className="inline-block text-[10px] font-semibold px-1 rounded bg-purple-100 text-purple-700">Comp</span>
@@ -367,14 +367,14 @@ function AnnouncementsTab() {
       </div>
       <div className="space-y-2">
         {(announcements ?? []).map((a: any) => (
-          <div key={a.id} className="flex items-start justify-between p-3 rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)", background: a.pinned ? "oklch(0.98 0.01 75)" : "white" }}>
+          <div key={a.id} className="flex items-start justify-between p-3 rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)", background: a.pinned ? "var(--ks-098-001-75)" : "var(--ks-white)" }}>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-semibold text-sm" style={{ color: NAVY }}>{a.title}</span>
                 <Badge className={`text-xs border-0 ${catColor[a.category] ?? ""}`}>{a.category}</Badge>
                 {a.pinned && <Badge className="text-xs bg-amber-100 text-amber-800 border-0">Pinned</Badge>}
               </div>
-              <p className="text-xs mt-1 line-clamp-2" style={{ color: "oklch(0.52 0.03 240)" }}>{a.body}</p>
+              <p className="text-xs mt-1 line-clamp-2" style={{ color: "var(--kt-052-003-240)" }}>{a.body}</p>
             </div>
             <div className="flex gap-1 ml-2 shrink-0">
               <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => { setEditItem(a); }}>
@@ -451,14 +451,14 @@ function EventsTab() {
       </div>
       <div className="space-y-2">
         {(evts ?? []).map((e: any) => (
-          <div key={e.id} className="flex items-start justify-between p-3 rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+          <div key={e.id} className="flex items-start justify-between p-3 rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-semibold text-sm" style={{ color: NAVY }}>{e.title}</span>
                 <Badge className={`text-xs border-0 ${catColors[e.category] ?? ""}`}>{e.category}</Badge>
               </div>
               {e.location && <p className="text-xs mt-0.5" style={{ color: TEAL }}>📍 {e.location}</p>}
-              <p className="text-xs mt-0.5" style={{ color: "oklch(0.52 0.03 240)" }}>{new Date(e.eventDate).toLocaleString()}{e.endDate ? ` → ${new Date(e.endDate).toLocaleString()}` : ""}</p>
+              <p className="text-xs mt-0.5" style={{ color: "var(--kt-052-003-240)" }}>{new Date(e.eventDate).toLocaleString()}{e.endDate ? ` → ${new Date(e.endDate).toLocaleString()}` : ""}</p>
             </div>
             <div className="flex gap-1 ml-2 shrink-0">
               <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditItem({ ...e, eventDate: new Date(e.eventDate).toISOString().slice(0, 16), endDate: e.endDate ? new Date(e.endDate).toISOString().slice(0, 16) : "" })}><Edit2 className="w-3.5 h-3.5" style={{ color: TEAL }} /></Button>
@@ -500,13 +500,13 @@ function PassesTab() {
           </Select>
         </div>
         {selectedUser && (
-          <div className="p-3 rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+          <div className="p-3 rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
             <p className="text-xs font-semibold mb-1" style={{ color: NAVY }}>Active Pass</p>
             {activePass ? (
               <div>
-                <p className="text-lg font-bold" style={{ color: TEAL }}>{activePass.remainingSessions} <span className="text-sm font-normal" style={{ color: "oklch(0.52 0.03 240)" }}>/ {activePass.totalSessions} sessions remaining</span></p>
+                <p className="text-lg font-bold" style={{ color: TEAL }}>{activePass.remainingSessions} <span className="text-sm font-normal" style={{ color: "var(--kt-052-003-240)" }}>/ {activePass.totalSessions} sessions remaining</span></p>
               </div>
-            ) : <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>No active pass</p>}
+            ) : <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>No active pass</p>}
           </div>
         )}
       </div>
@@ -535,10 +535,10 @@ function PassesTab() {
           <p className="text-xs font-semibold mb-2" style={{ color: NAVY }}>Pass History</p>
           <div className="space-y-1">
             {userPasses.map((p: any) => (
-              <div key={p.id} className="flex items-center justify-between p-2.5 rounded-lg border text-sm" style={{ borderColor: "oklch(0.92 0.01 240)", background: p.active ? "oklch(0.97 0.01 185)" : "white" }}>
+              <div key={p.id} className="flex items-center justify-between p-2.5 rounded-lg border text-sm" style={{ borderColor: "var(--kb-092-001-240)", background: p.active ? "var(--ks-097-001-185)" : "var(--ks-white)" }}>
                 <span style={{ color: NAVY }}>{p.remainingSessions}/{p.totalSessions} sessions</span>
                 <Badge className={p.active ? "bg-green-100 text-green-800 border-0" : "bg-gray-100 text-gray-600 border-0"}>{p.active ? "Active" : "Expired"}</Badge>
-                <span className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{new Date(p.assignedAt).toLocaleDateString()}</span>
+                <span className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{new Date(p.assignedAt).toLocaleDateString()}</span>
               </div>
             ))}
           </div>
@@ -584,9 +584,9 @@ function LibraryTab() {
               <Input placeholder="Title" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
               <Input placeholder="Artist / Composer (optional)" value={form.artist} onChange={e => setForm(f => ({ ...f, artist: e.target.value }))} />
               <Select value={form.type} onValueChange={v => setForm(f => ({ ...f, type: v as any }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="sheet_music">Sheet Music (PDF)</SelectItem><SelectItem value="backing_track">Backing Track (Audio)</SelectItem></SelectContent></Select>
-              <div className="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:border-teal-400 transition-colors" style={{ borderColor: "oklch(0.85 0.03 185)" }} onClick={() => document.getElementById("lib-file-input")?.click()}>
+              <div className="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:border-teal-400 transition-colors" style={{ borderColor: "var(--kb-085-003-185)" }} onClick={() => document.getElementById("lib-file-input")?.click()}>
                 <input id="lib-file-input" type="file" className="hidden" accept=".pdf,audio/*" onChange={e => setFile(e.target.files?.[0] ?? null)} />
-                {file ? <p className="text-sm font-medium" style={{ color: TEAL }}>{file.name}</p> : <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>Click to select a file</p>}
+                {file ? <p className="text-sm font-medium" style={{ color: TEAL }}>{file.name}</p> : <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>Click to select a file</p>}
               </div>
               <Button className="w-full" style={{ background: TEAL, color: "white" }} onClick={handleUpload} disabled={!file || !form.title || uploading}>{uploading ? "Uploading…" : "Upload"}</Button>
             </div>
@@ -595,10 +595,10 @@ function LibraryTab() {
       </div>
       <div className="space-y-2">
         {(items ?? []).map((item: any) => (
-          <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+          <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
             <div className="min-w-0 flex-1">
               <p className="font-medium text-sm" style={{ color: NAVY }}>{item.title}</p>
-              {item.artist && <p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{item.artist}</p>}
+              {item.artist && <p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{item.artist}</p>}
               <Badge className={`text-xs border-0 mt-1 ${item.type === "sheet_music" ? "bg-blue-100 text-blue-800" : "bg-green-100 text-green-800"}`}>{item.type === "sheet_music" ? "Sheet Music" : "Backing Track"}</Badge>
             </div>
             <Button size="sm" variant="ghost" className="h-7 w-7 p-0 ml-2" onClick={() => del.mutate({ id: item.id })}><Trash2 className="w-3.5 h-3.5 text-red-400" /></Button>
@@ -618,11 +618,11 @@ function GroupsTab() {
     <div className="space-y-3">
       <p className="text-sm font-semibold" style={{ color: NAVY }}>All Groups ({groups?.length ?? 0})</p>
       {(groups ?? []).map((g: any) => (
-        <div key={g.id} className="p-3 rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)", background: "white" }}>
+        <div key={g.id} className="p-3 rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-white)" }}>
           <div className="flex items-start justify-between">
             <div>
               <p className="font-semibold text-sm" style={{ color: NAVY }}>{g.name}</p>
-              {g.description && <p className="text-xs mt-0.5" style={{ color: "oklch(0.55 0.03 240)" }}>{g.description}</p>}
+              {g.description && <p className="text-xs mt-0.5" style={{ color: "var(--kt-055-003-240)" }}>{g.description}</p>}
               <p className="text-xs mt-1" style={{ color: TEAL }}>{g.memberCount} approved members</p>
             </div>
             <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => del.mutate({ groupId: g.id })}><Trash2 className="w-3.5 h-3.5 text-red-400" /></Button>
@@ -647,9 +647,9 @@ function OrdersTab() {
   return (
     <div className="space-y-3">
       <p className="text-sm font-semibold" style={{ color: NAVY }}>All Pass Orders ({orders?.length ?? 0})</p>
-      <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+      <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)" }}>
         <table className="w-full text-sm">
-          <thead style={{ background: "oklch(0.97 0.005 240)" }}>
+          <thead style={{ background: "var(--ks-097-0005-240)" }}>
             <tr>
               <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Member</th>
               <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Pass</th>
@@ -660,12 +660,12 @@ function OrdersTab() {
           </thead>
           <tbody>
             {(orders ?? []).map((o: any) => (
-              <tr key={o.id} className="border-t" style={{ borderColor: "oklch(0.95 0.005 240)" }}>
-                <td className="py-2.5 px-4"><p className="font-medium" style={{ color: NAVY }}>{o.userName ?? "—"}</p><p className="text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>{o.userEmail}</p></td>
+              <tr key={o.id} className="border-t" style={{ borderColor: "var(--kb-095-0005-240)" }}>
+                <td className="py-2.5 px-4"><p className="font-medium" style={{ color: NAVY }}>{o.userName ?? "—"}</p><p className="text-xs" style={{ color: "var(--kt-055-003-240)" }}>{o.userEmail}</p></td>
                 <td className="py-2.5 px-4 capitalize" style={{ color: NAVY }}>{o.passType} ({o.sessionCount})</td>
                 <td className="py-2.5 px-4" style={{ color: NAVY }}>${(o.amountCents / 100).toFixed(2)}</td>
                 <td className="py-2.5 px-4"><Badge className={`text-xs border-0 ${statusColor[o.status] ?? ""}`}>{o.status}</Badge></td>
-                <td className="py-2.5 px-4" style={{ color: "oklch(0.52 0.03 240)" }}>{new Date(o.createdAt).toLocaleDateString()}</td>
+                <td className="py-2.5 px-4" style={{ color: "var(--kt-052-003-240)" }}>{new Date(o.createdAt).toLocaleDateString()}</td>
               </tr>
             ))}
           </tbody>
@@ -777,7 +777,7 @@ function ActivityLogTab() {
     <div className="space-y-4">
       {/* Quick-filter presets */}
       <div className="flex flex-wrap gap-1.5 items-center">
-        <span className="text-xs font-medium mr-1" style={{ color: "oklch(0.55 0.03 240)" }}>Quick:</span>
+        <span className="text-xs font-medium mr-1" style={{ color: "var(--kt-055-003-240)" }}>Quick:</span>
         {QUICK_FILTERS.map((qf) => {
           const isActive = quickFilterActions !== null &&
             qf.actions.length === quickFilterActions.length &&
@@ -795,8 +795,8 @@ function ActivityLogTab() {
               }}
               className="text-xs px-2.5 py-1 rounded-full border transition-colors"
               style={{
-                borderColor: isActive ? TEAL : "oklch(0.88 0.01 240)",
-                background: isActive ? `${TEAL}18` : "white",
+                borderColor: isActive ? TEAL : "var(--kb-088-001-240)",
+                background: isActive ? `color-mix(in oklch, ${TEAL} 9%, transparent)` : "var(--ks-white)",
                 color: isActive ? TEAL : "oklch(0.5 0.03 240)",
                 fontWeight: isActive ? 600 : 400,
               }}
@@ -809,7 +809,7 @@ function ActivityLogTab() {
           <button
             onClick={clearFilters}
             className="text-xs px-2.5 py-1 rounded-full border transition-colors ml-1"
-            style={{ borderColor: "oklch(0.88 0.01 240)", color: "oklch(0.55 0.03 240)" }}
+            style={{ borderColor: "var(--kb-088-001-240)", color: "var(--kt-055-003-240)" }}
           >
             ✕ Clear
           </button>
@@ -817,24 +817,24 @@ function ActivityLogTab() {
       </div>
 
       {/* Filter bar */}
-      <div className="rounded-lg border p-3 space-y-2" style={{ borderColor: "oklch(0.92 0.01 240)", background: "oklch(0.98 0.003 240)" }}>
+      <div className="rounded-lg border p-3 space-y-2" style={{ borderColor: "var(--kb-092-001-240)", background: "var(--ks-098-0003-240)" }}>
         <div className="flex flex-wrap gap-2 items-center">
           <div className="relative flex-1" style={{ minWidth: 180 }}>
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "oklch(0.6 0.03 240)" }} />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "var(--kt-06-003-240)" }} />
             <input
               type="text"
               placeholder="Search member or detail…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md border bg-white outline-none focus:ring-1 focus:ring-teal-400"
-              style={{ borderColor: "oklch(0.88 0.01 240)", color: NAVY }}
+              style={{ borderColor: "var(--kb-088-001-240)", color: NAVY }}
             />
           </div>
           <select
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
             className="text-xs rounded-md border bg-white px-2 py-1.5 outline-none focus:ring-1 focus:ring-teal-400"
-            style={{ borderColor: "oklch(0.88 0.01 240)", color: NAVY }}
+            style={{ borderColor: "var(--kb-088-001-240)", color: NAVY }}
           >
             <option value="all">All actions</option>
             {Object.entries(ACTION_LABELS).map(([k, v]) => (
@@ -844,36 +844,36 @@ function ActivityLogTab() {
         </div>
         <div className="flex flex-wrap gap-2 items-center">
           <div className="flex items-center gap-1.5">
-            <label className="text-xs font-medium whitespace-nowrap" style={{ color: "oklch(0.5 0.03 240)" }}>From</label>
+            <label className="text-xs font-medium whitespace-nowrap" style={{ color: "var(--kt-05-003-240)" }}>From</label>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
               className="text-xs rounded-md border bg-white px-2 py-1.5 outline-none focus:ring-1 focus:ring-teal-400"
-              style={{ borderColor: "oklch(0.88 0.01 240)", color: NAVY }}
+              style={{ borderColor: "var(--kb-088-001-240)", color: NAVY }}
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <label className="text-xs font-medium whitespace-nowrap" style={{ color: "oklch(0.5 0.03 240)" }}>To</label>
+            <label className="text-xs font-medium whitespace-nowrap" style={{ color: "var(--kt-05-003-240)" }}>To</label>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
               className="text-xs rounded-md border bg-white px-2 py-1.5 outline-none focus:ring-1 focus:ring-teal-400"
-              style={{ borderColor: "oklch(0.88 0.01 240)", color: NAVY }}
+              style={{ borderColor: "var(--kb-088-001-240)", color: NAVY }}
             />
           </div>
           {hasActiveFilters && (
             <button
               onClick={clearFilters}
               className="text-xs px-2.5 py-1.5 rounded-md border hover:bg-gray-100 transition-colors"
-              style={{ borderColor: "oklch(0.88 0.01 240)", color: "oklch(0.5 0.03 240)" }}
+              style={{ borderColor: "var(--kb-088-001-240)", color: "var(--kt-05-003-240)" }}
             >
               Clear filters
             </button>
           )}
           <div className="flex items-center gap-2 ml-auto">
-            <p className="text-xs" style={{ color: "oklch(0.6 0.03 240)" }}>
+            <p className="text-xs" style={{ color: "var(--kt-06-003-240)" }}>
               <span className="font-semibold" style={{ color: NAVY }}>{filtered.length}</span>{" "}
               {filtered.length === 1 ? "entry" : "entries"}{hasActiveFilters ? " (filtered)" : ""}
             </p>
@@ -881,7 +881,7 @@ function ActivityLogTab() {
               <button
                 onClick={exportCSV}
                 className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md border hover:bg-gray-100 transition-colors"
-                style={{ borderColor: "oklch(0.88 0.01 240)", color: NAVY }}
+                style={{ borderColor: "var(--kb-088-001-240)", color: NAVY }}
                 title="Download filtered results as CSV"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -893,18 +893,18 @@ function ActivityLogTab() {
       </div>
 
       {isLoading ? (
-        <div className="text-sm text-center py-8" style={{ color: "oklch(0.6 0.03 240)" }}>Loading activity log…</div>
+        <div className="text-sm text-center py-8" style={{ color: "var(--kt-06-003-240)" }}>Loading activity log…</div>
       ) : filtered.length === 0 ? (
-        <div className="text-sm text-center py-8" style={{ color: "oklch(0.6 0.03 240)" }}>
+        <div className="text-sm text-center py-8" style={{ color: "var(--kt-06-003-240)" }}>
           No activity found{hasActiveFilters ? " matching the current filters" : ""}.
           {hasActiveFilters && (
             <button onClick={clearFilters} className="ml-2 underline hover:no-underline" style={{ color: TEAL }}>Clear filters</button>
           )}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+        <div className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--kb-092-001-240)" }}>
           <table className="w-full text-sm">
-            <thead style={{ background: "oklch(0.97 0.005 240)" }}>
+            <thead style={{ background: "var(--ks-097-0005-240)" }}>
               <tr>
                 <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Date & Time</th>
                 <th className="text-left py-2.5 px-4 font-semibold" style={{ color: NAVY }}>Member</th>
@@ -918,11 +918,11 @@ function ActivityLogTab() {
               {filtered.map((entry: any) => {
                 const meta = ACTION_LABELS[entry.action] ?? { label: entry.action, color: "bg-gray-100 text-gray-700" };
                 return (
-                  <tr key={entry.id} className="border-t hover:bg-gray-50/50" style={{ borderColor: "oklch(0.95 0.005 240)" }}>
-                    <td className="py-2 px-4 whitespace-nowrap" style={{ color: "oklch(0.52 0.03 240)", fontSize: 12 }}>
+                  <tr key={entry.id} className="border-t hover:bg-gray-50/50" style={{ borderColor: "var(--kb-095-0005-240)" }}>
+                    <td className="py-2 px-4 whitespace-nowrap" style={{ color: "var(--kt-052-003-240)", fontSize: 12 }}>
                       {new Date(entry.createdAt).toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" })}
                       <br />
-                      <span style={{ color: "oklch(0.65 0.02 240)" }}>
+                      <span style={{ color: "var(--kt-065-002-240)" }}>
                         {new Date(entry.createdAt).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </td>
@@ -939,15 +939,15 @@ function ActivityLogTab() {
                     <td className="py-2 px-4">
                       <Badge className={`text-xs border-0 ${meta.color}`}>{meta.label}</Badge>
                     </td>
-                    <td className="py-2 px-4 max-w-xs" style={{ color: "oklch(0.4 0.03 240)", fontSize: 12 }}>
+                    <td className="py-2 px-4 max-w-xs" style={{ color: "var(--kt-04-003-240)", fontSize: 12 }}>
                       {entry.detail ?? "—"}
                     </td>
                     <td className="py-2 px-4 whitespace-nowrap" style={{ color: NAVY, fontSize: 12 }}>
                       {entry.balanceBefore !== null && entry.balanceAfter !== null
                         ? <span>{entry.balanceBefore} → {entry.balanceAfter}</span>
-                        : <span style={{ color: "oklch(0.7 0.02 240)" }}>—</span>}
+                        : <span style={{ color: "var(--kt-07-002-240)" }}>—</span>}
                     </td>
-                    <td className="py-2 px-4" style={{ color: "oklch(0.55 0.03 240)", fontSize: 12 }}>
+                    <td className="py-2 px-4" style={{ color: "var(--kt-055-003-240)", fontSize: 12 }}>
                       {entry.actorId
                         ? (() => {
                             const n = [entry.actorFirstName, entry.actorLastName].filter(Boolean).join(" ");
@@ -983,12 +983,12 @@ export default function AdminPanel() {
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${GOLD}33` }}>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `color-mix(in oklch, ${GOLD} 20%, transparent)` }}>
             <Settings className="w-5 h-5" style={{ color: GOLD }} />
           </div>
           <div>
             <h1 className="text-2xl font-display font-bold" style={{ color: NAVY }}>Admin Panel</h1>
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>Full control over all aspects of Bundaberg Voice Collective</p>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>Full control over all aspects of Bundaberg Voice Collective</p>
           </div>
         </div>
 

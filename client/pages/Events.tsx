@@ -38,8 +38,8 @@ import { toast } from "sonner";
 import { getDisplayName } from "@shared/const";
 
 const GOLD = "oklch(0.78 0.17 75)";
-const TEAL = "oklch(0.55 0.14 185)";
-const NAVY = "oklch(0.22 0.07 240)";
+const TEAL = "var(--ka-055-014-185)";
+const NAVY = "var(--kt-022-007-240)";
 
 const catColors: Record<string, string> = {
   concert: "bg-purple-100 text-purple-800",
@@ -149,7 +149,7 @@ function EventImageUpload({
           onClick={() => fileRef.current?.click()}
           disabled={upload.isPending}
           className="mt-1 w-full flex items-center justify-center gap-2 px-3 py-3 rounded-lg border-2 border-dashed text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/40"
-          style={{ borderColor: "oklch(0.88 0.02 240)", color: "oklch(0.52 0.03 240)" }}
+          style={{ borderColor: "var(--kb-088-002-240)", color: "var(--kt-052-003-240)" }}
         >
           <Image className="w-4 h-4" />
           {upload.isPending ? "Uploading..." : "Add a cover image"}
@@ -181,10 +181,10 @@ function RsvpSection({ eventId }: { eventId: number }) {
   const current = myRsvp?.status ?? null;
 
   return (
-    <div className="mt-3 pt-3 border-t" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+    <div className="mt-3 pt-3 border-t" style={{ borderColor: "var(--kb-092-001-240)" }}>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium" style={{ color: "oklch(0.52 0.03 240)" }}>Your RSVP:</span>
+          <span className="text-xs font-medium" style={{ color: "var(--kt-052-003-240)" }}>Your RSVP:</span>
           <button
             onClick={() => rsvpMutation.mutate({ eventId, status: "attending" })}
             disabled={rsvpMutation.isPending}
@@ -212,7 +212,7 @@ function RsvpSection({ eventId }: { eventId: number }) {
           </button>
         </div>
         {counts && (
-          <div className="flex items-center gap-3 text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <div className="flex items-center gap-3 text-xs" style={{ color: "var(--kt-052-003-240)" }}>
             <span className="flex items-center gap-1 text-green-700">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {counts.attending} attending
@@ -234,12 +234,12 @@ function AdminRsvpList({ eventId }: { eventId: number }) {
   const attending = (list ?? []).filter(r => r.status === "attending");
   const notAttending = (list ?? []).filter(r => r.status === "not_attending");
   return (
-    <div className="mt-3 pt-3 border-t space-y-2" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+    <div className="mt-3 pt-3 border-t space-y-2" style={{ borderColor: "var(--kb-092-001-240)" }}>
       <div className="flex items-center gap-2 flex-wrap">
         <Users className="w-3.5 h-3.5" style={{ color: TEAL }} />
         <span className="text-xs font-semibold" style={{ color: NAVY }}>RSVPs</span>
         <span className="text-xs text-green-700 font-medium">{attending.length} attending</span>
-        <span className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>·</span>
+        <span className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>·</span>
         <span className="text-xs text-red-600 font-medium">{notAttending.length} not attending</span>
       </div>
       {attending.length > 0 && (
@@ -261,7 +261,7 @@ function AdminRsvpList({ eventId }: { eventId: number }) {
         </div>
       )}
       {list !== undefined && list.length === 0 && (
-        <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>No RSVPs yet.</p>
+        <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>No RSVPs yet.</p>
       )}
     </div>
   );
@@ -440,12 +440,12 @@ export default function Events() {
             )}
           </>
         )}
-        <div className="h-1.5" style={{ background: isPast ? "oklch(0.85 0.01 240)" : TEAL }} />
+        <div className="h-1.5" style={{ background: isPast ? "var(--ks-085-001-240)" : TEAL }} />
         <CardContent className="pt-4 pb-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <h3 className="font-semibold text-base" style={{ color: isPast ? "oklch(0.55 0.03 240)" : NAVY }}>
+                <h3 className="font-semibold text-base" style={{ color: isPast ? "var(--kt-055-003-240)" : NAVY }}>
                   {event.title}
                 </h3>
                 <Badge className={`text-xs border-0 ${catColors[event.category] ?? ""}`}>{event.category}</Badge>
@@ -454,10 +454,10 @@ export default function Events() {
                 <RichText
                   html={event.description}
                   className="text-sm mb-2"
-                  style={{ color: "oklch(0.52 0.03 240)" }}
+                  style={{ color: "var(--kt-052-003-240)" }}
                 />
               )}
-              <div className="flex flex-wrap gap-3 text-xs" style={{ color: "oklch(0.55 0.03 240)" }}>
+              <div className="flex flex-wrap gap-3 text-xs" style={{ color: "var(--kt-055-003-240)" }}>
                 <span className="flex items-center gap-1">
                   <CalendarDays className="w-3.5 h-3.5" />
                   {start.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}
@@ -525,12 +525,12 @@ export default function Events() {
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${TEAL}22` }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `color-mix(in oklch, ${TEAL} 13%, transparent)` }}>
               <CalendarDays className="w-5 h-5" style={{ color: TEAL }} />
             </div>
             <div>
               <h1 className="text-2xl font-display font-bold" style={{ color: NAVY }}>Performances</h1>
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>Upcoming concerts, rehearsals and social events</p>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>Upcoming concerts, rehearsals and social events</p>
             </div>
           </div>
           {isAdmin && (
@@ -543,11 +543,11 @@ export default function Events() {
 
         {/* Upcoming */}
         <div>
-          <h2 className="text-sm font-semibold mb-3" style={{ color: "oklch(0.55 0.03 240)" }}>Upcoming Performances</h2>
+          <h2 className="text-sm font-semibold mb-3" style={{ color: "var(--kt-055-003-240)" }}>Upcoming Performances</h2>
           {upcoming.length === 0 ? (
-            <div className="text-center py-10 rounded-xl border" style={{ borderColor: "oklch(0.92 0.01 240)" }}>
+            <div className="text-center py-10 rounded-xl border" style={{ borderColor: "var(--kb-092-001-240)" }}>
               <CalendarDays className="w-10 h-10 mx-auto mb-2" style={{ color: "oklch(0.85 0.02 240)" }} />
-              <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>No upcoming performances scheduled.</p>
+              <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>No upcoming performances scheduled.</p>
               {isAdmin && (
                 <Button onClick={openCreate} variant="outline" size="sm" className="mt-3 gap-1">
                   <Plus className="w-3.5 h-3.5" /> Create First Performance
@@ -564,7 +564,7 @@ export default function Events() {
         {/* Past */}
         {past.length > 0 && (
           <div>
-            <h2 className="text-sm font-semibold mb-3" style={{ color: "oklch(0.55 0.03 240)" }}>Past Performances</h2>
+            <h2 className="text-sm font-semibold mb-3" style={{ color: "var(--kt-055-003-240)" }}>Past Performances</h2>
             <div className="space-y-3">
               {past.slice(0, 5).map((e: any) => <EventCard key={e.id} event={e} />)}
             </div>

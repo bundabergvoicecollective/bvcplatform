@@ -258,7 +258,7 @@ function UploadDialog({
                         entry.status === "error" ? "oklch(0.75 0.15 25)" :
                         "oklch(0.92 0.01 240)",
                       background:
-                        entry.status === "done" ? "oklch(0.97 0.02 145)" :
+                        entry.status === "done" ? "var(--ks-097-002-145)" :
                         entry.status === "error" ? "oklch(0.98 0.02 25)" :
                         "white",
                     }}

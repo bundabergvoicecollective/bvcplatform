@@ -172,7 +172,7 @@ export default function InvitePage() {
       <div className="min-h-screen flex items-center justify-center" style={bgStyle}>
         <div className="text-center space-y-4">
           <Loader2 className="w-8 h-8 animate-spin mx-auto" style={{ color: "oklch(0.78 0.17 75)" }} />
-          <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>
+          <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>
             {stage === "loading" ? "Loading your invitation…" : "Sending verification code to your email…"}
           </p>
         </div>
@@ -187,8 +187,8 @@ export default function InvitePage() {
         <Card className="w-full max-w-md border-0 shadow-xl">
           <CardContent className="flex flex-col items-center gap-4 py-12 px-8 text-center">
             <XCircle className="w-12 h-12" style={{ color: "oklch(0.55 0.18 25)" }} />
-            <h1 className="text-xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>Invite Unavailable</h1>
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>{errorMsg}</p>
+            <h1 className="text-xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>Invite Unavailable</h1>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>{errorMsg}</p>
             {/* An already-used invite means the account exists, so sending
                 them to the administrator for a new one is the wrong advice
                 and another dead end. */}
@@ -201,7 +201,7 @@ export default function InvitePage() {
                 Sign in instead
               </Button>
             ) : (
-              <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                 Please ask your choir administrator for a new invitation.
               </p>
             )}
@@ -217,9 +217,9 @@ export default function InvitePage() {
       <div className="min-h-screen flex items-center justify-center p-4" style={bgStyle}>
         <Card className="w-full max-w-md border-0 shadow-xl">
           <CardContent className="flex flex-col items-center gap-4 py-12 px-8 text-center">
-            <CheckCircle2 className="w-12 h-12" style={{ color: "oklch(0.55 0.14 185)" }} />
-            <h1 className="text-xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>Welcome aboard!</h1>
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <CheckCircle2 className="w-12 h-12" style={{ color: "var(--ka-055-014-185)" }} />
+            <h1 className="text-xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>Welcome aboard!</h1>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
               You've joined Bundaberg Voice Collective. Taking you to your dashboard…
             </p>
           </CardContent>
@@ -234,8 +234,8 @@ export default function InvitePage() {
       <div className="min-h-screen flex items-center justify-center p-4" style={bgStyle}>
         <Card className="w-full max-w-md border-0 shadow-xl">
           <CardContent className="flex flex-col items-center gap-4 py-12 px-8 text-center">
-            <Loader2 className="w-10 h-10 animate-spin" style={{ color: "oklch(0.55 0.14 185)" }} />
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>Completing your membership…</p>
+            <Loader2 className="w-10 h-10 animate-spin" style={{ color: "var(--ka-055-014-185)" }} />
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>Completing your membership…</p>
           </CardContent>
         </Card>
       </div>
@@ -256,16 +256,16 @@ export default function InvitePage() {
             </div>
 
             <div className="text-center space-y-2">
-              <h1 className="text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+              <h1 className="text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
                 Check your email
               </h1>
-              <p className="text-base font-semibold" style={{ color: "oklch(0.55 0.14 185)" }}>
+              <p className="text-base font-semibold" style={{ color: "var(--ka-055-014-185)" }}>
                 Bundaberg Voice Collective
               </p>
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 We sent a 6-digit verification code to
               </p>
-              <p className="font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>{inviteEmail}</p>
+              <p className="font-semibold" style={{ color: "var(--kt-022-007-240)" }}>{inviteEmail}</p>
             </div>
 
             <div className="flex flex-col items-center gap-3 w-full">
@@ -286,7 +286,7 @@ export default function InvitePage() {
               </InputOTP>
 
               {verifyCodeMutation.isPending && (
-                <div className="flex items-center gap-2 text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <div className="flex items-center gap-2 text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                   <Loader2 className="w-4 h-4 animate-spin" /> Verifying…
                 </div>
               )}
@@ -297,7 +297,7 @@ export default function InvitePage() {
             </div>
 
             <div className="text-center space-y-1">
-              <p className="text-sm" style={{ color: "oklch(0.65 0.02 240)" }}>Didn't receive it?</p>
+              <p className="text-sm" style={{ color: "var(--kt-065-002-240)" }}>Didn't receive it?</p>
               <Button
                 variant="ghost"
                 size="sm"
@@ -310,7 +310,7 @@ export default function InvitePage() {
               </Button>
             </div>
 
-            <p className="text-xs text-center" style={{ color: "oklch(0.65 0.02 240)" }}>
+            <p className="text-xs text-center" style={{ color: "var(--kt-065-002-240)" }}>
               Code expires in 30 minutes. Check your spam folder if you don't see it.
               {inviteExpiry && <><br />Invite expires: {formatExpiry(inviteExpiry)}</>}
             </p>
@@ -340,19 +340,19 @@ export default function InvitePage() {
         <CardContent className="flex flex-col items-center gap-6 py-12 px-8 text-center">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center"
-            style={{ background: "oklch(0.55 0.14 185)" }}
+            style={{ background: "var(--ka-055-014-185)" }}
           >
             <ShieldCheck className="w-8 h-8 text-white" />
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <h1 className="text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
               Email verified!
             </h1>
-            <p className="text-base font-semibold" style={{ color: "oklch(0.55 0.14 185)" }}>
+            <p className="text-base font-semibold" style={{ color: "var(--ka-055-014-185)" }}>
               Bundaberg Voice Collective
             </p>
-            <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
               {user
                 ? "Your email has been confirmed. Completing your membership…"
                 : "One last step: choose a password. You'll use it with your email address to sign in from now on."}
@@ -360,20 +360,20 @@ export default function InvitePage() {
           </div>
 
           {inviteEmail && (
-            <p className="text-xs px-3 py-1.5 rounded-full" style={{ background: "oklch(0.94 0.03 185)", color: "oklch(0.35 0.10 185)" }}>
+            <p className="text-xs px-3 py-1.5 rounded-full" style={{ background: "var(--ks-094-003-185)", color: "var(--kt-035-010-185)" }}>
               Invite for: {inviteEmail}
             </p>
           )}
 
           {user ? (
-            <div className="flex items-center gap-2 text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <div className="flex items-center gap-2 text-sm" style={{ color: "var(--kt-052-003-240)" }}>
               <Loader2 className="w-4 h-4 animate-spin" />
               Completing membership…
             </div>
           ) : (
             <form onSubmit={handleSetPassword} className="w-full space-y-3 text-left">
               <label className="block">
-                <span className="text-sm font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                   Choose a password
                 </span>
                 <input
@@ -391,7 +391,7 @@ export default function InvitePage() {
               {/* One field, not two. A confirm box is the commonest place for
                   somebody to get stuck on a phone keyboard; being able to read
                   what you typed solves the same problem without the trap. */}
-              <label className="flex items-center gap-2 text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <label className="flex items-center gap-2 text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 <input
                   type="checkbox"
                   checked={showPassword}
@@ -416,14 +416,14 @@ export default function InvitePage() {
                 )}
               </Button>
 
-              <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
                 Already set a password? <a href="/login" className="underline">Sign in instead</a>.
               </p>
             </form>
           )}
 
           {inviteExpiry && (
-            <p className="text-xs" style={{ color: "oklch(0.65 0.02 240)" }}>
+            <p className="text-xs" style={{ color: "var(--kt-065-002-240)" }}>
               Invite expires: {formatExpiry(inviteExpiry)}
             </p>
           )}

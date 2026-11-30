@@ -53,21 +53,21 @@ function StatCard({
     <CardContent className="relative p-4 sm:p-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
       <div
         className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 [box-shadow:inset_0_1px_0_rgb(255_255_255_/_0.22)]"
-        style={{ background: accent ?? "oklch(0.94 0.01 240)" }}
+        style={{ background: accent ?? "var(--ks-094-001-240)" }}
       >
-        <Icon className="w-5 h-5" style={{ color: accent ? "white" : "oklch(0.55 0.14 185)" }} />
+        <Icon className="w-5 h-5" style={{ color: accent ? "white" : "var(--ka-055-014-185)" }} />
       </div>
       <div className="min-w-0">
-        <p className="text-[1.75rem] leading-none font-bold tracking-tight tabular-nums" style={{ color: "oklch(0.18 0.04 240)" }}>
+        <p className="text-[1.75rem] leading-none font-bold tracking-tight tabular-nums" style={{ color: "var(--kt-018-004-240)" }}>
           {value}
         </p>
-        <p className="text-sm mt-1.5 leading-snug" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <p className="text-sm mt-1.5 leading-snug" style={{ color: "var(--kt-052-003-240)" }}>
           {label}
         </p>
       </div>
       {href && (
         <div className="absolute top-4 right-4 sm:static sm:ml-auto shrink-0 opacity-40">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: "oklch(0.35 0.04 240)" }}><path d="M9 18l6-6-6-6"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--kt-035-004-240)" }}><path d="M9 18l6-6-6-6"/></svg>
         </div>
       )}
     </CardContent>
@@ -163,7 +163,7 @@ function IncomeWidget() {
     return (
       <Card className="border-0 shadow-sm">
         <CardContent className="p-5">
-          <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>No session data yet.</p>
+          <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>No session data yet.</p>
         </CardContent>
       </Card>
     );
@@ -208,14 +208,14 @@ function IncomeWidget() {
     <Card className="border-0 shadow-sm">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2">
-          <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
+          <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
             <Banknote className="w-4 h-4" style={{ color: "oklch(0.55 0.1 75)" }} />
             Last Rehearsal — Income
           </CardTitle>
           <button
             onClick={() => setShowForm((v) => !v)}
             className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg transition-opacity hover:opacity-80"
-            style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+            style={{ background: "var(--ka-055-014-185)", color: "white" }}
           >
             {showForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             {showForm ? "Cancel" : "Record Cash"}
@@ -226,8 +226,8 @@ function IncomeWidget() {
         {/* Session info + total */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <p className="font-semibold text-sm" style={{ color: "oklch(0.22 0.07 240)" }}>{income.sessionTitle}</p>
-            <p className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="font-semibold text-sm" style={{ color: "var(--kt-022-007-240)" }}>{income.sessionTitle}</p>
+            <p className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
               {format(new Date(income.sessionDate), "EEEE, d MMMM yyyy")}
             </p>
           </div>
@@ -235,7 +235,7 @@ function IncomeWidget() {
             <p className="text-3xl font-extrabold leading-none" style={{ color: "oklch(0.55 0.1 75)" }}>
               {formatCents(income.grandTotalCents)}
             </p>
-            <p className="text-xs mt-0.5" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-xs mt-0.5" style={{ color: "var(--kt-052-003-240)" }}>
               {formatCents(income.squareTotalCents)} Square + {formatCents(income.cashTotalCents)} cash
             </p>
           </div>
@@ -245,22 +245,22 @@ function IncomeWidget() {
         {showForm && (
           <div
             className="rounded-xl p-4 space-y-3 border"
-            style={{ background: "oklch(0.98 0.01 240)", borderColor: "oklch(0.90 0.02 240)" }}
+            style={{ background: "var(--ks-098-001-240)", borderColor: "var(--kb-090-002-240)" }}
           >
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "oklch(0.45 0.12 185)" }}>
+            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ka-045-012-185)" }}>
               Record Cash / EFTPOS Payment
             </p>
             {/* Say which night this is going against. It used to depend on the
                 calendar day you happened to type it in, which is not something
                 anyone should have to know. */}
             {income?.sessionTitle && (
-              <p className="text-xs" style={{ color: "oklch(0.45 0.03 240)" }}>
+              <p className="text-xs" style={{ color: "var(--kt-045-003-240)" }}>
                 Recording against <strong>{income.sessionTitle}</strong> — the money is
                 counted toward that rehearsal whichever day you enter it.
               </p>
             )}
             <div className="space-y-2">
-              <Label className="text-xs" style={{ color: "oklch(0.35 0.04 240)" }}>Member</Label>
+              <Label className="text-xs" style={{ color: "var(--kt-035-004-240)" }}>Member</Label>
               <Select value={selectedUserId} onValueChange={setSelectedUserId}>
                 <SelectTrigger className="h-8 text-sm">
                   <SelectValue placeholder="Select member..." />
@@ -278,7 +278,7 @@ function IncomeWidget() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-xs" style={{ color: "oklch(0.35 0.04 240)" }}>Pass Type</Label>
+              <Label className="text-xs" style={{ color: "var(--kt-035-004-240)" }}>Pass Type</Label>
               <Select value={passType} onValueChange={setPassType}>
                 <SelectTrigger className="h-8 text-sm">
                   <SelectValue />
@@ -291,7 +291,7 @@ function IncomeWidget() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-xs" style={{ color: "oklch(0.35 0.04 240)" }}>How did they pay?</Label>
+              <Label className="text-xs" style={{ color: "var(--kt-035-004-240)" }}>How did they pay?</Label>
               <Select value={channel} onValueChange={(v) => setChannel(v as typeof channel)}>
                 <SelectTrigger className="h-8 text-sm">
                   <SelectValue />
@@ -304,7 +304,7 @@ function IncomeWidget() {
                 </SelectContent>
               </Select>
               {channel === "card" && (
-                <p className="text-xs leading-snug" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <p className="text-xs leading-snug" style={{ color: "var(--kt-052-003-240)" }}>
                   Only for a card payment that did not come through automatically.
                   Square reports its own takings, so this is kept out of the cash
                   total to stop it being counted twice.
@@ -312,7 +312,7 @@ function IncomeWidget() {
               )}
             </div>
             <div className="space-y-2">
-              <Label className="text-xs" style={{ color: "oklch(0.35 0.04 240)" }}>Notes (optional)</Label>
+              <Label className="text-xs" style={{ color: "var(--kt-035-004-240)" }}>Notes (optional)</Label>
               <Input
                 className="h-8 text-sm"
                 placeholder="e.g. Paid at door with cash"
@@ -336,7 +336,7 @@ function IncomeWidget() {
                   sessionId: income?.sessionId,
                 })
               }
-              style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+              style={{ background: "var(--ka-055-014-185)", color: "white" }}
             >
               {recordCash.isPending ? "Saving..." : "Save Payment"}
             </Button>
@@ -346,7 +346,7 @@ function IncomeWidget() {
         {/* Payment list */}
         {allPayments.length > 0 ? (
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--kt-052-003-240)" }}>
               Transactions
             </p>
             <ul className="space-y-1.5">
@@ -357,7 +357,7 @@ function IncomeWidget() {
                       className="text-xs px-1.5 py-0.5 rounded shrink-0 font-medium"
                       style={{
                         background: p.method === "Square" || p.method === "Cash (Square)"
-                          ? "oklch(0.94 0.03 185)"
+                          ? "var(--ks-094-003-185)"
                           : p.method === "Complimentary"
                           ? "oklch(0.94 0.03 150)"
                           : "oklch(0.94 0.03 75)",
@@ -370,16 +370,16 @@ function IncomeWidget() {
                     >
                       {p.method}
                     </span>
-                    <span className="truncate" style={{ color: "oklch(0.35 0.04 240)" }}>
+                    <span className="truncate" style={{ color: "var(--kt-035-004-240)" }}>
                       {p.who ?? p.label}
                     </span>
                     {p.who && (
-                      <span className="text-xs truncate" style={{ color: "oklch(0.60 0.03 240)" }}>
+                      <span className="text-xs truncate" style={{ color: "var(--kt-060-003-240)" }}>
                         {p.label}
                       </span>
                     )}
                   </div>
-                  <span className="font-semibold shrink-0" style={{ color: p.amount > 0 ? "oklch(0.45 0.1 75)" : "oklch(0.52 0.12 150)" }}>
+                  <span className="font-semibold shrink-0" style={{ color: p.amount > 0 ? "var(--kt-045-01-75)" : "oklch(0.52 0.12 150)" }}>
                     {p.amount > 0 ? formatCents(p.amount) : "Comp"}
                   </span>
                 </li>
@@ -387,7 +387,7 @@ function IncomeWidget() {
             </ul>
           </div>
         ) : (
-          <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
             No payments recorded for this session yet.
           </p>
         )}
@@ -409,8 +409,8 @@ function IncomeWidget() {
  * invite reading it as though it were.
  */
 const INCOME_BAR = "oklch(0.6 0.18 350)";
-const INK = "oklch(0.22 0.07 240)";
-const INK_MUTED = "oklch(0.52 0.03 240)";
+const INK = "var(--kt-022-007-240)";
+const INK_MUTED = "var(--kt-052-003-240)";
 
 /**
  * How many came, Tuesday by Tuesday.
@@ -438,7 +438,7 @@ const INK_MUTED = "oklch(0.52 0.03 240)";
  * unmarked roll and an empty hall are different problems and both are worth
  * seeing; the tooltip says which one it is.
  */
-const ATTEND_BAR = "oklch(0.55 0.14 185)";
+const ATTEND_BAR = "var(--ka-055-014-185)";
 
 function AttendanceChart() {
   const { data, isLoading } = trpc.attendance.allSessionStats.useQuery();
@@ -732,19 +732,19 @@ function AdminDashboard() {
     .slice(0, 8);
 
   const eventTypeIcon = (type: string) => {
-    if (type === "rehearsal") return <Mic2 className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.55 0.14 185)" }} />;
-    if (type === "stream") return <Radio className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.65 0.12 185)" }} />;
+    if (type === "rehearsal") return <Mic2 className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--ka-055-014-185)" }} />;
+    if (type === "stream") return <Radio className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--ka-065-012-185)" }} />;
     if (type === "birthday") return <PartyPopper className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.78 0.17 75)" }} />;
-    return <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: "oklch(0.45 0.1 240)" }} />;
+    return <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--kt-045-01-240)" }} />;
   };
 
   return (
     <div className="space-y-6 animate-slide-up">
       <div>
-        <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+        <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
           Admin Dashboard
         </h1>
-        <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
           Overview of Bundaberg Voice Collective
         </p>
       </div>
@@ -769,7 +769,7 @@ function AdminDashboard() {
             icon={Calendar}
             label="Sessions Held"
             value={stats?.totalSessions ?? 0}
-            accent="oklch(0.55 0.14 185)"
+            accent="var(--ka-055-014-185)"
             href="/attendance"
           />
           <StatCard
@@ -793,28 +793,28 @@ function AdminDashboard() {
       {lastSession && (
         <div className="grid md:grid-cols-2 gap-4">
           {/* Attendance widget */}
-          <Card className="border-0 shadow-sm" style={{ background: "oklch(0.97 0.02 185)" }}>
+          <Card className="border-0 shadow-sm" style={{ background: "var(--ks-097-002-185)" }}>
             <CardContent className="p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "oklch(0.45 0.12 185)" }}>
+              <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--ka-045-012-185)" }}>
                 Last Rehearsal — Attendance
               </p>
-              <p className="font-semibold text-sm mb-0.5" style={{ color: "oklch(0.22 0.07 240)" }}>
+              <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--kt-022-007-240)" }}>
                 {lastSession.sessionTitle}
               </p>
-              <p className="text-xs mb-4" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-xs mb-4" style={{ color: "var(--kt-052-003-240)" }}>
                 {format(new Date(lastSession.sessionDate), "EEEE, d MMMM yyyy")}
               </p>
               <div className="flex items-center gap-6">
                 <div className="text-center">
-                  <p className="text-4xl font-extrabold leading-none" style={{ color: "oklch(0.35 0.14 185)" }}>
+                  <p className="text-4xl font-extrabold leading-none" style={{ color: "var(--kt-035-014-185)" }}>
                     {lastSession.total}
                   </p>
-                  <p className="text-xs mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>total</p>
+                  <p className="text-xs mt-1" style={{ color: "var(--kt-052-003-240)" }}>total</p>
                 </div>
                 <div className="flex-1 space-y-1.5">
                   <div className="flex items-center justify-between text-sm">
-                    <span style={{ color: "oklch(0.45 0.12 185)" }}>Pass</span>
-                    <span className="font-semibold" style={{ color: "oklch(0.35 0.14 185)" }}>{lastSession.passCount}</span>
+                    <span style={{ color: "var(--ka-045-012-185)" }}>Pass</span>
+                    <span className="font-semibold" style={{ color: "var(--kt-035-014-185)" }}>{lastSession.passCount}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span style={{ color: "oklch(0.55 0.1 75)" }}>Single</span>
@@ -847,8 +847,8 @@ function AdminDashboard() {
         {/* Upcoming Calendar */}
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
-              <CalendarDays className="w-4 h-4" style={{ color: "oklch(0.55 0.14 185)" }} />
+            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
+              <CalendarDays className="w-4 h-4" style={{ color: "var(--ka-055-014-185)" }} />
               Upcoming (next 60 days)
             </CardTitle>
           </CardHeader>
@@ -859,27 +859,27 @@ function AdminDashboard() {
                   <li key={ev.id} className="flex items-start gap-2.5">
                     {eventTypeIcon(ev.type)}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium leading-tight" style={{ color: "oklch(0.22 0.07 240)" }}>
+                      <p className="text-sm font-medium leading-tight" style={{ color: "var(--kt-022-007-240)" }}>
                         {ev.title}
                       </p>
                       {ev.type === "performance" && (ev as any).location && (
-                        <p className="text-xs" style={{ color: "oklch(0.52 0.03 240)" }}>
+                        <p className="text-xs" style={{ color: "var(--kt-052-003-240)" }}>
                           {(ev as any).location}
                         </p>
                       )}
                     </div>
-                    <span className="text-xs shrink-0 font-medium" style={{ color: "oklch(0.52 0.03 240)" }}>
+                    <span className="text-xs shrink-0 font-medium" style={{ color: "var(--kt-052-003-240)" }}>
                       {format(new Date(ev.date), "d MMM")}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 No upcoming events in the next 60 days.
               </p>
             )}
-            <a href="/calendar" className="block mt-4 text-xs font-medium" style={{ color: "oklch(0.55 0.14 185)" }}>
+            <a href="/calendar" className="block mt-4 text-xs font-medium" style={{ color: "var(--ka-055-014-185)" }}>
               View full calendar →
             </a>
           </CardContent>
@@ -888,7 +888,7 @@ function AdminDashboard() {
         {/* Expired Passes */}
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
               <AlertTriangle className="w-4 h-4" style={{ color: "oklch(0.577 0.245 27.325)" }} />
               Expired Passes
               {sortedExpired.length > 0 && (
@@ -914,16 +914,16 @@ function AdminDashboard() {
                       <div className="flex items-center gap-2 min-w-0">
                         <div
                           className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
-                          style={{ background: "oklch(0.97 0.02 27)", color: "oklch(0.577 0.245 27.325)" }}
+                          style={{ background: "var(--ks-097-002-27)", color: "oklch(0.577 0.245 27.325)" }}
                         >
                           {displayName.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+                          <p className="text-sm font-medium truncate" style={{ color: "var(--kt-022-007-240)" }}>
                             {displayName}
                           </p>
                           {m.email && (
-                            <p className="text-xs truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+                            <p className="text-xs truncate" style={{ color: "var(--kt-052-003-240)" }}>
                               {m.email}
                             </p>
                           )}
@@ -931,7 +931,7 @@ function AdminDashboard() {
                       </div>
                       <span
                         className="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full"
-                        style={{ background: "oklch(0.97 0.02 27)", color: "oklch(0.577 0.245 27.325)" }}
+                        style={{ background: "var(--ks-097-002-27)", color: "oklch(0.577 0.245 27.325)" }}
                       >
                         0 / {m.totalSessions}
                       </span>
@@ -940,11 +940,11 @@ function AdminDashboard() {
                 })}
               </ul>
             ) : (
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 No members with expired passes.
               </p>
             )}
-            <a href="/passes" className="block mt-4 text-xs font-medium" style={{ color: "oklch(0.55 0.14 185)" }}>
+            <a href="/passes" className="block mt-4 text-xs font-medium" style={{ color: "var(--ka-055-014-185)" }}>
               Manage passes →
             </a>
           </CardContent>
@@ -955,7 +955,7 @@ function AdminDashboard() {
       {sortedLow.length > 0 && (
         <Card className="border-0 shadow-sm" style={{ borderLeft: "4px solid oklch(0.70 0.15 60)" }}>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
               <AlertTriangle className="w-4 h-4" style={{ color: "oklch(0.65 0.18 60)" }} />
               Low Pass Alert
               <Badge
@@ -967,7 +967,7 @@ function AdminDashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xs mb-3" style={{ color: "oklch(0.52 0.03 240)" }}>
+            <p className="text-xs mb-3" style={{ color: "var(--kt-052-003-240)" }}>
               These members have 1–2 sessions remaining and may need a top-up soon.
             </p>
             <ul className="space-y-2">
@@ -980,16 +980,16 @@ function AdminDashboard() {
                     <div className="flex items-center gap-2 min-w-0">
                       <div
                         className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
-                        style={{ background: "oklch(0.96 0.05 60)", color: "oklch(0.50 0.18 60)" }}
+                        style={{ background: "var(--ks-096-005-60)", color: "oklch(0.50 0.18 60)" }}
                       >
                         {displayName.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-medium truncate" style={{ color: "oklch(0.22 0.07 240)" }}>
+                        <p className="text-sm font-medium truncate" style={{ color: "var(--kt-022-007-240)" }}>
                           {displayName}
                         </p>
                         {m.email && (
-                          <p className="text-xs truncate" style={{ color: "oklch(0.52 0.03 240)" }}>
+                          <p className="text-xs truncate" style={{ color: "var(--kt-052-003-240)" }}>
                             {m.email}
                           </p>
                         )}
@@ -998,7 +998,7 @@ function AdminDashboard() {
                     <span
                       className="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full"
                       style={{
-                        background: m.remainingSessions === 1 ? "oklch(0.97 0.04 25)" : "oklch(0.96 0.05 60)",
+                        background: m.remainingSessions === 1 ? "var(--ks-097-004-25)" : "var(--ks-096-005-60)",
                         color: m.remainingSessions === 1 ? "oklch(0.52 0.18 25)" : "oklch(0.45 0.18 60)",
                       }}
                     >
@@ -1008,7 +1008,7 @@ function AdminDashboard() {
                 );
               })}
             </ul>
-            <a href="/members" className="block mt-4 text-xs font-medium" style={{ color: "oklch(0.55 0.14 185)" }}>
+            <a href="/members" className="block mt-4 text-xs font-medium" style={{ color: "var(--ka-055-014-185)" }}>
               Manage members →
             </a>
           </CardContent>
@@ -1021,13 +1021,13 @@ function AdminDashboard() {
       <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
               Quick Actions
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {[
-              { href: "/attendance", label: "Mark Attendance", icon: Calendar, color: "oklch(0.55 0.14 185)" },
+              { href: "/attendance", label: "Mark Attendance", icon: Calendar, color: "var(--ka-055-014-185)" },
               { href: "/passes", label: "Manage Passes", icon: CreditCard, color: "oklch(0.78 0.17 75)" },
               { href: "/library", label: "Upload to Library", icon: Music2, color: "oklch(0.22 0.07 240)" },
               { href: "/announcements", label: "Post Announcement", icon: Megaphone, color: "oklch(0.65 0.12 185)" },
@@ -1047,15 +1047,15 @@ function AdminDashboard() {
 
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
               Getting Started
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+          <CardContent className="space-y-3 text-sm" style={{ color: "var(--kt-052-003-240)" }}>
             <p>Welcome to the BVC management portal. Here's what you can do:</p>
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "oklch(0.55 0.14 185)" }} />
+                <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "var(--ka-055-014-185)" }} />
                 Create rehearsal sessions and mark attendance for each member.
               </li>
               <li className="flex items-start gap-2">
@@ -1067,7 +1067,7 @@ function AdminDashboard() {
                 Upload sheet music PDFs and backing track audio files to the library.
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "oklch(0.65 0.12 185)" }} />
+                <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "var(--ka-065-012-185)" }} />
                 Post announcements for events, rehearsals, and general updates.
               </li>
             </ul>
@@ -1089,10 +1089,10 @@ function MemberDashboard() {
   return (
     <div className="space-y-6 animate-slide-up">
       <div>
-        <h1 className="font-display text-2xl font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>
+        <h1 className="font-display text-2xl font-bold" style={{ color: "var(--kt-022-007-240)" }}>
           Welcome back, {user ? getDisplayName(user, "Singer").split(" ")[0] : "Singer"}!
         </h1>
-        <p className="text-sm mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+        <p className="text-sm mt-1" style={{ color: "var(--kt-052-003-240)" }}>
           Here's your Bundaberg Voice Collective summary.
         </p>
       </div>
@@ -1109,7 +1109,7 @@ function MemberDashboard() {
             icon={Calendar}
             label="Sessions Attended"
             value={summary?.totalAttended ?? 0}
-            accent="oklch(0.55 0.14 185)"
+            accent="var(--ka-055-014-185)"
             href="/attendance-history"
           />
           <StatCard
@@ -1146,7 +1146,7 @@ function MemberDashboard() {
         {/* Pass card */}
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
+            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
               <CreditCard className="w-4 h-4" style={{ color: "oklch(0.78 0.17 75)" }} />
               Your Session Pass
             </CardTitle>
@@ -1161,11 +1161,11 @@ function MemberDashboard() {
                   >
                     {summary.pass.remainingSessions}
                   </span>
-                  <span className="text-sm pb-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                  <span className="text-sm pb-1" style={{ color: "var(--kt-052-003-240)" }}>
                     of {summary.pass.totalSessions} sessions remaining
                   </span>
                 </div>
-                <div className="w-full h-3 rounded-full" style={{ background: "oklch(0.94 0.01 240)" }}>
+                <div className="w-full h-3 rounded-full" style={{ background: "var(--ks-094-001-240)" }}>
                   <div
                     className="h-3 rounded-full transition-all duration-500"
                     style={{
@@ -1179,7 +1179,7 @@ function MemberDashboard() {
                 {summary.pass.remainingSessions <= 2 ? (
                   <div
                     className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg"
-                    style={{ background: "oklch(0.97 0.02 27)" }}
+                    style={{ background: "var(--ks-097-002-27)" }}
                   >
                     <div className="flex items-center gap-2 text-xs font-medium" style={{ color: "oklch(0.577 0.245 27.325)" }}>
                       <Bell className="w-3.5 h-3.5 shrink-0" />
@@ -1197,7 +1197,7 @@ function MemberDashboard() {
                   <a
                     href="/payments"
                     className="inline-flex items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-70"
-                    style={{ color: "oklch(0.55 0.14 185)" }}
+                    style={{ color: "var(--ka-055-014-185)" }}
                   >
                     <CreditCard className="w-3.5 h-3.5" />
                     Top up your pass
@@ -1206,7 +1206,7 @@ function MemberDashboard() {
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+                <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                   You don't have an active pass.
                 </p>
                 <a
@@ -1226,19 +1226,19 @@ function MemberDashboard() {
         {summary?.unreadAnnouncements && summary.unreadAnnouncements.length > 0 && (
           <Card className="border-0 shadow-sm md:col-span-2">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
-                <span className="w-2 h-2 rounded-full" style={{ background: "oklch(0.55 0.14 185)" }} />
+              <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
+                <span className="w-2 h-2 rounded-full" style={{ background: "var(--ka-055-014-185)" }} />
                 Unread Announcements
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {summary.unreadAnnouncements.map((a: any) => (
                 <div key={a.id} className="border-l-2 pl-3 py-1" style={{ borderColor: "oklch(0.78 0.17 75)" }}>
-                  <p className="text-sm font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>{a.title}</p>
-                  <p className="text-xs mt-0.5 line-clamp-2" style={{ color: "oklch(0.52 0.03 240)" }}>{a.body}</p>
+                  <p className="text-sm font-semibold" style={{ color: "var(--kt-022-007-240)" }}>{a.title}</p>
+                  <p className="text-xs mt-0.5 line-clamp-2" style={{ color: "var(--kt-052-003-240)" }}>{a.body}</p>
                 </div>
               ))}
-              <a href="/announcements" className="text-xs font-medium" style={{ color: "oklch(0.55 0.14 185)" }}>
+              <a href="/announcements" className="text-xs font-medium" style={{ color: "var(--ka-055-014-185)" }}>
                 View all announcements →
               </a>
             </CardContent>
@@ -1248,12 +1248,12 @@ function MemberDashboard() {
         {summary?.unreadChatPreviews && summary.unreadChatPreviews.length > 0 && (
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
-                <MessageCircle className="w-4 h-4" style={{ color: "oklch(0.55 0.14 185)" }} />
+              <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
+                <MessageCircle className="w-4 h-4" style={{ color: "var(--ka-055-014-185)" }} />
                 Unread Messages
                 <Badge
                   className="ml-auto text-xs px-2 py-0.5"
-                  style={{ background: "oklch(0.55 0.14 185)", color: "white" }}
+                  style={{ background: "var(--ka-055-014-185)", color: "white" }}
                 >
                   {summary.unreadMessageCount}
                 </Badge>
@@ -1264,19 +1264,19 @@ function MemberDashboard() {
                 <div key={msg.id} className="flex items-start gap-3">
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
-                    style={{ background: "oklch(0.94 0.01 240)", color: "oklch(0.35 0.14 185)" }}
+                    style={{ background: "var(--ks-094-001-240)", color: "var(--kt-035-014-185)" }}
                   >
                     {(msg.senderName ?? "M").charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold" style={{ color: "oklch(0.22 0.07 240)" }}>
+                    <p className="text-sm font-semibold" style={{ color: "var(--kt-022-007-240)" }}>
                       {msg.senderName}
                     </p>
-                    <p className="text-xs line-clamp-1" style={{ color: "oklch(0.52 0.03 240)" }}>
+                    <p className="text-xs line-clamp-1" style={{ color: "var(--kt-052-003-240)" }}>
                       {msg.body}
                     </p>
                   </div>
-                  <span className="text-xs shrink-0" style={{ color: "oklch(0.65 0.03 240)" }}>
+                  <span className="text-xs shrink-0" style={{ color: "var(--kt-065-003-240)" }}>
                     {msg.createdAt ? format(new Date(msg.createdAt), "h:mm a") : ""}
                   </span>
                 </div>
@@ -1284,7 +1284,7 @@ function MemberDashboard() {
               <a
                 href="/messages"
                 className="text-xs font-medium"
-                style={{ color: "oklch(0.55 0.14 185)" }}
+                style={{ color: "var(--ka-055-014-185)" }}
               >
                 Open Chat →
               </a>
@@ -1296,8 +1296,8 @@ function MemberDashboard() {
         {/* Recent attendance */}
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "oklch(0.22 0.07 240)" }}>
-              <Calendar className="w-4 h-4" style={{ color: "oklch(0.55 0.14 185)" }} />
+            <CardTitle className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--kt-022-007-240)" }}>
+              <Calendar className="w-4 h-4" style={{ color: "var(--ka-055-014-185)" }} />
               Recent Attendance
             </CardTitle>
           </CardHeader>
@@ -1306,15 +1306,15 @@ function MemberDashboard() {
               <ul className="space-y-2">
                 {summary.recentAttendance.map((a, i) => (
                   <li key={i} className="flex items-center justify-between text-sm">
-                    <span style={{ color: "oklch(0.35 0.04 240)" }}>{a.sessionTitle ?? "Session"}</span>
-                    <span style={{ color: "oklch(0.55 0.03 240)" }}>
+                    <span style={{ color: "var(--kt-035-004-240)" }}>{a.sessionTitle ?? "Session"}</span>
+                    <span style={{ color: "var(--kt-055-003-240)" }}>
                       {a.sessionDate ? format(new Date(a.sessionDate), "d MMM yyyy") : ""}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm" style={{ color: "oklch(0.52 0.03 240)" }}>
+              <p className="text-sm" style={{ color: "var(--kt-052-003-240)" }}>
                 No attendance records yet.
               </p>
             )}

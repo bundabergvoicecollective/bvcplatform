@@ -4,8 +4,8 @@ import { Trophy } from "lucide-react";
 import { tierFor, nextTierFor } from "@shared/attendanceBadges";
 import { AttendanceBadgeChip } from "./AttendanceBadge";
 
-const NAVY = "oklch(0.22 0.07 240)";
-const MUTED = "oklch(0.52 0.03 240)";
+const NAVY = "var(--kt-022-007-240)";
+const MUTED = "var(--kt-052-003-240)";
 
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"], v = n % 100;
@@ -70,7 +70,7 @@ export default function MostAttended() {
           </ol>
         )}
         {me && me.count > 0 && (
-          <p className="text-sm rounded-xl px-3 py-2" style={{ background: "oklch(0.965 0.006 250)", color: MUTED }}>
+          <p className="text-sm rounded-xl px-3 py-2" style={{ background: "var(--ks-0965-0006-250)", color: MUTED }}>
             {me.rank ? (
               <>You: <strong style={{ color: NAVY }}>{ordinal(me.rank)}</strong> with </>
             ) : (

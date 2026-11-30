@@ -95,7 +95,7 @@ export default function Login() {
             >
               Bundaberg Voice Collective
             </h1>
-            <p className="mt-1.5 text-sm" style={{ color: "oklch(0.72 0.02 245)" }}>
+            <p className="mt-1.5 text-sm" style={{ color: "var(--kt-072-002-245)" }}>
               Sign in to your account
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function Login() {
         <div
           className="rounded-2xl p-5 sm:p-6 space-y-6"
           style={{
-            background: "oklch(0.99 0.003 240)",
+            background: "var(--ks-099-0003-240)",
             boxShadow: "var(--shadow-overlay)",
           }}
         >

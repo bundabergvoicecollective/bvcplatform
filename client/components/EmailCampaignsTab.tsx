@@ -31,9 +31,9 @@ import { getDisplayName } from "@shared/const";
  * and skips anyone who has topped up or unsubscribed since the page loaded.
  */
 
-const NAVY = "oklch(0.22 0.07 240)";
+const NAVY = "var(--kt-022-007-240)";
 const GOLD = "oklch(0.78 0.17 75)";
-const MUTED = "oklch(0.52 0.03 240)";
+const MUTED = "var(--kt-052-003-240)";
 
 const DEFAULT_SUBJECT = "Time to top up your BVC pass";
 const DEFAULT_BODY = `Hi {firstName},
@@ -350,7 +350,7 @@ function CampaignRow({
               {(recipients.data ?? []).map((r) => (
                 <li key={`${r.userId}-${r.email}`} className="flex flex-wrap justify-between gap-x-3">
                   <span>{getDisplayName(r, r.email)} <span style={{ color: MUTED }}>· {r.email}</span></span>
-                  <span style={{ color: r.status === "sent" ? "oklch(0.45 0.12 160)" : "oklch(0.5 0.18 25)" }}>
+                  <span style={{ color: r.status === "sent" ? "var(--kt-045-012-160)" : "oklch(0.5 0.18 25)" }}>
                     {r.status === "sent" ? "Sent" : `Failed${r.error ? `: ${r.error.slice(0, 80)}` : ""}`}
                   </span>
                 </li>
