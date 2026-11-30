@@ -1,13 +1,14 @@
 /**
- * Attendance milestones. A member earns each one when their count of ticked
- * rehearsals reaches it, and keeps it — the count only goes up, short of an
- * admin un-ticking a mark made in error.
+ * Attendance milestones. A member earns each one when their sessions attended
+ * (the Members page count: rehearsals ticked plus live streams joined) reaches
+ * it, and keeps it — the count only goes up, short of an admin un-ticking a
+ * mark made in error.
  *
  * Shared so the dashboard's Most Attended list and the member's own Profile
  * can never disagree about who has what.
  */
 export type AttendanceTier = {
-  /** Rehearsals needed. */
+  /** Sessions needed. */
   at: number;
   key: "bronze" | "silver" | "gold" | "diamond";
   name: string;

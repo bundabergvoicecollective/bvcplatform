@@ -332,46 +332,71 @@ export async function getAllMembers() {
 }
 
 /**
- * Most Attended: active members ranked by rehearsals ticked present, plus the
- * caller's own count and place. Ties share a place (two people on 31 are both
- * 2nd, and the next is 4th). The top `limit` places are returned, so a tie at
- * the bottom shows everyone in it rather than picking one at random.
+ * Most Attended: members ranked by sessions attended, plus the caller's own
+ * count and place. Ties share a place (two people on 31 are both 2nd, and the
+ * next is 4th). The top `limit` places are returned, so a tie at the bottom
+ * shows everyone in it rather than picking one at random.
+ *
+ * The count is the Members page's "Sessions Attended" exactly — rehearsals
+ * ticked present plus live streams joined — so the two pages never disagree.
+ * An earlier version counted rehearsals only and put people in a different
+ * order from the Members table.
+ *
+ * Admins are left off the list: they run the rehearsals rather than attend
+ * them, and their counts were sitting at the top. They still see their own
+ * count and badges.
  */
 export async function getAttendanceLeaderboard(viewerId: number, limit = 10) {
   if (!db) return { top: [], me: { count: 0, rank: null as number | null } };
-  const rows = await db
-    .select({
-      id: users.id,
-      firstName: users.firstName,
-      lastName: users.lastName,
-      name: users.name,
-      avatarUrl: users.avatarUrl,
-      count: sql<number>`COUNT(*)`,
-    })
-    .from(attendance)
-    .innerJoin(users, eq(users.id, attendance.userId))
-    .where(and(eq(attendance.attended, true), eq(users.status, "active")))
-    .groupBy(users.id, users.firstName, users.lastName, users.name, users.avatarUrl)
-    .orderBy(desc(sql`COUNT(*)`), users.firstName, users.lastName);
+  const [people, ticked, streamed] = await Promise.all([
+    db
+      .select({
+        id: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        name: users.name,
+        avatarUrl: users.avatarUrl,
+        role: users.role,
+      })
+      .from(users)
+      .where(and(ne(users.status, "pending"), ne(users.status, "denied"))),
+    db
+      .select({ userId: attendance.userId, count: sql<number>`COUNT(*)` })
+      .from(attendance)
+      .where(eq(attendance.attended, true))
+      .groupBy(attendance.userId),
+    db
+      .select({ userId: liveStreamAccess.userId, count: sql<number>`COUNT(*)` })
+      .from(liveStreamAccess)
+      .groupBy(liveStreamAccess.userId),
+  ]);
+  const counts = new Map<number, number>();
+  for (const r of [...ticked, ...streamed]) counts.set(r.userId, (counts.get(r.userId) ?? 0) + Number(r.count));
+
+  const named = people.map((p) => ({
+    id: p.id,
+    name: [p.firstName, p.lastName].filter(Boolean).join(" ") || p.name || "Member",
+    avatarUrl: p.avatarUrl,
+    isAdmin: p.role === "admin",
+    count: counts.get(p.id) ?? 0,
+  }));
+  const ordered = named
+    .filter((p) => !p.isAdmin && p.count > 0)
+    .sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
 
   let rank = 0;
   let prev = -1;
-  const ranked = rows.map((r, i) => {
-    const count = Number(r.count);
-    if (count !== prev) { rank = i + 1; prev = count; }
-    return {
-      id: r.id,
-      name: [r.firstName, r.lastName].filter(Boolean).join(" ") || r.name || "Member",
-      avatarUrl: r.avatarUrl,
-      count,
-      rank,
-      isMe: r.id === viewerId,
-    };
+  const ranked = ordered.map((p, i) => {
+    if (p.count !== prev) { rank = i + 1; prev = p.count; }
+    return { id: p.id, name: p.name, avatarUrl: p.avatarUrl, count: p.count, rank, isMe: p.id === viewerId };
   });
   const mine = ranked.find((r) => r.id === viewerId);
   return {
     top: ranked.filter((r) => r.rank <= limit),
-    me: { count: mine?.count ?? 0, rank: mine?.rank ?? null },
+    me: {
+      count: named.find((p) => p.id === viewerId)?.count ?? 0,
+      rank: mine?.rank ?? null,
+    },
   };
 }
 

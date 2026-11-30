@@ -57,7 +57,7 @@ export function AttendanceBadgeChip({ tier }: { tier: AttendanceTier }) {
         boxShadow: s.glow,
         ...(isDiamond ? { border: "1.5px solid transparent", backgroundImage: `${s.face}, ${s.ring}`, backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" } : {}),
       }}
-      title={`${tier.name} — ${tier.at}+ rehearsals`}
+      title={`${tier.name} — ${tier.at}+ sessions`}
     >
       <s.Icon className="size-3" strokeWidth={2.5} />
       {tier.name}
@@ -91,7 +91,7 @@ export function AttendanceMedal({
           <Lock style={{ width: icon * 0.7, height: icon * 0.7, color: "oklch(0.72 0.01 250)" }} />
         </div>
         <span className="text-xs font-semibold" style={{ color: "oklch(0.62 0.02 250)" }}>{tier.name}</span>
-        <span className="text-[11px] -mt-1" style={{ color: "oklch(0.68 0.015 250)" }}>{tier.at} rehearsals</span>
+        <span className="text-[11px] -mt-1" style={{ color: "oklch(0.68 0.015 250)" }}>{tier.at} sessions</span>
       </div>
     );
   }
@@ -112,7 +112,7 @@ export function AttendanceMedal({
         <s.Icon style={{ width: icon, height: icon, color: s.ink }} strokeWidth={2.25} />
       </div>
       <span className="text-xs font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>{tier.name}</span>
-      <span className="text-[11px] -mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>{tier.at} rehearsals</span>
+      <span className="text-[11px] -mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>{tier.at} sessions</span>
     </div>
   );
 }

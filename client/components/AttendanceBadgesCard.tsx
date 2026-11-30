@@ -30,7 +30,7 @@ export default function AttendanceBadgesCard() {
       </CardHeader>
       <CardContent className="space-y-5">
         <p className="text-sm" style={{ color: MUTED }}>
-          You've been to <strong style={{ color: NAVY }}>{count}</strong> rehearsal{count === 1 ? "" : "s"}
+          You've attended <strong style={{ color: NAVY }}>{count}</strong> session{count === 1 ? "" : "s"}
           {current ? <> and hold the <strong style={{ color: NAVY }}>{current.name}</strong> badge</> : null}.
         </p>
         <div className="grid grid-cols-4 gap-2 justify-items-center">
