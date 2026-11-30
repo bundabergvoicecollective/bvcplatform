@@ -239,6 +239,30 @@ async function main() {
     );
     ok("passes", `${passes.active} active, ${passes.sessions} sessions outstanding`);
 
+    // A member should hold at most one active pass. Two is how a member came
+    // to show several times on the Members page (fixed in #99, which now adds
+    // their balances together). Two can happen when an attendance is un-ticked
+    // and puts a session back on an old, finished pass, or when Record Payment
+    // is pressed twice. Member ids only: this log is public.
+    const doubled = await q<{ userId: number; n: number; balances: string }[]>(
+      `SELECT userId, count(*) AS n,
+              GROUP_CONCAT(remainingSessions ORDER BY assignedAt DESC SEPARATOR ' + ') AS balances
+         FROM passes WHERE active = 1
+        GROUP BY userId HAVING count(*) > 1
+        ORDER BY userId`,
+    );
+    if (doubled.length === 0) {
+      ok("one active pass each", "no member holds two at once");
+    } else {
+      bad(
+        "warn",
+        "members with more than one active pass",
+        `${doubled.length}: ` +
+          doubled.map((d) => `#${d.userId} (${d.n} passes, ${d.balances} sessions)`).join("; ") +
+          " — check their balance on the Members page",
+      );
+    }
+
     // The thing most likely to bite tonight: a mark that does not deduct.
     // Same floor as scripts/passDriftAudit.ts, and for the same reason: the
     // 6 October import wrote its attendance already deducted, so a wider
