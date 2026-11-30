@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Camera, Save, User, AlertCircle, Shield, ShieldOff } from "lucide-react";
 import { toast } from "sonner";
 import { useState, useEffect, useRef } from "react";
+import AttendanceBadgesCard from "@/components/AttendanceBadgesCard";
 
 const TEAL = "oklch(0.55 0.14 185)";
 const NAVY = "oklch(0.22 0.07 240)";
@@ -287,6 +288,8 @@ export default function Profile() {
             </div>
           </CardContent>
         </Card>
+
+        <AttendanceBadgesCard />
 
         {/* ── New member setup banner ───────────────────────────────────── */}
         {isSetupMode && (

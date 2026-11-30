@@ -331,6 +331,50 @@ export async function getAllMembers() {
   }));
 }
 
+/**
+ * Most Attended: active members ranked by rehearsals ticked present, plus the
+ * caller's own count and place. Ties share a place (two people on 31 are both
+ * 2nd, and the next is 4th). The top `limit` places are returned, so a tie at
+ * the bottom shows everyone in it rather than picking one at random.
+ */
+export async function getAttendanceLeaderboard(viewerId: number, limit = 10) {
+  if (!db) return { top: [], me: { count: 0, rank: null as number | null } };
+  const rows = await db
+    .select({
+      id: users.id,
+      firstName: users.firstName,
+      lastName: users.lastName,
+      name: users.name,
+      avatarUrl: users.avatarUrl,
+      count: sql<number>`COUNT(*)`,
+    })
+    .from(attendance)
+    .innerJoin(users, eq(users.id, attendance.userId))
+    .where(and(eq(attendance.attended, true), eq(users.status, "active")))
+    .groupBy(users.id, users.firstName, users.lastName, users.name, users.avatarUrl)
+    .orderBy(desc(sql`COUNT(*)`), users.firstName, users.lastName);
+
+  let rank = 0;
+  let prev = -1;
+  const ranked = rows.map((r, i) => {
+    const count = Number(r.count);
+    if (count !== prev) { rank = i + 1; prev = count; }
+    return {
+      id: r.id,
+      name: [r.firstName, r.lastName].filter(Boolean).join(" ") || r.name || "Member",
+      avatarUrl: r.avatarUrl,
+      count,
+      rank,
+      isMe: r.id === viewerId,
+    };
+  });
+  const mine = ranked.find((r) => r.id === viewerId);
+  return {
+    top: ranked.filter((r) => r.rank <= limit),
+    me: { count: mine?.count ?? 0, rank: mine?.rank ?? null },
+  };
+}
+
 /** Returns id + name fields for use in DM member picker — no sensitive fields exposed */
 export async function getMembersForDM(): Promise<{ id: number; name: string | null; firstName: string | null; lastName: string | null; email: string | null; avatarUrl: string | null }[]> {
   if (!db) return [];

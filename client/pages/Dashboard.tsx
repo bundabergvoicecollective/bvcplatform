@@ -31,6 +31,7 @@ import { format, isAfter, isBefore, addDays } from "date-fns";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import { getDisplayName } from "@shared/const";
+import MostAttended from "@/components/MostAttended";
 
 function StatCard({
   icon: Icon,
@@ -1014,6 +1015,8 @@ function AdminDashboard() {
         </Card>
       )}
 
+      <MostAttended />
+
       {/* Quick Actions + Getting Started */}
       <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-0 shadow-sm">
@@ -1288,6 +1291,8 @@ function MemberDashboard() {
             </CardContent>
           </Card>
         )}
+        <MostAttended />
+
         {/* Recent attendance */}
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
