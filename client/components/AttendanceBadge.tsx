@@ -86,12 +86,12 @@ export function AttendanceMedal({
       <div className="flex flex-col items-center gap-1.5">
         <div
           className="rounded-full flex items-center justify-center"
-          style={{ width: size, height: size, background: "oklch(0.95 0.004 250)", border: "2px dashed oklch(0.85 0.008 250)" }}
+          style={{ width: size, height: size, background: "oklch(0.965 0.004 250)", boxShadow: "inset 0 0 0 1px oklch(0.92 0.006 250)" }}
         >
-          <Lock style={{ width: icon * 0.7, height: icon * 0.7, color: "oklch(0.72 0.01 250)" }} />
+          <Lock style={{ width: icon * 0.6, height: icon * 0.6, color: "oklch(0.75 0.01 250)" }} />
         </div>
         <span className="text-xs font-semibold" style={{ color: "oklch(0.62 0.02 250)" }}>{tier.name}</span>
-        <span className="text-[11px] -mt-1" style={{ color: "oklch(0.68 0.015 250)" }}>{tier.at} sessions</span>
+        <span className="text-[11px] -mt-1 tabular-nums" style={{ color: "oklch(0.7 0.015 250)" }}>{tier.at}</span>
       </div>
     );
   }
@@ -112,7 +112,7 @@ export function AttendanceMedal({
         <s.Icon style={{ width: icon, height: icon, color: s.ink }} strokeWidth={2.25} />
       </div>
       <span className="text-xs font-bold" style={{ color: "oklch(0.22 0.07 240)" }}>{tier.name}</span>
-      <span className="text-[11px] -mt-1" style={{ color: "oklch(0.52 0.03 240)" }}>{tier.at} sessions</span>
+      <span className="text-[11px] -mt-1 tabular-nums" style={{ color: "oklch(0.52 0.03 240)" }}>{tier.at}</span>
     </div>
   );
 }

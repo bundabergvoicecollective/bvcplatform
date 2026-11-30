@@ -227,15 +227,23 @@ export default function Profile() {
     <BVCLayout>
       <div className="max-w-2xl space-y-6">
         {/* ── Hero header ──────────────────────────────────────────────── */}
-        <Card className="border-0 shadow-sm overflow-hidden py-0 gap-0">
-          {/* Colour band */}
-          <div className="h-24" style={{ background: `linear-gradient(135deg, ${TEAL}, oklch(0.45 0.14 220))` }} />
-          <CardContent className="pt-0 pb-6 px-6">
-            <div className="flex items-end gap-5 -mt-12">
+        {/* Black band to match the app's chrome, with a soft teal light in the
+            corner. Only the photo overlaps it; the name sits below, so it
+            never runs into the band's edge. */}
+        <Card className="border-0 overflow-hidden py-0 gap-0">
+          <div
+            className="h-24 sm:h-28"
+            style={{
+              background:
+                "radial-gradient(70% 160% at 90% 0%, oklch(0.55 0.14 185 / 0.55), transparent 60%), radial-gradient(50% 120% at 10% 100%, oklch(0.78 0.17 75 / 0.18), transparent 60%), linear-gradient(135deg, #09090b, #1c1c22)",
+            }}
+          />
+          <CardContent className="pt-0 pb-5 px-5 sm:px-6">
+            <div className="flex items-end gap-4 sm:gap-5">
               {/* Avatar */}
-              <div className="relative shrink-0">
+              <div className="relative shrink-0 -mt-12">
                 <div
-                  className="w-24 h-24 rounded-full border-4 border-white shadow-md overflow-hidden flex items-center justify-center text-3xl font-bold"
+                  className="w-24 h-24 rounded-full border-4 border-white overflow-hidden flex items-center justify-center text-3xl font-bold [box-shadow:0_4px_16px_-4px_rgb(0_0_0_/_0.25)]"
                   style={{ background: TEAL, color: "white" }}
                 >
                   {avatarPreview ? (
@@ -268,12 +276,12 @@ export default function Profile() {
               </div>
 
               {/* Name + role */}
-              <div className="pb-1">
-                <h1 className="text-xl font-display font-bold" style={{ color: NAVY }}>
+              <div className="pt-3 min-w-0 flex-1">
+                <h1 className="text-xl sm:text-2xl font-display font-bold leading-tight truncate" style={{ color: NAVY }}>
                   {displayName}
                 </h1>
-                <div className="flex items-center gap-2 mt-1">
-                  <p className="text-sm" style={{ color: MUTED }}>{user.email}</p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+                  <p className="text-sm truncate min-w-0" style={{ color: MUTED }}>{user.email}</p>
                   <Badge
                     style={
                       user.role === "admin"
