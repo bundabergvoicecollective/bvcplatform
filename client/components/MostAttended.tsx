@@ -20,7 +20,7 @@ const PLACE: Record<number, { bg: string; ink: string }> = {
 };
 
 /**
- * Most Attended — the top ten by rehearsals ticked present, with the badge each
+ * Most Attended — the top ten by sessions attended (as on the Members page; admins left off), with the badge each
  * has reached, and the viewer's own place underneath so they can find
  * themselves even when they are not in the ten.
  */
@@ -43,7 +43,7 @@ export default function MostAttended() {
             {[...Array(5)].map((_, i) => <div key={i} className="h-10 rounded-xl bg-gray-100 animate-pulse" />)}
           </div>
         ) : !data?.top.length ? (
-          <p className="text-sm" style={{ color: MUTED }}>No rehearsals ticked yet.</p>
+          <p className="text-sm" style={{ color: MUTED }}>No sessions attended yet.</p>
         ) : (
           <ol className="space-y-1">
             {data.top.map((m) => {
@@ -71,13 +71,17 @@ export default function MostAttended() {
         )}
         {me && me.count > 0 && (
           <p className="text-sm rounded-xl px-3 py-2" style={{ background: "oklch(0.965 0.006 250)", color: MUTED }}>
-            You: <strong style={{ color: NAVY }}>{me.rank ? ordinal(me.rank) : "—"}</strong> with{" "}
-            <strong style={{ color: NAVY }}>{me.count}</strong> rehearsal{me.count === 1 ? "" : "s"}
+            {me.rank ? (
+              <>You: <strong style={{ color: NAVY }}>{ordinal(me.rank)}</strong> with </>
+            ) : (
+              <>You've attended </>
+            )}
+            <strong style={{ color: NAVY }}>{me.count}</strong> session{me.count === 1 ? "" : "s"}
             {next ? <> · {next.at - me.count} more for {next.name}</> : <> · every badge earned</>}
           </p>
         )}
         <p className="text-xs" style={{ color: MUTED }}>
-          Badges at 10, 20, 30 and 50 rehearsals — Bronze, Silver, Gold and Diamond.
+          Badges at 10, 20, 30 and 50 sessions — Bronze, Silver, Gold and Diamond.
         </p>
       </CardContent>
     </Card>
