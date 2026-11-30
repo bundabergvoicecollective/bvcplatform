@@ -1648,7 +1648,11 @@ export default function Members() {
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   // Search applies to both the admin table and the member directory.
   const [search, setSearch] = useState("");
-  const filtered = (members ?? []).filter((m) => matchesSearch(m as Parameters<typeof matchesSearch>[0], search));
+  // Belt and braces: a member listed twice gives two rows the same React key,
+  // and React then leaves ghost copies behind as the search narrows the list.
+  const filtered = (members ?? [])
+    .filter((m, i, all) => all.findIndex((o) => o.id === m.id) === i)
+    .filter((m) => matchesSearch(m as Parameters<typeof matchesSearch>[0], search));
   // Pending approvals
   const pendingQuery = trpc.members.listPending.useQuery(undefined, { enabled: isAdmin });
   const pendingMembers = pendingQuery.data ?? [];
