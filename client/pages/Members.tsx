@@ -1962,11 +1962,11 @@ export default function Members() {
             <div className="overflow-auto max-h-[70svh]">
               <table className="w-full text-sm">
                 <thead>
-                  <tr style={{ background: "#09090b" }}>
+                  <tr className="bvc-table-head" style={{ background: "#09090b" }}>
                     {["Member", "Phone", "Role", "Member Since", "Sessions Remaining", "Sessions Attended", "Actions"].map((h) => (
                       <th
                         key={h}
-                        className="text-left px-4 py-3 font-semibold text-white sticky top-0 z-10"
+                        className="bvc-table-head text-left px-4 py-3 font-semibold text-white sticky top-0 z-10"
                         style={{ background: "#09090b" }}
                       >
                         {h}
