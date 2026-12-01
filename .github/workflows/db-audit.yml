@@ -53,8 +53,9 @@ on:
           - campaignaudience
           - duplicates
           - mergemembers
+          - voidpass
       apply:
-        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat and mergemembers only)"
+        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat, mergemembers and voidpass only)"
         type: boolean
         required: false
         default: false
@@ -127,6 +128,22 @@ jobs:
             pnpm exec tsx scripts/mergeMembers.ts $ARGS --apply
           else
             pnpm exec tsx scripts/mergeMembers.ts $ARGS
+          fi
+
+      - name: Void a pass granted twice (preview unless apply)
+        if: inputs.audit == 'voidpass'
+        env:
+          ARGS: ${{ inputs.args }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          if [ -z "$ARGS" ]; then
+            echo "::error::Pass --passes=ID[,ID] (pass ids from memberlookup)"
+            exit 1
+          fi
+          if [ "$APPLY" = "true" ]; then
+            pnpm exec tsx scripts/voidDuplicatePass.ts $ARGS --apply
+          else
+            pnpm exec tsx scripts/voidDuplicatePass.ts $ARGS
           fi
 
       - name: Audit email addresses
