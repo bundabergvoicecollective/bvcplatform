@@ -17,7 +17,9 @@
  *     stops warning;
  *   - details KEEP is missing (phone, address, birthday, allergens, voice
  *     part, photo, member-since) are filled in from MERGE;
- *   - MERGE's password-reset links are discarded, not moved.
+ *   - MERGE's password-reset links and notifications are discarded, not
+ *     moved: notifications are per-member copies of broadcasts, so moving
+ *     them would give KEEP every one twice.
  *
  * All of a pair happens in one transaction. Without --apply it is rolled
  * back at the end, so the preview is exactly what --apply would do. A pair
@@ -106,9 +108,13 @@ async function main() {
         if (r.affectedRows) log.push(`${table}: ${r.affectedRows} already on #${keep}, dropped`);
       }
 
-      if (tables.has("password_resets")) {
-        const r: any = await q("DELETE FROM password_resets WHERE userId = ?", [merge]);
-        if (r.affectedRows) log.push(`password_resets: ${r.affectedRows} discarded`);
+      // Discarded, not moved: reset links belong to MERGE's address, and
+      // notifications are each member's own copy of a broadcast, so moving
+      // them would hand KEEP a second copy of everything it already has.
+      for (const table of ["password_resets", "notifications"]) {
+        if (!tables.has(table)) continue;
+        const r: any = await q(`DELETE FROM \`${table}\` WHERE userId = ?`, [merge]);
+        if (r.affectedRows) log.push(`${table}: ${r.affectedRows} discarded`);
       }
 
       for (const [table, col] of REFS) {
