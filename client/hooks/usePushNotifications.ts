@@ -45,8 +45,16 @@ export function howToUnblock(): string {
       ? "Open the Settings app → Notifications → BVC, and allow them."
       : "Open the Settings app → Apps → Safari → Notifications, and allow them for this site.";
   }
-  // Chrome and the Samsung browser both put it behind the icon to the left
-  // of the address bar.
+  // Opened from the home screen on Android there is no address bar, so the
+  // padlock steps below point at nothing (reported from a Samsung). An app
+  // added from Chrome or Samsung Internet is a real app to Android, and its
+  // notifications live in the phone's own settings for that app. Some phones
+  // also keep the browser's per-site setting, so that is the fallback.
+  if (isInstalled()) {
+    return "Press and hold the BVC icon on your home screen, tap App info (or ⓘ), then Notifications, and turn them on. Still blocked? Open Chrome or Samsung Internet, go to Settings → Site settings (Samsung: Sites and downloads → Site permissions) → Notifications, and allow BVC.";
+  }
+  // In a browser tab, Chrome and the Samsung browser both put it behind the
+  // icon to the left of the address bar.
   return "Tap the padlock or ⓘ next to the web address, then Permissions or Site settings, and allow Notifications.";
 }
 

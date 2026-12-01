@@ -276,6 +276,9 @@ function SessionRow({
       refetchStats();
       utils.dashboard.adminStats.invalidate();
       utils.attendance.lastSessionStats.invalidate();
+      // The figures a closed row shows. Without this they stayed as they were
+      // when the page opened, so a rehearsal read 27 open and 20 shut.
+      utils.attendance.allSessionStats.invalidate();
       utils.passes.activeForUser.invalidate({ userId: variables.userId });
       utils.members.list.invalidate();
     },
@@ -302,7 +305,13 @@ function SessionRow({
       {/* Session header row */}
       <div
         className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-gray-50 transition-colors"
-        onClick={() => setExpanded((v) => !v)}
+        onClick={() => {
+          // Closing a row shows the batched figures again; fetch them fresh,
+          // so whatever the open row had shown (including ticks made on
+          // another phone) is what it still says when shut.
+          if (expanded) utils.attendance.allSessionStats.invalidate();
+          setExpanded((v) => !v);
+        }}
       >
         <div className="flex items-center gap-3">
           {expanded ? (
@@ -791,7 +800,14 @@ export default function Attendance() {
   const { data: sessions, isLoading } = trpc.sessions.list.useQuery();
   // Every rehearsal's figures in one request, so a closed row can show them.
   // Per-row queries would be one request per Tuesday of the year.
-  const { data: allStats } = trpc.attendance.allSessionStats.useQuery();
+  //
+  // Refreshed every 15 seconds and on returning to the page: during a
+  // rehearsal the roll is often taken on two phones at once, and a closed
+  // row should not sit on the count from when this page was opened.
+  const { data: allStats } = trpc.attendance.allSessionStats.useQuery(undefined, {
+    refetchInterval: 15_000,
+    refetchOnWindowFocus: true,
+  });
   const statsById = new Map((allStats ?? []).map((st) => [st.sessionId, st]));
   const [_refresh, setRefresh] = useState(0);
 
