@@ -23,6 +23,8 @@
  * back at the end, so the preview is exactly what --apply would do. A pair
  * whose MERGE is an admin is refused.
  *
+ * Table and column names are backticked: `groups` is a reserved word.
+ *
  * Member ids and counts only — the Actions log is public.
  */
 import mysql from "mysql2/promise";
@@ -99,8 +101,8 @@ async function main() {
       for (const [table, other] of Object.entries(PAIRED)) {
         if (!tables.has(table)) continue;
         const r: any = other
-          ? await q(`DELETE m FROM ${table} m JOIN ${table} k ON k.${other} = m.${other} AND k.userId = ? WHERE m.userId = ?`, [keep, merge])
-          : await q(`DELETE FROM ${table} WHERE userId = ? AND EXISTS (SELECT 1 FROM (SELECT userId FROM ${table} WHERE userId = ?) x)`, [merge, keep]);
+          ? await q(`DELETE m FROM \`${table}\` m JOIN \`${table}\` k ON k.\`${other}\` = m.\`${other}\` AND k.userId = ? WHERE m.userId = ?`, [keep, merge])
+          : await q(`DELETE FROM \`${table}\` WHERE userId = ? AND EXISTS (SELECT 1 FROM (SELECT userId FROM \`${table}\` WHERE userId = ?) x)`, [merge, keep]);
         if (r.affectedRows) log.push(`${table}: ${r.affectedRows} already on #${keep}, dropped`);
       }
 
@@ -112,7 +114,7 @@ async function main() {
       for (const [table, col] of REFS) {
         if (!tables.has(table)) continue;
         try {
-          const r: any = await q(`UPDATE ${table} SET ${col} = ? WHERE ${col} = ?`, [keep, merge]);
+          const r: any = await q(`UPDATE \`${table}\` SET \`${col}\` = ? WHERE \`${col}\` = ?`, [keep, merge]);
           if (r.affectedRows) log.push(`${table}.${col}: ${r.affectedRows} moved`);
         } catch (e: any) {
           if (e?.code === "ER_BAD_FIELD_ERROR") continue; // column not on this database yet
