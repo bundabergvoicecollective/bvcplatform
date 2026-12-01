@@ -51,6 +51,7 @@ on:
           - grantadmin
           - testchat
           - campaignaudience
+          - duplicates
       apply:
         description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin and testchat only)"
         type: boolean
@@ -106,6 +107,10 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"DATABASE_URL={url}\n")
           EOF
+
+      - name: Duplicate members (report only)
+        if: inputs.audit == 'duplicates'
+        run: pnpm exec tsx scripts/duplicateMembers.ts
 
       - name: Audit email addresses
         if: inputs.audit == 'emails'
