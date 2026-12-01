@@ -54,8 +54,9 @@ on:
           - duplicates
           - mergemembers
           - voidpass
+          - refiledoortap
       apply:
-        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat, mergemembers and voidpass only)"
+        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat, mergemembers, voidpass and refiledoortap only)"
         type: boolean
         required: false
         default: false
@@ -144,6 +145,25 @@ jobs:
             pnpm exec tsx scripts/voidDuplicatePass.ts $ARGS --apply
           else
             pnpm exec tsx scripts/voidDuplicatePass.ts $ARGS
+          fi
+
+      - name: Re-file a door card tap recorded as cash (preview unless apply)
+        if: inputs.audit == 'refiledoortap'
+        env:
+          SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+          SQUARE_LOCATION_ID: ${{ secrets.SQUARE_LOCATION_ID }}
+          SQUARE_ENVIRONMENT: ${{ secrets.SQUARE_ENVIRONMENT }}
+          ARGS: ${{ inputs.args }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          if [ -z "$ARGS" ]; then
+            echo "::error::Pass --user=ID --order=ID --night=YYYY-MM-DD --present=YYYY-MM-DD,..."
+            exit 1
+          fi
+          if [ "$APPLY" = "true" ]; then
+            pnpm exec tsx scripts/refileDoorTap.ts $ARGS --apply
+          else
+            pnpm exec tsx scripts/refileDoorTap.ts $ARGS
           fi
 
       - name: Audit email addresses
