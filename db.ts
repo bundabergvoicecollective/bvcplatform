@@ -1510,6 +1510,34 @@ export async function findRecentSquareOrder(
  * webhook — and every retry of it — recognises the payment as already
  * recorded instead of granting it a second time.
  */
+/**
+ * Claim a pending order for granting, atomically: mark it paid only if it is
+ * not paid already, and report whether this caller made that change.
+ *
+ * Three routes grant the pass for an online purchase (Square's webhook, the
+ * reconcile that runs when a member comes back from paying, and an admin's
+ * manual activate), and each used to check "not paid yet", grant, then mark
+ * it paid. Two of them landing in the same second both passed the check and
+ * both granted, which is how one $140 order on 1 December made two 10-passes,
+ * and how a 5-pass on 24 November appears to have been given twice. A single
+ * conditional UPDATE lets exactly one caller through: whoever gets `true`
+ * grants; anyone else has lost the race and must do nothing.
+ */
+export async function claimPassOrderForGrant(orderId: number): Promise<boolean> {
+  if (!db) return false;
+  const result = await db
+    .update(passOrders)
+    .set({ status: "paid" })
+    .where(and(eq(passOrders.id, orderId), ne(passOrders.status, "paid")));
+  return Number((result as unknown as [{ affectedRows?: number }])[0]?.affectedRows ?? 0) === 1;
+}
+
+/** Undo a claim whose grant then failed, so a later run can try again. */
+export async function releasePassOrderClaim(orderId: number, status: "pending" | "failed" | "cancelled" = "pending") {
+  if (!db) return;
+  await db.update(passOrders).set({ status }).where(eq(passOrders.id, orderId));
+}
+
 export async function claimSquareOrder(orderId: number, paymentId: string) {
   if (!db) return;
   await db.update(passOrders).set({ stripeSessionId: paymentId }).where(eq(passOrders.id, orderId));
