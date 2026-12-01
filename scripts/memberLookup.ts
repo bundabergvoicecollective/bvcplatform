@@ -72,8 +72,8 @@ async function main() {
     // firstName + lastName, then name, then the address.
     const shown = [u.firstName, u.lastName].filter(Boolean).join(" ") || u.name || u.email || "Member";
     console.log(`  #${u.id}  login "${u.openId}"`);
-    console.log(`     shows on their dashboard as: ${[u.firstName, u.lastName].filter(Boolean).length ? initials(shown) : `"${shown}"`}`);
-    console.log(`     firstName ${u.firstName ? `"${initials(u.firstName)}"` : "(empty)"}   lastName ${u.lastName ? `"${initials(u.lastName)}"` : "(empty)"}   name ${u.name ? `"${u.name}"` : "(empty)"}`);
+    console.log(`     shows on their dashboard as: ${[u.firstName, u.lastName].filter(Boolean).length ? initials(shown) : initials(shown)}`);
+    console.log(`     firstName ${u.firstName ? `"${initials(u.firstName)}"` : "(empty)"}   lastName ${u.lastName ? `"${initials(u.lastName)}"` : "(empty)"}   name ${u.name ? `"${initials(u.name)}"` : "(empty)"}`);
     console.log(`     ${maskEmail(u.email)}  ·  ${u.status}  ·  ${u.role}  ·  password ${Number(u.hasPassword) ? "set" : "NOT set"}`);
     console.log(`     joined ${u.created}, last signed in ${u.lastSeen}`);
 
@@ -113,7 +113,33 @@ async function main() {
       [u.id],
     );
     console.log(`     paid orders: ${orders.n} totalling $${(Number(orders.cents) / 100).toFixed(2)}`);
-    console.log(`     passes: ${pass.n} row(s), ${pass.remaining} session(s) remaining\n`);
+    // Each order and pass on its own line, so a balance can be traced: which
+    // order made which pass, and when. Times are Brisbane. No notes: they are
+    // free text an admin typed and can hold anything.
+    const orderRows = await q<any[]>(
+      `SELECT id, DATE_FORMAT(DATE_ADD(createdAt, INTERVAL 10 HOUR), '%Y-%m-%d %H:%i') AS at, status, passType,
+              sessionCount, amountCents, paymentMethod, paymentChannel, passId, paymentProvider
+         FROM pass_orders WHERE userId = ? ORDER BY createdAt`,
+      [u.id],
+    );
+    for (const o of orderRows) {
+      console.log(
+        `       order #${o.id}  ${o.at}  ${o.status}  ${o.passType ?? "?"} (${o.sessionCount})  $${(Number(o.amountCents) / 100).toFixed(2)}` +
+        `  ${o.paymentMethod ?? o.paymentProvider ?? "?"}${o.paymentChannel ? `/${o.paymentChannel}` : ""}  -> pass ${o.passId ? `#${o.passId}` : "none"}`,
+      );
+    }
+    console.log(`     passes: ${pass.n} row(s), ${pass.remaining} session(s) remaining`);
+    const passRows = await q<any[]>(
+      `SELECT id, DATE_FORMAT(DATE_ADD(assignedAt, INTERVAL 10 HOUR), '%Y-%m-%d %H:%i') AS at, totalSessions, remainingSessions, active, assignedBy
+         FROM passes WHERE userId = ? ORDER BY assignedAt`,
+      [u.id],
+    );
+    for (const p of passRows) {
+      console.log(
+        `       pass #${p.id}  ${p.at}  ${p.remainingSessions}/${p.totalSessions} left  ${p.active ? "ACTIVE" : "inactive"}  assigned by #${p.assignedBy ?? "?"}`,
+      );
+    }
+    console.log("");
   }
 
   if (users.length > 1) {
