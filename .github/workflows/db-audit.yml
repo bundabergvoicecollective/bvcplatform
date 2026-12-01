@@ -51,8 +51,10 @@ on:
           - grantadmin
           - testchat
           - campaignaudience
+          - duplicates
+          - mergemembers
       apply:
-        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin and testchat only)"
+        description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat and mergemembers only)"
         type: boolean
         required: false
         default: false
@@ -106,6 +108,26 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"DATABASE_URL={url}\n")
           EOF
+
+      - name: Duplicate members (report only)
+        if: inputs.audit == 'duplicates'
+        run: pnpm exec tsx scripts/duplicateMembers.ts
+
+      - name: Merge duplicate members (preview unless apply)
+        if: inputs.audit == 'mergemembers'
+        env:
+          ARGS: ${{ inputs.args }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          if [ -z "$ARGS" ]; then
+            echo "::error::Pass --pairs=KEEP:MERGE (member ids from the duplicates audit)"
+            exit 1
+          fi
+          if [ "$APPLY" = "true" ]; then
+            pnpm exec tsx scripts/mergeMembers.ts $ARGS --apply
+          else
+            pnpm exec tsx scripts/mergeMembers.ts $ARGS
+          fi
 
       - name: Audit email addresses
         if: inputs.audit == 'emails'
