@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -693,6 +694,48 @@ function PostCard({
 
 type FileEntry = { preview: string; base64: string; mime: string; name: string };
 
+/**
+ * Cloud Run refuses any request over 32 MB before the app sees it, and a file
+ * sent through tRPC travels as base64, a third larger than the file. A post
+ * is kept under this many base64 characters, leaving room for the rest of
+ * the request.
+ */
+const MAX_POST_BASE64 = 26 * 1024 * 1024;
+/** A video is sent as it is, so it has to fit inside a post on its own. */
+const MAX_VIDEO_MB = 18;
+
+/**
+ * Shrink a photo before it is sent: at most 2000 pixels on its long side, as
+ * a JPEG. A phone photo goes from 4 to 8 MB down to well under 1 MB, which is
+ * still sharper than the gallery ever shows it. GIFs (which would lose their
+ * animation) and anything the browser cannot draw, such as HEIC in Chrome,
+ * are sent unchanged.
+ */
+async function shrinkPhoto(file: File): Promise<{ dataUrl: string; mime: string }> {
+  const asIs = () =>
+    new Promise<{ dataUrl: string; mime: string }>((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve({ dataUrl: r.result as string, mime: file.type });
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  if (!file.type.startsWith("image/") || file.type === "image/gif") return asIs();
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+    if (!dataUrl.startsWith("data:image/jpeg")) return asIs();
+    return { dataUrl, mime: "image/jpeg" };
+  } catch {
+    return asIs();
+  }
+}
+
 function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
   const [files, setFiles] = useState<FileEntry[]>([]);
   const [caption, setCaption] = useState("");
@@ -710,25 +753,36 @@ function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
     onError: (e) => toast.error(e.message),
   });
 
-  const readFiles = (selected: File[]) => {
+  const [preparing, setPreparing] = useState(false);
+
+  const readFiles = async (selected: File[]) => {
     const remaining = MAX_FILES - files.length;
     const toAdd = selected.slice(0, remaining);
-    let oversized = false;
-    toAdd.forEach((file) => {
-      if (file.size > MAX_SIZE_MB * 1024 * 1024) { oversized = true; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = reader.result as string;
-        const base64 = result.split(",")[1];
-        setFiles((prev) => [
-          ...prev,
-          { preview: result, base64, mime: file.type, name: file.name },
-        ]);
-      };
-      reader.readAsDataURL(file);
-    });
-    if (oversized) toast.error(`Each file must be under ${MAX_SIZE_MB} MB`);
     if (selected.length > remaining) toast.error(`Maximum ${MAX_FILES} files per post`);
+    setPreparing(true);
+    try {
+      let used = files.reduce((n, f) => n + f.base64.length, 0);
+      for (const file of toAdd) {
+        if (file.type.startsWith("video/") && file.size > MAX_VIDEO_MB * 1024 * 1024) {
+          toast.error(`"${file.name}" is too long to post. Videos can be up to ${MAX_VIDEO_MB} MB, about a minute from a phone.`);
+          continue;
+        }
+        if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+          toast.error(`"${file.name}" is over ${MAX_SIZE_MB} MB`);
+          continue;
+        }
+        const { dataUrl, mime } = await shrinkPhoto(file);
+        const base64 = dataUrl.split(",")[1] ?? "";
+        if (used + base64.length > MAX_POST_BASE64) {
+          toast.error("That's as much as one post can carry. Post these, then share the rest in another post.");
+          break;
+        }
+        used += base64.length;
+        setFiles((prev) => [...prev, { preview: dataUrl, base64, mime, name: file.name }]);
+      }
+    } finally {
+      setPreparing(false);
+    }
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -749,9 +803,12 @@ function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
     });
   };
 
-  return (
+  // Drawn straight onto the page body, not inside the page: whatever the
+  // page wrapper does (an animation, a transform), this always covers the
+  // screen and opens where the member is looking.
+  return createPortal(
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.6)" }}
       onClick={onClose}
     >
@@ -816,8 +873,8 @@ function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
             onClick={() => fileRef.current?.click()}
           >
             <ImageIcon className="w-10 h-10 text-muted-foreground" />
-            <span className="text-sm text-muted-foreground">Click to choose photos or videos</span>
-            <span className="text-xs text-muted-foreground">JPEG, PNG, WEBP, MP4, MOV up to {MAX_SIZE_MB} MB each</span>
+            <span className="text-sm text-muted-foreground">{preparing ? "Getting your photos ready…" : "Tap to choose photos or videos"}</span>
+            <span className="text-xs text-muted-foreground">Photos of any size · videos up to {MAX_VIDEO_MB} MB</span>
           </button>
         )}
 
@@ -847,7 +904,7 @@ function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
           <div className="flex gap-2">
             <Button variant="outline" onClick={onClose}>Cancel</Button>
             <Button
-              disabled={files.length === 0 || uploadMut.isPending}
+              disabled={files.length === 0 || uploadMut.isPending || preparing}
               onClick={handleSubmit}
               style={{ background: TEAL, color: "white" }}
             >
@@ -856,7 +913,8 @@ function UploadDialog({ onClose, onSuccess }: { onClose: () => void; onSuccess: 
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

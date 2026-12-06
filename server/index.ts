@@ -24,6 +24,8 @@ import {
   createLibraryItem,
   createDocument,
   getActivePassForUser,
+  claimPassOrderForGrant,
+  releasePassOrderClaim,
   getAllMembers,
   getPassOrderByStripeSession,
   optOutOfCampaignEmail,
@@ -347,20 +349,29 @@ async function grantFromUnattributedPayment(payment: Record<string, unknown>): P
           const sessionCount = parseInt(meta["session_count"] ?? "10", 10);
 
           const order = orderId ? await getPassOrderByStripeSession(orderId) : null;
-          if (order && order.status !== "paid") {
+          // The claim, not a status check: the member's return to the site
+          // can be granting this same order at this same moment.
+          if (order && order.status !== "paid" && (await claimPassOrderForGrant(order.id))) {
             const existingPass = await getActivePassForUser(userId);
             let finalPass;
-            if (existingPass) {
-              finalPass = await topUpPass(existingPass.id, sessionCount);
-              console.log(`[Square Webhook] Topped up pass for user ${userId} by ${sessionCount} sessions`);
-            } else {
-              finalPass = await assignPass({
-                userId,
-                totalSessions: sessionCount,
-                assignedBy: 0,
-                notes: `Purchased via Square — ${passProductKey}`,
-              });
-              console.log(`[Square Webhook] New pass assigned for user ${userId}, sessions: ${sessionCount}`);
+            try {
+              if (existingPass) {
+                finalPass = await topUpPass(existingPass.id, sessionCount);
+                console.log(`[Square Webhook] Topped up pass for user ${userId} by ${sessionCount} sessions`);
+              } else {
+                finalPass = await assignPass({
+                  userId,
+                  totalSessions: sessionCount,
+                  assignedBy: 0,
+                  notes: `Purchased via Square — ${passProductKey}`,
+                });
+                console.log(`[Square Webhook] New pass assigned for user ${userId}, sessions: ${sessionCount}`);
+              }
+            } catch (err) {
+              // Hand the order back, so the member's return or Sync Pending
+              // Orders can grant it, rather than leaving it paid with no pass.
+              await releasePassOrderClaim(order.id);
+              throw err;
             }
             if (orderId) {
               await updatePassOrderStatus(orderId, "paid", { passId: finalPass?.id });

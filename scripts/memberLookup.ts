@@ -24,6 +24,11 @@ const Q = process.argv.find((a) => a.startsWith("--q="))?.slice(4);
 // names because the log is public. Searching by the initials it gave you
 // would be guesswork; the id it gave you is exact.
 const ID = process.argv.find((a) => a.startsWith("--id="))?.slice(5);
+// --initials=KB finds members whose first and last names start K and B. For
+// looking someone up from a name without typing that name into the workflow,
+// whose inputs are printed in the public log. Several may match; each is
+// shown with its history, which tells them apart.
+const INITIALS = process.argv.find((a) => a.startsWith("--initials="))?.slice(11).replace(/[^a-z]/gi, "").toUpperCase();
 
 const initials = (s: string | null) =>
   (s ?? "").trim().split(/\s+/).filter(Boolean).map((p) => `${p[0].toUpperCase()}.`).join("") || "—";
@@ -33,7 +38,7 @@ const maskEmail = (e: string | null) =>
 async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set.");
-  if (!Q && !ID) throw new Error("Pass --q=<name, login or address> or --id=<member id>.");
+  if (!Q && !ID && !INITIALS) throw new Error("Pass --q=<name, login or address>, --id=<member id> or --initials=KB.");
 
   const conn = await mysql.createConnection(url);
   const q = async <T>(sql: string, p: unknown[] = []): Promise<T> => (await conn.query(sql, p))[0] as T;
@@ -51,6 +56,14 @@ async function main() {
   };
   const users = ID
     ? await q<Row[]>(`${select} WHERE id = ?`, [Number(ID)])
+    : INITIALS
+    ? await q<Row[]>(
+        `${select}
+          WHERE UPPER(CONCAT(LEFT(TRIM(COALESCE(firstName, SUBSTRING_INDEX(name, ' ', 1))), 1),
+                             LEFT(TRIM(COALESCE(lastName, SUBSTRING_INDEX(name, ' ', -1))), 1))) = ?
+          ORDER BY id`,
+        [INITIALS.slice(0, 2)],
+      )
     : await q<Row[]>(
         `${select}
           WHERE openId LIKE ? OR name LIKE ? OR firstName LIKE ? OR lastName LIKE ?
@@ -60,20 +73,20 @@ async function main() {
       );
 
   if (!users.length) {
-    console.log(`Nothing matches ${ID ? `#${ID}` : `"${Q}"`}.`);
+    console.log(`Nothing matches ${ID ? `#${ID}` : INITIALS ? `initials ${INITIALS}` : `"${Q}"`}.`);
     await conn.end();
     process.exit(0);
   }
 
-  console.log(`${users.length} account(s) matching ${ID ? `#${ID}` : `"${Q}"`}:\n`);
+  console.log(`${users.length} account(s) matching ${ID ? `#${ID}` : INITIALS ? `initials ${INITIALS}` : `"${Q}"`}:\n`);
 
   for (const u of users) {
     // The name the app will actually show: getDisplayName prefers
     // firstName + lastName, then name, then the address.
     const shown = [u.firstName, u.lastName].filter(Boolean).join(" ") || u.name || u.email || "Member";
     console.log(`  #${u.id}  login "${u.openId}"`);
-    console.log(`     shows on their dashboard as: ${[u.firstName, u.lastName].filter(Boolean).length ? initials(shown) : `"${shown}"`}`);
-    console.log(`     firstName ${u.firstName ? `"${initials(u.firstName)}"` : "(empty)"}   lastName ${u.lastName ? `"${initials(u.lastName)}"` : "(empty)"}   name ${u.name ? `"${u.name}"` : "(empty)"}`);
+    console.log(`     shows on their dashboard as: ${[u.firstName, u.lastName].filter(Boolean).length ? initials(shown) : initials(shown)}`);
+    console.log(`     firstName ${u.firstName ? `"${initials(u.firstName)}"` : "(empty)"}   lastName ${u.lastName ? `"${initials(u.lastName)}"` : "(empty)"}   name ${u.name ? `"${initials(u.name)}"` : "(empty)"}`);
     console.log(`     ${maskEmail(u.email)}  ·  ${u.status}  ·  ${u.role}  ·  password ${Number(u.hasPassword) ? "set" : "NOT set"}`);
     console.log(`     joined ${u.created}, last signed in ${u.lastSeen}`);
 
@@ -113,7 +126,33 @@ async function main() {
       [u.id],
     );
     console.log(`     paid orders: ${orders.n} totalling $${(Number(orders.cents) / 100).toFixed(2)}`);
-    console.log(`     passes: ${pass.n} row(s), ${pass.remaining} session(s) remaining\n`);
+    // Each order and pass on its own line, so a balance can be traced: which
+    // order made which pass, and when. Times are Brisbane. No notes: they are
+    // free text an admin typed and can hold anything.
+    const orderRows = await q<any[]>(
+      `SELECT id, DATE_FORMAT(DATE_ADD(createdAt, INTERVAL 10 HOUR), '%Y-%m-%d %H:%i') AS at, status, passType,
+              sessionCount, amountCents, paymentMethod, paymentChannel, passId, paymentProvider
+         FROM pass_orders WHERE userId = ? ORDER BY createdAt`,
+      [u.id],
+    );
+    for (const o of orderRows) {
+      console.log(
+        `       order #${o.id}  ${o.at}  ${o.status}  ${o.passType ?? "?"} (${o.sessionCount})  $${(Number(o.amountCents) / 100).toFixed(2)}` +
+        `  ${o.paymentMethod ?? o.paymentProvider ?? "?"}${o.paymentChannel ? `/${o.paymentChannel}` : ""}  -> pass ${o.passId ? `#${o.passId}` : "none"}`,
+      );
+    }
+    console.log(`     passes: ${pass.n} row(s), ${pass.remaining} session(s) remaining`);
+    const passRows = await q<any[]>(
+      `SELECT id, DATE_FORMAT(DATE_ADD(assignedAt, INTERVAL 10 HOUR), '%Y-%m-%d %H:%i') AS at, totalSessions, remainingSessions, active, assignedBy
+         FROM passes WHERE userId = ? ORDER BY assignedAt`,
+      [u.id],
+    );
+    for (const p of passRows) {
+      console.log(
+        `       pass #${p.id}  ${p.at}  ${p.remainingSessions}/${p.totalSessions} left  ${p.active ? "ACTIVE" : "inactive"}  assigned by #${p.assignedBy ?? "?"}`,
+      );
+    }
+    console.log("");
   }
 
   if (users.length > 1) {

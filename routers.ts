@@ -33,6 +33,8 @@ import {
   getAllPassOrders,
   getMonthlyOnlinePassSalesSummary,
   getActivePassForUser,
+  claimPassOrderForGrant,
+  releasePassOrderClaim,
   getAdminStats,
   setAdminMode,
   getAttendanceForSession,
@@ -1509,17 +1511,27 @@ const coreRouter = router({
         const order = allOrders.find((o) => o.id === input.orderId);
         if (!order) throw new TRPCError({ code: "NOT_FOUND", message: "Order not found" });
         if (order.status === "paid") throw new TRPCError({ code: "BAD_REQUEST", message: "Order already paid" });
+        // Claimed atomically: the webhook or a member's return from Square may
+        // be granting this order at the same moment as the admin's click.
+        if (!(await claimPassOrderForGrant(order.id))) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Order was just granted — refresh to see it." });
+        }
         const existingPass = await getActivePassForUser(order.userId);
         let finalPass;
-        if (existingPass) {
-          finalPass = await topUpPass(existingPass.id, order.sessionCount);
-        } else {
-          finalPass = await assignPass({
-            userId: order.userId,
-            totalSessions: order.sessionCount,
-            assignedBy: 0,
-            notes: `Purchased via Square —  ${order.passType} (manually activated)`,
-          });
+        try {
+          if (existingPass) {
+            finalPass = await topUpPass(existingPass.id, order.sessionCount);
+          } else {
+            finalPass = await assignPass({
+              userId: order.userId,
+              totalSessions: order.sessionCount,
+              assignedBy: 0,
+              notes: `Purchased via Square —  ${order.passType} (manually activated)`,
+            });
+          }
+        } catch (err) {
+          await releasePassOrderClaim(order.id);
+          throw err;
         }
         if (order.stripeSessionId) {
           await updatePassOrderStatus(order.stripeSessionId, "paid", { passId: finalPass?.id });

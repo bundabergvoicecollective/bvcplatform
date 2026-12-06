@@ -23,6 +23,8 @@ import {
   assignPass,
   createNotification,
   getActivePassForUser,
+  claimPassOrderForGrant,
+  releasePassOrderClaim,
   getAllMembers,
   getAllPassOrders,
   logActivity,
@@ -61,17 +63,28 @@ export type ReconcileOutcome = {
 async function activatePaidOrder(
   order: Awaited<ReturnType<typeof getAllPassOrders>>[number],
   source: string,
-): Promise<string> {
-  const existingPass = await getActivePassForUser(order.userId);
+): Promise<string | null> {
+  // Claim first. Square's webhook may be granting this very order right now;
+  // only one of us may, and if it got there first there is nothing to do.
+  if (!(await claimPassOrderForGrant(order.id))) {
+    return null; // granted by the webhook a moment ago; not ours to count
+  }
+  let existingPass, finalPass;
+  try {
+    existingPass = await getActivePassForUser(order.userId);
+    finalPass = existingPass
+      ? await topUpPass(existingPass.id, order.sessionCount)
+      : await assignPass({
+          userId: order.userId,
+          totalSessions: order.sessionCount,
+          assignedBy: 0,
+          notes: `Purchased via Square — ${order.passType} (${source})`,
+        });
+  } catch (err) {
+    await releasePassOrderClaim(order.id);
+    throw err;
+  }
   const wasTopUp = !!existingPass;
-  const finalPass = existingPass
-    ? await topUpPass(existingPass.id, order.sessionCount)
-    : await assignPass({
-        userId: order.userId,
-        totalSessions: order.sessionCount,
-        assignedBy: 0,
-        notes: `Purchased via Square — ${order.passType} (${source})`,
-      });
 
   const reference = order.stripeSessionId ?? order.paymentSessionId;
   if (reference) await updatePassOrderStatus(reference, "paid", { passId: finalPass?.id });
@@ -176,8 +189,11 @@ export async function reconcilePendingOrders(
     }
 
     try {
-      out.notes.push(await activatePaidOrder(order, source));
-      out.activated++;
+      const note = await activatePaidOrder(order, source);
+      if (note) {
+        out.notes.push(note);
+        out.activated++;
+      }
     } catch (err) {
       out.unreachable++;
       console.error(`[${source}] Failed to activate order ${order.id}:`, err);
