@@ -1692,7 +1692,12 @@ export async function notifyChatMessage(data: {
     // module. Not awaited: a slow push must never hold up a chat message.
     void import("./webPush")
       .then(({ sendPushToUsers }) =>
-        sendPushToUsers(recipients, { title, body: preview, url: "/messages" }),
+        sendPushToUsers(recipients, {
+          title,
+          body: preview,
+          // The same conversation the notification opens (lib/notificationLink).
+          url: `/messages?${new URLSearchParams(data.isGroup ? { from: who, in: data.source } : { from: who }).toString()}`,
+        }),
       )
       .catch((err) => console.error("[notifyChatMessage] push failed:", err));
   } catch (err) {
