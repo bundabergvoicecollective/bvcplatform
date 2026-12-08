@@ -120,6 +120,34 @@ export default function Messages() {
     { enabled: chat.type === "group", refetchInterval: 3000 }
   );
 
+  // Opened from a notification: /messages?from=Nancy%20Harrison, or with
+  // &in=Sopranos for a group. The notification knows names, not ids, so the
+  // conversation is found by name once the lists arrive, then the address is
+  // tidied so a refresh does not reopen it. A group message from a Groups
+  // page chat has no conversation here, so that goes on to Groups.
+  const deepLink = useRef(
+    typeof window === "undefined" ? null : new URLSearchParams(window.location.search),
+  );
+  useEffect(() => {
+    const q = deepLink.current;
+    if (!q || (!q.get("from") && !q.get("in")) || !allMembers || !groupConversations) return;
+    deepLink.current = null;
+    const from = (q.get("from") ?? "").trim().toLowerCase();
+    const inGroup = (q.get("in") ?? "").trim().toLowerCase();
+    window.history.replaceState(null, "", "/messages");
+    if (inGroup) {
+      const g = (groupConversations as any[]).find((c) => (c.name ?? "").trim().toLowerCase() === inGroup);
+      if (g) setChat({ type: "group", conversationId: g.id });
+      // An unnamed group chat is announced as "a group chat" (db.ts); it is
+      // here in the list, just not by that name, so stay. Anything else
+      // named is a Groups page chat.
+      else if (inGroup !== "a group chat") window.location.assign("/groups");
+      return;
+    }
+    const m = (allMembers as any[]).find((x) => memberDisplayName(x).trim().toLowerCase() === from);
+    if (m && m.id !== user?.id) setChat({ type: "dm", partnerId: m.id });
+  }, [allMembers, groupConversations, user?.id]);
+
   // ─── Mutations ──────────────────────────────────────────────────────────────
   const sendDm = trpc.messages.send.useMutation({
     onSuccess: () => {

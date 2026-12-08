@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
+import { notificationLink, CHAT_TITLE_PREFIX } from "@/lib/notificationLink";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +11,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   BellOff, CheckCheck, CreditCard, Megaphone, Info, Music2, FileText,
-  CalendarDays, Trash2, Mail, MailOpen, MessageSquare,
+  CalendarDays, Trash2, Mail, MailOpen, MessageSquare, ChevronRight,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -61,9 +63,8 @@ const TYPE_CONFIG = {
  * So a chat notice is recognised by the prefix db.ts writes on its title.
  * Both ends are our own code; a member's name or a group's name sits AFTER
  * the prefix and cannot imitate it. Keep this string in step with
- * CHAT_TITLE_PREFIX in db.ts.
+ * CHAT_TITLE_PREFIX in db.ts (the client copy lives in lib/notificationLink).
  */
-const CHAT_TITLE_PREFIX = "Message from ";
 
 const CHAT_CONFIG = {
   icon: MessageSquare,
@@ -201,6 +202,16 @@ export function NotificationEmpty() {
 
 export default function NotificationList({ actions }: { actions: Actions }) {
   const { notifications, isLoading, markRead, markUnread, remove } = actions;
+  const [, navigate] = useLocation();
+
+  // Tapping a notification takes you to what it is about, and counts as
+  // reading it: that is what reading it means.
+  const open = (n: { id: number; read: boolean; type: string; title: string }) => {
+    const to = notificationLink(n);
+    if (!to) return;
+    if (!n.read) markRead.mutate({ notificationId: n.id });
+    navigate(to);
+  };
 
   if (isLoading) {
     return (
@@ -231,21 +242,52 @@ export default function NotificationList({ actions }: { actions: Actions }) {
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                  <p className="font-semibold text-sm" style={{ color: NAVY }}>{n.title}</p>
-                  <Badge className="text-xs" style={{ background: config.bg, color: config.text }}>{config.label}</Badge>
-                  {!n.read && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: TEAL }} />}
-                </div>
-                <p className="text-sm" style={{ color: "var(--kt-035-004-240)" }}>{n.message}</p>
-                <p className="text-xs mt-1" style={{ color: "var(--kt-065-002-240)" }}>
-                  {format(new Date(n.createdAt), "d MMM yyyy · h:mm a")}
-                </p>
+                {/* The words are the link: a big target, and where the eye
+                    already is. A button, not an <a>, because opening also
+                    marks it read. Notices with nowhere to go stay plain. */}
+                {(() => {
+                  const to = notificationLink(n);
+                  const body = (
+                    <>
+                      <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                        <p className="font-semibold text-sm" style={{ color: NAVY }}>{n.title}</p>
+                        <Badge className="text-xs" style={{ background: config.bg, color: config.text }}>{config.label}</Badge>
+                        {!n.read && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: TEAL }} />}
+                      </div>
+                      <p className="text-sm" style={{ color: "var(--kt-035-004-240)" }}>{n.message}</p>
+                      <p className="text-xs mt-1" style={{ color: "var(--kt-065-002-240)" }}>
+                        {format(new Date(n.createdAt), "d MMM yyyy · h:mm a")}
+                      </p>
+                    </>
+                  );
+                  return to ? (
+                    <button
+                      type="button"
+                      onClick={() => open(n)}
+                      className="block w-full text-left rounded-lg -m-1 p-1 hover:bg-muted/60 active:bg-muted [transition:background-color_var(--dur-fast)_var(--ease-bvc)]"
+                      aria-label={`Open: ${n.title}`}
+                    >
+                      {body}
+                    </button>
+                  ) : body;
+                })()}
 
                 {/* Under the message rather than beside it: on a phone there
                     is no room for two buttons in a row next to the text, and
                     a 24px icon squeezed into the corner is not something an
                     older member can hit reliably. */}
-                <div className="flex items-center gap-1.5 mt-2 -ml-2">
+                <div className="flex items-center gap-1.5 mt-2 -ml-2 flex-wrap">
+                  {notificationLink(n) && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-10 px-3 text-sm gap-1 font-semibold"
+                      style={{ color: TEAL }}
+                      onClick={() => open(n)}
+                    >
+                      {configFor(n) === CHAT_CONFIG ? "Reply" : "Open"} <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  )}
                   <Button
                     variant="ghost"
                     size="sm"
