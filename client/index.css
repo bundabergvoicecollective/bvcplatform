@@ -620,3 +620,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .bvc-aurora, .bvc-achieve-in, .bvc-achieve-out, .bvc-achieve-medal { animation: none; }
 }
+
+/* Library: the item a "New music added" notification opened. A gold ring
+   that pulses twice, then holds until the highlight is dropped. */
+@keyframes bvc-just-added {
+  0%, 100% { box-shadow: 0 0 0 3px oklch(0.78 0.17 75), 0 8px 24px -8px oklch(0.78 0.17 75 / 0.6); }
+  50% { box-shadow: 0 0 0 6px oklch(0.78 0.17 75 / 0.45), 0 8px 28px -6px oklch(0.78 0.17 75 / 0.7); }
+}
+.bvc-just-added { animation: bvc-just-added 1.2s ease-in-out 2; box-shadow: 0 0 0 3px oklch(0.78 0.17 75); }
+@media (prefers-reduced-motion: reduce) { .bvc-just-added { animation: none; } }

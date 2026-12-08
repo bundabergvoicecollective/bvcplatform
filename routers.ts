@@ -1203,7 +1203,8 @@ const coreRouter = router({
           title: `New music added: ${input.title}`,
           message: `${input.type === "sheet_music" ? "Sheet music" : "Backing track"}${input.artist ? ` by ${input.artist}` : ""} has been added to the music library.`,
           excludeUserId: ctx.user.id,
-          url: "/library",
+          // Opens the Library on this item (client/lib/notificationLink.ts).
+          url: `/library?item=${encodeURIComponent(input.title)}`,
         });
         return item;
       }),
