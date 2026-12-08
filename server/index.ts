@@ -704,7 +704,8 @@ async function grantFromUnattributedPayment(payment: Record<string, unknown>): P
         title: `New music added: ${title}`,
         message: `${type === "sheet_music" ? "Sheet music" : "Backing track"}${artist ? ` by ${artist}` : ""} has been added to the music library.`,
         excludeUserId: user.id,
-        url: "/library",
+        // Opens the Library on this item (client/lib/notificationLink.ts).
+        url: `/library?item=${encodeURIComponent(title)}`,
       });
 
       return res.json(item);

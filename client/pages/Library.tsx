@@ -10,7 +10,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Music2, FileText, Upload, Download, Play, Pause, Trash2, Search, CheckCircle2, ArrowUpDown, Pencil } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Progress } from "@/components/ui/progress";
@@ -337,10 +337,13 @@ function LibraryItemCard({
   item,
   isAdmin,
   onDeleted,
+  highlighted = false,
 }: {
   item: any;
   isAdmin: boolean;
   onDeleted: () => void;
+  /** The item a "New music added" notification pointed at. */
+  highlighted?: boolean;
 }) {
   const utils = trpc.useUtils();
   const del = trpc.library.delete.useMutation({
@@ -355,8 +358,17 @@ function LibraryItemCard({
   const isAudio = item.type === "backing_track";
 
   return (
-    <Card className="border-0 shadow-sm hover:shadow-md transition-shadow">
+    <Card
+      id={`library-item-${item.id}`}
+      className={`border-0 shadow-sm hover:shadow-md transition-shadow scroll-mt-24 ${highlighted ? "bvc-just-added" : ""}`}
+    >
       <CardContent className="p-4">
+        {highlighted && (
+          <p className="mb-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
+             style={{ background: "oklch(0.78 0.17 75)", color: "#1a1200" }}>
+            Just added
+          </p>
+        )}
         <div className="flex items-start gap-3">
           <div
             className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
@@ -479,6 +491,34 @@ export default function Library() {
   const [sort, setSort] = useState<SortKey>("az");
   const isAdmin = user?.role === "admin";
 
+  // Opened from a "New music added" notification: /library?item=<title>. The
+  // notification knows the title, not the id, so the item is found by title
+  // (the newest, if two share one), scrolled to and highlighted, and the
+  // address tidied so a refresh does not do it again. A title no longer in
+  // the library (renamed or removed) just leaves the Library as it is.
+  const [highlightId, setHighlightId] = useState<number | null>(null);
+  const wanted = useRef(
+    typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("item"),
+  );
+  useEffect(() => {
+    const title = wanted.current?.trim().toLowerCase();
+    if (!title || !items) return;
+    wanted.current = null;
+    window.history.replaceState(null, "", "/library");
+    const match = items
+      .filter((i) => i.title.trim().toLowerCase() === title)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0];
+    if (!match) return;
+    setSearch("");
+    setHighlightId(match.id);
+    // After the list has rendered with the highlight in place.
+    requestAnimationFrame(() =>
+      document.getElementById(`library-item-${match.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    );
+    const t = setTimeout(() => setHighlightId(null), 8000);
+    return () => clearTimeout(t);
+  }, [items]);
+
   const filtered = sortItems(
     (items ?? []).filter(
       (i) =>
@@ -583,6 +623,7 @@ export default function Library() {
                           item={item}
                           isAdmin={isAdmin}
                           onDeleted={() => refetch()}
+                          highlighted={item.id === highlightId}
                         />
                       ))}
                     </div>

@@ -35,7 +35,13 @@ export function notificationLink(n: { type: string; title: string }): string | n
 
   switch (n.type) {
     case "announcement": return "/announcements";
-    case "library": return "/library";
+    case "library": {
+      // "New music added: O Holy Night" opens the Library on that item.
+      const prefix = "New music added: ";
+      return t.startsWith(prefix)
+        ? `/library?item=${encodeURIComponent(t.slice(prefix.length))}`
+        : "/library";
+    }
     case "document": return "/documents";
     case "event": return "/events";
     case "pass_low":
