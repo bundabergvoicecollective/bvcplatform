@@ -87,7 +87,13 @@ async function ensureDatabase() {
 }
 
 async function startServer() {
-  await ensureDatabase();
+  // Not awaited. This only matters on a brand-new database cluster, and it
+  // was already non-fatal, but awaiting it held every cold start until a
+  // database connection opened. The server sleeps when idle and so can the
+  // database, so the first visit of a morning waited on both before a single
+  // byte went back, and an iPhone shows white while it waits. Queries made in
+  // the meantime simply open their own connection.
+  void ensureDatabase();
   const app = express();
   const server = createServer(app);
 

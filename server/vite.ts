@@ -33,5 +33,24 @@ export function serveStatic(app: Express): void {
     return;
   }
 
-  app.use(sirv(DIST_PUBLIC, { extensions: ["html"], single: true }));
+  // The page itself is revalidated every time: it names this deploy's code
+  // files, and a phone that quietly reuses one from before a deploy asks for
+  // files that no longer exist. With no Cache-Control at all (as before) a
+  // browser may reuse it for hours on its own judgement. "no-cache" still
+  // allows a cached copy, but only after a quick 304 from the server.
+  //
+  // Files under /assets/ are named after their contents, so a given name
+  // never changes: they can be kept for a year without asking.
+  app.use(
+    sirv(DIST_PUBLIC, {
+      extensions: ["html"],
+      single: true,
+      setHeaders(res, pathname) {
+        res.setHeader(
+          "Cache-Control",
+          pathname.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
+        );
+      },
+    }),
+  );
 }
