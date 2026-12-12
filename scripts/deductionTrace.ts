@@ -38,7 +38,7 @@ async function main() {
               WHERE a.userId = l.userId AND a.attended = 1 AND a.passUsed = 1
                 AND ${bris("a.markedAt")} = ${bris("l.createdAt")}) AS marks
        FROM user_activity_log l
-      WHERE l.action IN ('attendance_marked', 'attendance_unmarked')
+      WHERE l.action IN ('attendance_marked', 'attendance_unmarked', 'pass_restored', 'pass_deducted')
         AND l.balanceBefore IS NOT NULL AND l.balanceAfter IS NOT NULL
         AND l.createdAt >= ?
       GROUP BY l.userId, day
