@@ -55,6 +55,7 @@ on:
           - mergemembers
           - voidpass
           - refiledoortap
+          - deductiontrace
       apply:
         description: "Write the changes (mediaurls, recordpayment, newrehearsal, doorpayments, markattendance, clearpending, annotatepass, resendinvites, grantadmin, testchat, mergemembers, voidpass and refiledoortap only)"
         type: boolean
@@ -165,6 +166,12 @@ jobs:
           else
             pnpm exec tsx scripts/refileDoorTap.ts $ARGS
           fi
+
+      - name: Trace sessions taken with no attendance (report only)
+        if: inputs.audit == 'deductiontrace'
+        env:
+          ARGS: ${{ inputs.args }}
+        run: pnpm exec tsx scripts/deductionTrace.ts $ARGS
 
       - name: Audit email addresses
         if: inputs.audit == 'emails'
