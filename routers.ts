@@ -639,13 +639,13 @@ const coreRouter = router({
         const hasPass = activePass && activePass.remainingSessions > 0;
 
         // Auto-deduct: deduct when newly marking attended AND member has a pass AND not complimentary
-        const shouldDeduct = input.attended && !!hasPass && !wasPassUsed && sessionType === "pass";
+        let shouldDeduct = input.attended && !!hasPass && !wasPassUsed && sessionType === "pass";
         // Restore: if un-marking attendance and a pass was previously used (not complimentary)
-        const shouldRestore = wasPassUsed && !input.attended && !wasComplimentary;
+        let shouldRestore = wasPassUsed && !input.attended && !wasComplimentary;
         // Restore if switching FROM pass TO complimentary on an already-attended record
-        const switchToComp = input.attended && wasPassUsed && input.complimentary;
+        let switchToComp = input.attended && wasPassUsed && input.complimentary;
         // Restore if switching FROM complimentary TO pass on an already-attended record
-        const switchFromComp = input.attended && wasComplimentary && !input.complimentary && !!hasPass;
+        let switchFromComp = input.attended && wasComplimentary && !input.complimentary && !!hasPass;
 
         // The row and the balance move together or not at all. They used to be
         // two separate writes with nothing joining them, which is the state
@@ -660,7 +660,7 @@ const coreRouter = router({
           : shouldRestore || switchToComp
             ? "restore"
             : "none";
-        const { record, balanceBefore, balanceAfter, deducted } = await applyAttendance({
+        const { record, balanceBefore, balanceAfter, deducted, change, previous } = await applyAttendance({
           sessionId: input.sessionId,
           userId: input.userId,
           attended: input.attended,
@@ -668,6 +668,15 @@ const coreRouter = router({
           sessionType,
           passChange,
         });
+
+        // What actually happened, from the row applyAttendance read under its
+        // lock, not from the read above, which a tap a moment earlier can have
+        // made stale. The log and notifications below follow these.
+        const prevWasComp = previous?.sessionType === "complimentary";
+        shouldDeduct = change === "deduct" && !prevWasComp;
+        switchFromComp = change === "deduct" && prevWasComp;
+        shouldRestore = change === "restore" && !input.attended;
+        switchToComp = change === "restore" && input.attended;
 
         // applyAttendance may have downgraded a pass to a single session, if
         // the locked read found the pass already empty. The log below follows
