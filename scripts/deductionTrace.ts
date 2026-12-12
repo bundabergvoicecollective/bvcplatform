@@ -84,6 +84,22 @@ async function main() {
       console.log(`    ${e.t}  ${String(e.action).padEnd(20)} ${e.b} → ${e.a}   by #${e.actorId ?? "-"}   ${String(e.detail ?? "").slice(0, 90)}`);
     }
     if (!night.length) console.log("    (no rehearsal held that day)");
+    // For one still in doubt: was the session handed back on a later day?
+    if (verdict.startsWith("CHECK")) {
+      const later = await q<any[]>(
+        `SELECT ${bris("createdAt")} AS d, DATE_FORMAT(DATE_ADD(createdAt, INTERVAL 10 HOUR), '%H:%i') AS t,
+                action, balanceBefore AS b, balanceAfter AS a, detail
+           FROM user_activity_log
+          WHERE userId = ? AND balanceBefore IS NOT NULL AND balanceAfter > balanceBefore
+            AND createdAt > DATE_ADD(?, INTERVAL 14 HOUR) AND createdAt < DATE_ADD(?, INTERVAL 22 DAY)
+          ORDER BY createdAt`,
+        [f.userId, f.day, f.day],
+      );
+      if (!later.length) console.log("    nothing given back in the 3 weeks after");
+      for (const e of later) console.log(`    later: ${e.d} ${e.t}  ${String(e.action).padEnd(20)} ${e.b} → ${e.a}   ${String(e.detail ?? "").slice(0, 80)}`);
+      const nowBal = await q<any[]>("SELECT COALESCE(SUM(remainingSessions),0) AS s FROM passes WHERE userId = ? AND active = 1", [f.userId]);
+      console.log(`    balance now: ${nowBal[0].s}`);
+    }
     console.log("");
   }
   console.log("Summary:", Object.entries(verdicts).map(([k, v]) => `${k} ${v}`).join(", ") || "nothing flagged");
