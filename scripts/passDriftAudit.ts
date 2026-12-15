@@ -96,7 +96,13 @@ async function main() {
   // handed straight back, which is a false alarm about the one thing people
   // would most want to trust.
   //
-  // Both action names, deliberately: a deduction logs as attendance_marked and
+  // All four attendance actions. Switching a tick to complimentary gives the
+  // session back as pass_restored, and switching back takes it as
+  // pass_deducted (routers.ts, attendance.mark); leaving those two out made
+  // every complimentary switch look like a session taken for nothing, which
+  // was 12 of the 16 days this reported on 12 December 2026.
+  //
+  // The original two, deliberately: a deduction logs as attendance_marked and
   // a restore as attendance_unmarked (routers.ts). Summing only the first is
   // the same false alarm in a different shape, which this audit raised once
   // already before the second name was noticed. balanceBefore - balanceAfter
@@ -111,7 +117,7 @@ async function main() {
                     = DATE_FORMAT(DATE_ADD(l.createdAt, INTERVAL 10 HOUR), '%Y-%m-%d')
             ) AS marks
        FROM user_activity_log l
-      WHERE l.action IN ('attendance_marked', 'attendance_unmarked')
+      WHERE l.action IN ('attendance_marked', 'attendance_unmarked', 'pass_restored', 'pass_deducted')
         AND l.balanceBefore IS NOT NULL AND l.balanceAfter IS NOT NULL
         AND l.createdAt >= ?
       GROUP BY l.userId, day

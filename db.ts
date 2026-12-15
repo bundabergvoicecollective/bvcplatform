@@ -632,6 +632,10 @@ export async function applyAttendance(input: {
   balanceBefore: number | null;
   balanceAfter: number | null;
   deducted: boolean;
+  /** What happened to the balance, decided here from the locked row. */
+  change: "deduct" | "restore" | "none";
+  /** The row as it stood before this write, read under the lock. */
+  previous: typeof attendance.$inferSelect | null;
 }> {
   if (!db) throw new Error("DB unavailable");
 
@@ -639,6 +643,31 @@ export async function applyAttendance(input: {
     let balanceBefore: number | null = null;
     let balanceAfter: number | null = null;
     let deducted = false;
+
+    // The member's row for this rehearsal, locked before anything is decided.
+    //
+    // The caller works out what it wants from a read taken before this
+    // transaction began. Two taps close together (tick, then Complimentary or
+    // un-tick a moment later) could both read the row from before the first
+    // landed: the second then believed no session had been taken, so gave
+    // none back, and wrote "complimentary" or "absent" over a pass mark. Four
+    // member-nights between 27 October and 24 November were left like that,
+    // each a session taken for a night the records say was free or missed.
+    //
+    // So the balance follows one rule, checked against the locked row: a
+    // session comes off when this write starts using the pass, and goes back
+    // when it stops using it. input.passChange is no longer trusted for that;
+    // whatever the caller thought, the row as it really stands decides.
+    const [previous] = await tx
+      .select()
+      .from(attendance)
+      .where(and(eq(attendance.sessionId, input.sessionId), eq(attendance.userId, input.userId)))
+      .limit(1)
+      .for("update");
+    const wasUsingPass = !!previous?.passUsed;
+    const change: "deduct" | "restore" | "none" =
+      input.passUsed && !wasUsingPass ? "deduct" : !input.passUsed && wasUsingPass ? "restore" : "none";
+    input = { ...input, passChange: change };
 
     if (input.passChange !== "none") {
       const active = await tx
@@ -722,7 +751,7 @@ export async function applyAttendance(input: {
       .where(and(eq(attendance.sessionId, input.sessionId), eq(attendance.userId, input.userId)))
       .limit(1);
 
-    return { record: after[0], balanceBefore, balanceAfter, deducted };
+    return { record: after[0], balanceBefore, balanceAfter, deducted, change, previous: previous ?? null };
   });
 }
 
